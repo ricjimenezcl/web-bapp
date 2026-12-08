@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, EMPTY, Observable, forkJoin, of } from 'rxjs';
-import { expand, tap, map, reduce, switchMap } from 'rxjs/operators';
+import { BehaviorSubject, EMPTY, Observable, forkJoin, of, throwError, timer } from 'rxjs';
+import { expand, tap, map, reduce, switchMap, retryWhen, scan, delayWhen, catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import {
   ConversationUI, ConversationListResponse, ConversationResponse,
@@ -34,19 +34,46 @@ export class ChatService {
     };
   }
 
+  private withTransientRetry<T>(request$: Observable<T>): Observable<T> {
+    return request$.pipe(
+      retryWhen(errors =>
+        errors.pipe(
+          scan((retryCount, error) => {
+            const status = error?.status;
+            const transient = status && [500, 502, 503, 504].includes(status);
+            if (!transient || retryCount >= 2) {
+              throw error;
+            }
+            return retryCount + 1;
+          }, 0),
+          delayWhen(retryCount => timer(retryCount === 1 ? 750 : 1500))
+        )
+      ),
+      catchError(error => {
+        const status = error?.status;
+        if (status && [500, 502, 503, 504].includes(status)) {
+          return of([] as T);
+        }
+        return throwError(() => error);
+      })
+    );
+  }
+
   /** GET /chat/conversations — returns paginated list and updates conversations$ */
   loadConversations(skip = 0, limit = 50): Observable<ConversationUI[]> {
-    return this.http.get<ConversationListResponse>(`${this.api}/chat/conversations`, {
+    const request$ = this.http.get<ConversationListResponse>(`${this.api}/chat/conversations`, {
       params: { skip, limit }
     }).pipe(
       map(res => (res.items ?? []).map(c => this._toUI(c))),
       tap(list => this._conversations$.next(list))
     );
+
+    return this.withTransientRetry(request$);
   }
 
   /** GET /chat/conversations — loads all pages and updates conversations$ */
   loadAllConversations(limit = 100): Observable<ConversationUI[]> {
-    return this.http.get<ConversationListResponse>(`${this.api}/chat/conversations`, {
+    const request$ = this.http.get<ConversationListResponse>(`${this.api}/chat/conversations`, {
       params: { skip: 0, limit }
     }).pipe(
       switchMap(first => {
@@ -82,6 +109,8 @@ export class ChatService {
       map(items => items.map(c => this._toUI(c))),
       tap(list => this._conversations$.next(list))
     );
+
+    return this.withTransientRetry(request$);
   }
 
   /** POST /chat/conversations/{providerId} — get or create conversation */

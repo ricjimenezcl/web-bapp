@@ -181,6 +181,11 @@ export class PaymentComponent implements OnInit {
         return;
       }
 
+      if (status === 'failed') {
+        this.error.set('El pago no pudo ser procesado. No se realizó ningún cobro; puedes intentarlo nuevamente.');
+        return;
+      }
+
       // Fallback legacy
       if (tokenWs) {
         this.commit({ token: tokenWs });

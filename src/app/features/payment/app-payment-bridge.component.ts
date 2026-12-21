@@ -12,13 +12,13 @@ import { StoredUser } from '../../core/models/user.model';
  * Ruta: /app-payment  (sin authGuard)
  *
  * Recibe desde la app móvil:
- *   ?product_type=X&user_id=Y&role=Z&returnTo=bapp://...#token=JWT
- *   (el token viaja en el fragmento para que no llegue a logs ni Referer;
- *    se mantiene ?token= como respaldo para versiones antiguas de la app)
+ *   ?product_type=X&returnTo=bapp://...#code=CODIGO_TEMPORAL
+ *   (el código de un solo uso viaja en el fragmento para que no llegue a logs ni Referer;
+ *    se mantiene ?token= como respaldo solo para versiones antiguas de la app)
  *
  * Flujo:
- *   1. Lee token (fragmento o query) y params de la URL
- *   2. Intercambia token por cookies HttpOnly con /auth/web-session
+ *   1. Lee code (fragmento o query) o token legado y params de la URL
+ *   2. Intercambia code/token por cookies HttpOnly con /auth/web-session
  *   3. Guarda usuario en StorageService (sin persistir access token)
  *   4. Redirige a /payment con los params del producto
  */
@@ -70,7 +70,7 @@ export class AppPaymentBridgeComponent implements OnInit {
     // El código temporal es preferido y se consume una sola vez.
     // Se mantiene token como respaldo solo para versiones antiguas de la app.
     const exchangeBody = code ? { code } : { token };
-    this.http.post<any>(`${environment.apiUrl}/auth/web-session`, exchangeBody).subscribe({
+    this.http.post<any>(`${environment.apiUrl}/auth/web-session`, exchangeBody, { withCredentials: true }).subscribe({
       next: (res) => {
         const userData = res?.user;
         if (!userData) {
@@ -98,10 +98,26 @@ export class AppPaymentBridgeComponent implements OnInit {
 
         this.router.navigate(['/payment'], { queryParams: paymentParams });
       },
-      error: () => {
-        this.error = 'Tu sesión ha expirado. Por favor vuelve a la app e inténtalo de nuevo.';
+      error: (err) => {
+        this.error = this.exchangeErrorMessage(err?.status);
       }
     });
+  }
+
+  private exchangeErrorMessage(status: number | undefined): string {
+    switch (status) {
+      case 400:
+        return 'Enlace de pago inválido. Vuelve a la app e inténtalo de nuevo.';
+      case 401:
+        return 'Tu sesión de pago expiró o ya fue utilizada. Vuelve a la app e inténtalo de nuevo.';
+      case 429:
+        return 'Demasiados intentos. Espera un minuto e inténtalo nuevamente.';
+      case 0:
+      case undefined:
+        return 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.';
+      default:
+        return 'No fue posible preparar tu pago. Inténtalo nuevamente en unos minutos.';
+    }
   }
 
   private stripSensitiveQueryParams(): void {

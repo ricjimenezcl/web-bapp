@@ -21,9 +21,9 @@ interface FaqItem {
         <div class="max-w-4xl mx-auto flex items-center gap-4">
           <a routerLink="/" class="flex items-center gap-2 shrink-0">
             <img src="https://res.cloudinary.com/dghwotofx/image/upload/f_auto,q_auto,w_320,c_limit/v1774563936/logo_gsgyrf.png"
-                 alt="Logo BappSearch" class="h-8 w-auto object-contain">
+                 alt="Logo Bappsearch" class="h-8 w-auto object-contain">
             <img src="https://res.cloudinary.com/dghwotofx/image/upload/v1774563936/titulo_bycrju.png"
-                 alt="BappSearch" class="h-4 w-auto object-contain hidden sm:block">
+                 alt="Bappsearch" class="h-4 w-auto object-contain hidden sm:block">
           </a>
           <h1 class="text-base font-semibold text-text-primary flex-1">{{ 'faq.title' | t }}</h1>
         </div>

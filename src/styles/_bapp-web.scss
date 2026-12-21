@@ -140,8 +140,11 @@
 }
 
 // ── Botones: touch target mínimo 44px en móvil ─────────────────────────────
+// Se excluyen indicadores (dots) y botones decorativos de mockups (tabindex="-1"),
+// que no son objetivos táctiles reales y se deformaban a pastillas de 44px.
 @media (max-width: 430px) {
-  button, [role="button"] {
+  button:not(.dot):not(.hero-dot):not(.stats-dot):not([tabindex="-1"]),
+  [role="button"]:not([tabindex="-1"]) {
     min-height: 44px;
     min-width: 44px;
   }

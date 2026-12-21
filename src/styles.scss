@@ -634,10 +634,12 @@
 // En todas las acciones con texto del proyecto, dejamos el label en una sola línea
 // para evitar saltos de línea en móviles y mantener consistencia visual.
 // Si el texto es más largo, se recorta con ellipsis en lugar de romperse.
+// Se excluyen los <button> usados como tarjetas (clases *card*: .ts-card, .glass-card…)
+// porque contienen párrafos de texto que deben hacer salto de línea.
 @media (max-width: 767.98px) {
   a[role="button"],
-  button,
-  [class*="btn"] {
+  button:not([class*="card"]),
+  [class*="btn"]:not([class*="card"]) {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -823,7 +825,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   LEAFLET POPUPS — estilo marketplace BappSearch (dark)
+   LEAFLET POPUPS — estilo marketplace Bappsearch (dark)
    Vive en global porque Leaflet renderiza popups fuera del scope Angular
    (Emulated encapsulation no llega a estos elementos del DOM body).
    ══════════════════════════════════════════════════════════════════════════ */

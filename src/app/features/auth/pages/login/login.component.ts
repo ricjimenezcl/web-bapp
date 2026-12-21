@@ -536,10 +536,10 @@ export class LoginComponent implements OnInit, OnDestroy {
   ];
 
   testimonials = [
-    { id: 1, stars: 5, text: 'Publicar mis servicios aquí cambió mi agenda por completo. La visibilidad que me dio BappSearch duplicó mis reservas en menos de un mes.', author: 'Felipe Arancibia', role: 'Proveedor Destacado' },
+    { id: 1, stars: 5, text: 'Publicar mis servicios aquí cambió mi agenda por completo. La visibilidad que me dio Bappsearch duplicó mis reservas en menos de un mes.', author: 'Felipe Arancibia', role: 'Proveedor Destacado' },
     { id: 2, stars: 5, text: 'Tuve una urgencia eléctrica un domingo. Abrí la app, usé el mapa y tuve a un técnico calificado en mi puerta en 20 minutos. El diseño es increíble.', author: 'Carolina Valdés', role: 'Cliente Verificada' },
     { id: 3, stars: 4, text: 'La interfaz es rápida y el sistema de geolocalización es muy preciso. Publicar oficios aquí eleva el estándar por completo.', author: 'Matías R.', role: 'Contratista General' },
-    { id: 4, stars: 5, text: 'Nunca fue tan fácil agendar una reparación. En 3 clics tenía confirmada mi cita. BappSearch transformó la forma en que contrato servicios.', author: 'Valentina R.', role: 'Cliente' },
+    { id: 4, stars: 5, text: 'Nunca fue tan fácil agendar una reparación. En 3 clics tenía confirmada mi cita. Bappsearch transformó la forma en que contrato servicios.', author: 'Valentina R.', role: 'Cliente' },
   ];
 
   // ── Métodos originales ───────────────────────────────────────────

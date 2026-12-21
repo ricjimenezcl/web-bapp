@@ -12,10 +12,12 @@ import { StoredUser } from '../../core/models/user.model';
  * Ruta: /app-payment  (sin authGuard)
  *
  * Recibe desde la app móvil:
- *   ?token=JWT&product_type=X&user_id=Y&role=Z&returnTo=bapp://...
+ *   ?product_type=X&user_id=Y&role=Z&returnTo=bapp://...#token=JWT
+ *   (el token viaja en el fragmento para que no llegue a logs ni Referer;
+ *    se mantiene ?token= como respaldo para versiones antiguas de la app)
  *
  * Flujo:
- *   1. Lee token y params de la URL
+ *   1. Lee token (fragmento o query) y params de la URL
  *   2. Intercambia token por cookies HttpOnly con /auth/web-session
  *   3. Guarda usuario en StorageService (sin persistir access token)
  *   4. Redirige a /payment con los params del producto
@@ -48,21 +50,27 @@ export class AppPaymentBridgeComponent implements OnInit {
   error: string | null = null;
 
   ngOnInit(): void {
-    const params     = this.route.snapshot.queryParamMap;
-    const token      = params.get('token');
+    const params      = this.route.snapshot.queryParamMap;
+    const hashParams  = new URLSearchParams(globalThis.location.hash.replace(/^#/, ''));
+    const hashCode    = hashParams.get('code');
+    const hashToken   = hashParams.get('token');
+    const code        = hashCode ?? params.get('code');
+    const token       = hashToken ?? params.get('token');
     const productType = params.get('product_type');
     const returnTo   = params.get('returnTo');
 
     // Remover token sensible del URL para no dejarlo en historial/referrer.
     this.stripSensitiveQueryParams();
 
-    if (!token) {
+    if (!code && !token) {
       this.error = 'Enlace de pago inválido. Por favor vuelve a intentarlo desde la app.';
       return;
     }
 
-    // Intercambiar token por sesión web basada en cookies HttpOnly
-    this.http.post<any>(`${environment.apiUrl}/auth/web-session`, { token }).subscribe({
+    // El código temporal es preferido y se consume una sola vez.
+    // Se mantiene token como respaldo solo para versiones antiguas de la app.
+    const exchangeBody = code ? { code } : { token };
+    this.http.post<any>(`${environment.apiUrl}/auth/web-session`, exchangeBody).subscribe({
       next: (res) => {
         const userData = res?.user;
         if (!userData) {
@@ -100,9 +108,11 @@ export class AppPaymentBridgeComponent implements OnInit {
     try {
       const currentUrl = new URL(globalThis.location.href);
       currentUrl.searchParams.delete('token');
+      currentUrl.searchParams.delete('code');
       currentUrl.searchParams.delete('user_id');
       currentUrl.searchParams.delete('role');
       globalThis.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}`);
+      // replaceState sin hash elimina el fragmento con el token del historial.
     } catch {
       // Si URL API no está disponible por entorno, continuar sin bloquear el flujo.
     }

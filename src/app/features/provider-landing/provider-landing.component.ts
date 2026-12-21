@@ -201,7 +201,7 @@ export class ProviderLandingComponent implements OnInit, OnDestroy {
     {
       name: 'Carlos M.',
       role: 'Electricista',
-      text: 'Antes dependía 100% del boca a boca. Con BApp Search, clientes de mi zona me encuentran solos. Publiqué en 10 minutos y la primera semana ya tenía 3 solicitudes nuevas.',
+      text: 'Antes dependía 100% del boca a boca. Con Bappsearch, clientes de mi zona me encuentran solos. Publiqué en 10 minutos y la primera semana ya tenía 3 solicitudes nuevas.',
       location: 'Santiago Centro',
     },
     {
@@ -288,9 +288,9 @@ export class ProviderLandingComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.title.setTitle('Proveedores de Servicios en Chile | Regístrate Gratis en BApp Search');
+    this.title.setTitle('Proveedores de Servicios en Chile | Regístrate Gratis en Bappsearch');
     this.meta.updateTag({ name: 'description', content: 'Consigue clientes cerca de ti. Publica hasta 2 servicios gratis para siempre. Sin comisiones y con perfil verificado.' });
-    this.meta.updateTag({ property: 'og:title', content: 'Proveedores de Servicios en Chile | Regístrate Gratis en BApp Search' });
+    this.meta.updateTag({ property: 'og:title', content: 'Proveedores de Servicios en Chile | Regístrate Gratis en Bappsearch' });
     this.meta.updateTag({ property: 'og:description', content: 'Consigue clientes cerca de ti. Publica hasta 2 servicios gratis para siempre. Sin comisiones y con perfil verificado.' });
     this.loadCategories();
 

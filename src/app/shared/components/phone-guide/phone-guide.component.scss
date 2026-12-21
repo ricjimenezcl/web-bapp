@@ -5243,3 +5243,91 @@
     font-size: 0.58rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE HARDENING — va al final para prevalecer sobre los breakpoints previos.
+   Causas corregidas:
+   - Alto del teléfono con clamp() que rompía la proporción (contenido recortado).
+   - Columna grid sin minmax(0, 1fr) (el contenido forzaba ancho mayor al viewport).
+   - Puntos de navegación estirados por la regla global de botones (44px).
+   - Controles que saltaban de línea de forma desordenada.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .phone {
+    width: min(calc(100vw - 48px), 300px);
+    height: auto;
+    aspect-ratio: 0.52;
+    max-width: calc(100vw - 32px);
+    margin-bottom: 1.25rem;
+    box-shadow:
+      -4px 4px 0 #333,
+      -8px 8px 0 #1a1a1a,
+      -12px 12px 0 #000,
+      -18px 18px 24px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 4px #000,
+      inset 0 0 0 6px #222;
+  }
+
+  .info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .info__text {
+    max-width: 100%;
+  }
+
+  .dots {
+    flex-wrap: nowrap;
+  }
+
+  .dot {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 10px;
+    width: 10px;
+    padding: 0;
+  }
+
+  .dot--active {
+    width: 22px;
+  }
+
+  .controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .controls > button {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 0.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 340px) {
+  .phone {
+    width: calc(100vw - 40px);
+    box-shadow: none;
+  }
+
+  .controls > button {
+    font-size: 0.75rem;
+    padding-inline: 0.25rem;
+  }
+}

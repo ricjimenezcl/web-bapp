@@ -2333,6 +2333,9 @@ html {
   font-family: inherit;
   font-size: inherit;
   text-align: left;
+  // Los <button> heredan white-space: pre en algunos navegadores móviles y el texto no hace salto de línea
+  white-space: normal;
+  overflow-wrap: anywhere;
 
   position: absolute;
   width: 550px;

@@ -64,7 +64,7 @@ export class ChatService {
     const request$ = this.http.get<ConversationListResponse>(`${this.api}/chat/conversations`, {
       params: { skip, limit }
     }).pipe(
-      map(res => (res.items ?? []).map(c => this._toUI(c))),
+      map(res => (res?.items ?? []).map(c => this._toUI(c))),
       tap(list => this._conversations$.next(list))
     );
 
@@ -77,9 +77,9 @@ export class ChatService {
       params: { skip: 0, limit }
     }).pipe(
       switchMap(first => {
-        const firstItems = first.items ?? [];
-        const total = first.total ?? firstItems.length;
-        const pageSize = Math.max(1, first.limit || firstItems.length || limit);
+        const firstItems = first?.items ?? [];
+        const total = first?.total ?? firstItems.length;
+        const pageSize = Math.max(1, first?.limit || firstItems.length || limit);
 
         if (total <= firstItems.length) {
           return of(firstItems);
@@ -98,7 +98,7 @@ export class ChatService {
           map(pages => {
             const all = [
               ...firstItems,
-              ...pages.flatMap(page => page.items ?? [])
+              ...pages.flatMap(page => page?.items ?? [])
             ];
             const uniqueById = new Map<number, ConversationResponse>();
             all.forEach(item => uniqueById.set(item.id, item));

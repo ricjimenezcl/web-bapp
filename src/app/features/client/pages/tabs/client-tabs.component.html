@@ -38,7 +38,7 @@
                 class="md:hidden flex items-center gap-1.5 h-10 px-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
                 [attr.aria-label]="'nav.newSearch' | t">
           <ion-icon name="search-outline" class="text-xl flex-shrink-0"></ion-icon>
-          <span class="text-sm font-medium">{{ 'nav.newSearch' | t }}</span>
+          <span class="text-sm font-medium max-[379px]:sr-only">{{ 'nav.newSearch' | t }}</span>
         </button>
 
         <!-- Inicio -->
@@ -66,7 +66,7 @@
           <div class="relative">
             <ion-icon name="chatbubbles-outline" class="text-lg"></ion-icon>
             @if (unreadNotifications() > 0) {
-              <span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-danger text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+              <span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-danger text-white text-xs font-bold rounded-full flex items-center justify-center">
                 {{ unreadNotifications() > 9 ? '9+' : unreadNotifications() }}
               </span>
             }

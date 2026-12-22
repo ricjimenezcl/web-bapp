@@ -1,3 +1,4 @@
+@import '../../../../../styles/bapp-ui-kit';
 // ════════════════════════════════════════════════════════════════════
 // SERVICE-SEARCH — mapa fullscreen + sidebar glassmorphism overlay
 // ════════════════════════════════════════════════════════════════════
@@ -11,7 +12,7 @@
   min-height: calc(100dvh - 64px);
   padding: 30px 40px;
   background: var(--bw-bg);
-  background-image: radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.03), transparent 60%);
+  background-image: radial-gradient(circle at 50% 0%, rgb(var(--bapp-ch-primary) / 0.03), transparent 60%);
   box-sizing: border-box;
   color: var(--bw-text-p);
 
@@ -28,7 +29,7 @@
   min-height: 0;
   background: var(--surface-card);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: var(--bapp-radius-2xl);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   position: relative;
   // z-index: 1 crea un stacking context que contiene el z-index del floating-sidebar
@@ -76,8 +77,8 @@
   background: var(--bg-deep);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
   display: flex;
   flex-direction: column;
   z-index: 1000;
@@ -112,17 +113,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #000000;
+  background: var(--bapp-bg-base);
   padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--bapp-radius-md);
+  border: 1px solid var(--bapp-border);
   margin-bottom: 15px;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(253, 230, 138, 0.3);
+    background: var(--bapp-surface-hover);
+    border-color: rgb(var(--bapp-ch-primary) / 0.3);
   }
 }
 
@@ -142,17 +143,17 @@
 
 .loc-text {
   p {
-    font-size: 10px;
+    font-size: var(--bapp-text-xs);
     color: var(--text-s);
     text-transform: uppercase;
-    font-weight: 800;
+    font-weight: var(--bapp-font-bold);
     margin: 0 0 2px;
     letter-spacing: 0.5px;
   }
 
   h4 {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-bold);
     color: var(--text-p);
     margin: 0;
     max-width: 220px;
@@ -175,9 +176,9 @@
 
 // Búsqueda interna
 .local-search {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   padding: 16px;
   margin-bottom: 15px;
   display: flex;
@@ -187,8 +188,8 @@
 
   &:focus-within {
     border-color: var(--accent);
-    background: rgba(253, 230, 138, 0.05);
-    box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.1);
+    background: rgb(var(--bapp-ch-primary) / 0.05);
+    box-shadow: 0 0 0 3px rgb(var(--bapp-ch-primary) / 0.1);
   }
 
   svg {
@@ -204,7 +205,7 @@
     color: var(--text-p);
     width: 100%;
     outline: none;
-    font-size: 13px;
+    font-size: var(--bapp-text-sm);
     font-family: inherit;
 
     &::placeholder { color: var(--text-muted); }
@@ -225,13 +226,13 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  background: #000000;
+  background: var(--bapp-bg-base);
   border: 1px solid var(--border);
   color: var(--text-s);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 8px 14px;
-  border-radius: 20px;
+  border-radius: var(--bapp-radius-xl);
   cursor: pointer;
   white-space: nowrap;
   font-family: inherit;
@@ -240,14 +241,14 @@
   svg { width: 12px; height: 12px; flex-shrink: 0; }
 
   &:hover {
-    background: #0E0E0E;
+    background: var(--bapp-bg-base);
     color: var(--text-p);
   }
 
   &.active {
-    background: rgba(253,230,138,0.1);
+    background: rgb(var(--bapp-ch-primary) / 0.1);
     color: var(--accent);
-    border-color: rgba(253, 230, 138, 0.3);
+    border-color: rgb(var(--bapp-ch-primary) / 0.3);
   }
 }
 
@@ -259,13 +260,13 @@
 }
 
 .service-badge {
-  background: rgba(190, 32, 46, 0.1);
-  border: 1px solid rgba(190, 32, 46, 0.3);
+  background: rgb(var(--bapp-ch-danger) / 0.1);
+  border: 1px solid rgb(var(--bapp-ch-danger) / 0.3);
   color: var(--text-p);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 5px 12px;
-  border-radius: 8px;
+  border-radius: var(--bapp-radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -286,10 +287,10 @@
   gap: 4px;
   flex-shrink: 0;
   border: 1px solid var(--border);
-  border-radius: 9999px;
+  border-radius: var(--bapp-radius-full);
   padding: 4px 12px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   font-family: inherit;
   color: var(--text-s);
   background: transparent;
@@ -298,7 +299,7 @@
   transition: all 0.15s ease;
 
   &:hover { border-color: var(--accent); color: var(--accent); }
-  &--active { border-color: var(--accent); background: rgba(253,230,138,0.08); color: var(--accent); }
+  &--active { border-color: var(--accent); background: rgb(var(--bapp-ch-primary) / 0.08); color: var(--accent); }
 }
 
 // Meta
@@ -309,19 +310,19 @@
 }
 
 .results-count {
-  font-size: 11px;
-  color: #94A3B8;
-  font-weight: 600;
+  font-size: var(--bapp-text-xs);
+  color: var(--bapp-text-secondary);
+  font-weight: var(--bapp-font-semibold);
 }
 
 .contact-limit {
-  font-size: 11px;
+  font-size: var(--bapp-text-xs);
   color: var(--text-s);
   display: flex;
   align-items: center;
   gap: 3px;
 
-  &--danger { color: #FCA5A5; font-weight: 700; }
+  &--danger { color: var(--bapp-red-400); font-weight: var(--bapp-font-bold); }
 }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -340,9 +341,9 @@
 
 // ── Provider card — glassmorphism floating ────────────────────────────
 .pro-card-floating {
-  background: #0E0E0E; // 🔥 cambio clave
+  background: var(--bapp-bg-base); // 🔥 cambio clave
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--bapp-radius-lg);
   padding: 16px;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -353,23 +354,23 @@
 
   // Hover pasivo — misma regla que profile stat-card:hover
   &:hover {
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--bapp-border);
     transform: translateY(-2px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 
     // Efecto de escala del ícono de ubicación on hover
     .location-icon {
       transform: scale(1.6);
-      filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.6));
+      filter: drop-shadow(0 0 10px rgb(var(--bapp-ch-primary) / 0.6));
     }
   }
 
   // Activo sincronizado con mapa — igual que nav-item--active del profile
   &.pro-card-floating--active {
-    background: #161616;
-    border-color: rgba(255, 255, 255, 0.08);
+    background: var(--bapp-bg-base);
+    border-color: var(--bapp-border);
 
-    .card-info h3 { color: #FDE68A; }
+    .card-info h3 { color: var(--bapp-color-primary-light); }
   }
 
   &.pro-card-floating--skeleton {
@@ -405,37 +406,37 @@
 
   h4 {
     margin: 0;
-    color: #F9FAFB;
-    font-size: 14px;
-    font-weight: 800;
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-bold);
   }
 
   p {
     margin: 0;
-    color: #CBD5E1;
-    font-size: 12px;
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-xs);
     line-height: 1.35;
   }
 }
 
 .provider-locked-badge {
-  background: rgba(253, 230, 138, 0.16);
-  border: 1px solid rgba(253, 230, 138, 0.32);
-  color: #FDE68A;
-  font-size: 10px;
-  font-weight: 800;
+  background: rgb(var(--bapp-ch-primary) / 0.16);
+  border: 1px solid rgb(var(--bapp-ch-primary) / 0.32);
+  color: var(--bapp-color-primary-light);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--bapp-radius-full);
 }
 
 .provider-locked-btn {
   margin-top: 2px;
   border: none;
-  border-radius: 10px;
-  background: #FDE68A;
-  color: #000;
-  font-size: 12px;
-  font-weight: 800;
+  border-radius: var(--bapp-radius-md);
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-color-on-primary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 8px 10px;
   cursor: pointer;
 }
@@ -447,8 +448,8 @@
 
 // Tag de categoría — arriba del main (igual que referencia)
 .card-tag {
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-s);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -473,19 +474,19 @@
 .card-img {
   width: 56px;
   height: 56px;
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   object-fit: cover;
-  border: 1.5px solid #FFF9C4;  // 🔥 Amarillo BAPP destacado (igual que mobile)
+  border: 1.5px solid var(--bapp-color-primary-light);  // 🔥 Amarillo BAPP destacado (igual que mobile)
   flex-shrink: 0;
   display: block;
 
   &.card-img--fallback {
-    background: rgba(253, 230, 138, 0.08);
-    border: 1.5px solid #FFF9C4;
+    background: rgb(var(--bapp-ch-primary) / 0.08);
+    border: 1.5px solid var(--bapp-color-primary-light);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(253, 230, 138, 0.35);
+    color: rgb(var(--bapp-ch-primary) / 0.35);
 
     svg { width: 24px; height: 24px; }
   }
@@ -499,7 +500,7 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #10B981;
+  background: var(--bapp-color-success);
   border: 2px solid var(--bg-deep);
 }
 
@@ -528,8 +529,8 @@
   min-width: 0;  // Permite que el contenedor se comprima
 
   h3 {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: var(--bapp-text-md);
+    font-weight: var(--bapp-font-bold);
     color: var(--text-p);
     margin: 0;
     line-height: 1.3;
@@ -543,8 +544,8 @@
 
 // 🔥 PROVIDER RATE (tarifa por hora)
 .provider-rate {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   color: var(--accent);
   flex-shrink: 0;
   white-space: nowrap;
@@ -556,9 +557,9 @@
   align-items: center;
   gap: 4px;  // Separación entre icono y texto
   padding: 3px 8px 3px 6px;  // Más padding a la derecha
-  border-radius: 12px;
-  font-size: 11px;  // Ajustado para web
-  font-weight: 700;
+  border-radius: var(--bapp-radius-md);
+  font-size: var(--bapp-text-xs);  // Ajustado para web
+  font-weight: var(--bapp-font-bold);
   line-height: 1;
   flex-shrink: 0;  // Nunca se comprime
   white-space: nowrap;  // No rompe en varias líneas
@@ -576,25 +577,25 @@
 
   // ✅ VERDE: Identidad verificada
   &.verified {
-    background: rgba(16, 185, 129, 0.15);  // Fondo verde translúcido
-    color: #10B981;  // Verde
-    border: 1px solid rgba(16, 185, 129, 0.35);  // Borde verde sutil
+    background: rgb(var(--bapp-ch-success) / 0.15);  // Fondo verde translúcido
+    color: var(--bapp-color-success);  // Verde
+    border: 1px solid rgb(var(--bapp-ch-success) / 0.35);  // Borde verde sutil
     
     svg {
-      color: #10B981;
-      filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.6));
+      color: var(--bapp-color-success);
+      filter: drop-shadow(0 0 4px rgb(var(--bapp-ch-success) / 0.6));
     }
   }
 
   // ❌ ROJO: Identidad no verificada
   &.rejected {
-    background: rgba(239, 68, 68, 0.15);  // Fondo rojo translúcido
-    color: #EF4444;  // Rojo
-    border: 1px solid rgba(239, 68, 68, 0.35);  // Borde rojo sutil
+    background: rgb(var(--bapp-ch-danger) / 0.15);  // Fondo rojo translúcido
+    color: var(--bapp-color-danger);  // Rojo
+    border: 1px solid rgb(var(--bapp-ch-danger) / 0.35);  // Borde rojo sutil
     
     svg {
-      color: #EF4444;
-      filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.6));
+      color: var(--bapp-color-danger);
+      filter: drop-shadow(0 0 4px rgb(var(--bapp-ch-danger) / 0.6));
     }
   }
 }
@@ -610,8 +611,8 @@
 // Rating — amarillo, en card-info (igual que referencia)
 .rating {
   color: var(--accent);
-  font-weight: 700;
-  font-size: 13px;
+  font-weight: var(--bapp-font-bold);
+  font-size: var(--bapp-text-sm);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -632,13 +633,13 @@
   
   .rating-count {
     color: var(--text-s);
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
   }
 }
 
 // 🔥 PROVIDER DESCRIPTION (descripción del proveedor)
 .provider-desc {
-  font-size: 12px;
+  font-size: var(--bapp-text-xs);
   color: var(--text-s);
   line-height: 1.4;
   margin: 0 0 12px 0;
@@ -655,13 +656,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--bapp-text-xs);
   margin-top: 12px;
 }
 
 .distance {
   color: var(--text-s);
-  font-weight: 600;
+  font-weight: var(--bapp-font-semibold);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -679,7 +680,7 @@
 .card-chevron {
   width: 14px;
   height: 14px;
-  color: rgba(255, 255, 255, 0.24);
+  color: var(--bapp-text-tertiary);
   flex-shrink: 0;
   transition: color 0.2s ease;
 }
@@ -688,8 +689,8 @@
 .sk-avatar {
   width: 56px;
   height: 56px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--bapp-radius-md);
+  background: var(--bapp-surface-hover);
   flex-shrink: 0;
   animation: pulse 1.8s ease-in-out infinite;
 }
@@ -702,12 +703,12 @@
 }
 
 .sk-line {
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--bapp-radius-xs);
+  background: var(--bapp-surface-hover);
   animation: pulse 1.8s ease-in-out infinite;
 }
 
-.sk-tag        { width: 35%; height: 9px;  border-radius: 4px; background: rgba(255,255,255,0.06); animation: pulse 1.8s ease-in-out infinite; margin-bottom: 10px; }
+.sk-tag        { width: 35%; height: 9px;  border-radius: 4px; background: var(--bapp-surface-hover); animation: pulse 1.8s ease-in-out infinite; margin-bottom: 10px; }
 .sk-line--name   { width: 65%; height: 13px; }
 .sk-line--rating { width: 45%; height: 11px; }
 .sk-line--dist   { width: 40%; height: 10px; }
@@ -730,27 +731,27 @@
 .list-empty-icon {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--bapp-radius-lg);
   background: rgba(0,0,0,0.2);
   border: 1px dashed var(--border-light);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 8px;
-  color: rgba(253, 230, 138, 0.35);
+  color: rgb(var(--bapp-ch-primary) / 0.35);
 
   svg { width: 26px; height: 26px; }
 }
 
 .list-empty-title {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-p);
   margin: 0;
 }
 
 .list-empty-sub {
-  font-size: 12px;
+  font-size: var(--bapp-text-xs);
   color: var(--text-s);
   margin: 0;
   line-height: 1.5;
@@ -761,11 +762,11 @@
   margin-top: 10px;
   background: var(--accent);
   border: none;
-  color: #000;
-  border-radius: 14px;
+  color: var(--bapp-color-on-primary);
+  border-radius: var(--bapp-radius-lg);
   padding: 7px 18px;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -784,9 +785,9 @@
     align-items: center;
     gap: 6px;
     padding: 9px 18px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 700;
+    border-radius: var(--bapp-radius-full);
+    font-size: var(--bapp-text-xs);
+    font-weight: var(--bapp-font-bold);
     font-family: inherit;
     background: transparent;
     border: none;
@@ -797,7 +798,7 @@
     svg { width: 15px; height: 15px; }
 
     &.active {
-      background: rgba(253, 230, 138, 0.15);
+      background: rgb(var(--bapp-ch-primary) / 0.15);
       color: var(--accent);
     }
   }
@@ -821,7 +822,7 @@
     right: 0;
     z-index: 1100;
     background: var(--bg-deep);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--bapp-border);
     height: 48px;
     flex-shrink: 0;
     backdrop-filter: blur(12px);
@@ -834,8 +835,8 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
     font-family: inherit;
     color: var(--text-s);
     background: transparent;
@@ -858,12 +859,12 @@
 
   .mobile-tab-badge {
     background: var(--bapp-red);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 800;
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-text-xs);
+    font-weight: var(--bapp-font-bold);
     line-height: 1;
     padding: 2px 5px;
-    border-radius: 999px;
+    border-radius: var(--bapp-radius-full);
     min-width: 18px;
     text-align: center;
   }
@@ -906,7 +907,7 @@
   // Header visible con búsqueda + filtros en el panel de proveedores
   .sidebar-header {
     padding: 12px 14px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--bapp-border);
     flex-shrink: 0;
   }
 
@@ -982,9 +983,9 @@
 
 // Barra de búsqueda mejorada
 .ref-search-bar {
-  background: #0A0A0C;
+  background: var(--bapp-bg-base);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--bapp-radius-lg);
   padding: 14px 16px;
   display: flex;
   align-items: center;
@@ -993,8 +994,8 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:focus-within {
-    border-color: rgba(253, 230, 138, 0.5);
-    box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.08);
+    border-color: rgb(var(--bapp-ch-primary) / 0.5);
+    box-shadow: 0 0 0 3px rgb(var(--bapp-ch-primary) / 0.08);
   }
 
   svg {
@@ -1011,7 +1012,7 @@
     width: 100%;
     outline: none;
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--bapp-text-sm);
 
     &::placeholder { color: var(--text-muted); }
   }
@@ -1020,9 +1021,9 @@
 // Contenedor segmentado
 .ref-segmented-control {
   display: flex;
-  background: #0A0A0C;
+  background: var(--bapp-bg-base);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   padding: 4px;
   gap: 4px;
   margin-bottom: 15px;
@@ -1036,9 +1037,9 @@
   justify-content: center;
   gap: 6px;
   padding: 10px 8px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: var(--bapp-radius-sm);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   font-family: inherit;
   color: var(--text-s);
   background: transparent;
@@ -1053,15 +1054,15 @@
 
   &:hover:not(.active) {
     color: var(--text-p);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--bapp-surface-hover);
   }
 
   // .active — mismo patrón que el original [class.active]
   &.active {
-    background: rgba(253, 230, 138, 0.1);
+    background: rgb(var(--bapp-ch-primary) / 0.1);
     color: var(--accent);
-    border: 1px solid rgba(253, 230, 138, 0.3);
-    box-shadow: 0 2px 8px rgba(253, 230, 138, 0.08);
+    border: 1px solid rgb(var(--bapp-ch-primary) / 0.3);
+    box-shadow: 0 2px 8px rgb(var(--bapp-ch-primary) / 0.08);
   }
 }
 
@@ -1103,10 +1104,10 @@
   gap: 4px;
   flex-shrink: 0;
   border: 1px solid var(--border);
-  border-radius: 9999px;
+  border-radius: var(--bapp-radius-full);
   padding: 4px 12px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   font-family: inherit;
   color: var(--text-s);
   background: transparent;
@@ -1122,7 +1123,7 @@
   // .active — mismo patrón que el original [class.active]
   &.active {
     border-color: var(--accent);
-    background: rgba(253, 230, 138, 0.08);
+    background: rgb(var(--bapp-ch-primary) / 0.08);
     color: var(--accent);
   }
 }
@@ -1136,9 +1137,9 @@
 }
 
 .ref-results-count {
-  font-size: 11px;
+  font-size: var(--bapp-text-xs);
   color: var(--text-s);
-  font-weight: 600;
+  font-weight: var(--bapp-font-semibold);
 }
 
 // Badge resultados mapa (derecha)
@@ -1153,7 +1154,7 @@
   background: var(--surface-card);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
-  border-radius: 9999px;
+  border-radius: var(--bapp-radius-full);
   padding: 6px 14px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
@@ -1186,9 +1187,9 @@
   z-index: 901;
   width: min(92vw, 400px);
   height: fit-content;
-  background: var(--surface-pro, #1a1a1e);
-  border: 1px solid rgba(167, 243, 208, 0.2);
-  border-radius: 20px;
+  background: var(--surface-pro, var(--bapp-bg-base));
+  border: 1px solid rgb(var(--bapp-ch-success) / 0.2);
+  border-radius: var(--bapp-radius-xl);
   padding: 32px 24px 24px;
   display: flex;
   flex-direction: column;
@@ -1205,8 +1206,8 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 2px;
+    background: var(--bapp-surface-active);
+    border-radius: var(--bapp-radius-xs);
   }
 
   &__close {
@@ -1215,46 +1216,46 @@
     right: 14px;
     background: transparent;
     border: none;
-    color: var(--text-tertiary, #888);
+    color: var(--text-tertiary, var(--bapp-text-secondary));
     cursor: pointer;
     padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 6px;
+    border-radius: var(--bapp-radius-sm);
     transition: color 0.2s;
 
     svg { width: 18px; height: 18px; }
 
-    &:hover { color: var(--cream, #fff); }
+    &:hover { color: var(--cream, var(--bapp-text-primary)); }
   }
 
   &__icon {
     width: 56px;
     height: 56px;
-    border-radius: 16px;
-    background: rgba(167, 243, 208, 0.12);
-    border: 1px solid rgba(167, 243, 208, 0.25);
+    border-radius: var(--bapp-radius-lg);
+    background: rgb(var(--bapp-ch-success) / 0.12);
+    border: 1px solid rgb(var(--bapp-ch-success) / 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #A7F3D0;
+    color: var(--bapp-green-400);
     margin-bottom: 4px;
 
     svg { width: 28px; height: 28px; }
   }
 
   &__title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--cream, #fff);
+    font-size: var(--bapp-text-lg);
+    font-weight: var(--bapp-font-bold);
+    color: var(--cream, var(--bapp-text-primary));
     text-align: center;
     margin: 0;
   }
 
   &__sub {
-    font-size: 13px;
-    color: var(--text-p, #aaa);
+    font-size: var(--bapp-text-sm);
+    color: var(--text-p, var(--bapp-text-secondary));
     text-align: center;
     line-height: 1.55;
     margin: 0 0 8px;
@@ -1275,12 +1276,12 @@
     gap: 8px;
     width: 100%;
     padding: 12px 16px;
-    background: #A7F3D0;
-    color: #0a0a0c;
+    background: var(--bapp-green-400);
+    color: var(--bapp-bg-base);
     border: none;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
+    border-radius: var(--bapp-radius-md);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-bold);
     cursor: pointer;
     transition: opacity 0.2s;
 
@@ -1293,17 +1294,21 @@
     width: 100%;
     padding: 11px 16px;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
-    color: var(--text-p, #aaa);
-    font-size: 13px;
-    font-weight: 500;
+    border: 1px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-md);
+    color: var(--text-p, var(--bapp-text-secondary));
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-medium);
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s;
 
     &:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      color: var(--cream, #fff);
+      border-color: var(--bapp-border-medium);
+      color: var(--cream, var(--bapp-text-primary));
     }
   }
 }
+
+// ═══ BAPP UI Kit: Cards ═════════════════════════════════════════════
+.pro-card-floating { @include kit-card; }
+.service-badge { @include kit-badge(--bapp-ch-primary); }

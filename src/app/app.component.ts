@@ -103,9 +103,9 @@ import { TPipe } from './shared/pipes/t.pipe';
 
     .se-modal {
       width: min(420px, 100%);
-      background: #101010;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      background: var(--bapp-bg-base);
+      border: 1px solid var(--bapp-border);
+      border-radius: var(--bapp-radius-lg);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       animation: se-pop-in 0.2s ease;
@@ -118,8 +118,8 @@ import { TPipe } from './shared/pipes/t.pipe';
 
     .se-header {
       padding: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(245, 158, 11, 0.14);
+      border-bottom: 1px solid var(--bapp-border);
+      background: rgb(var(--bapp-ch-primary) / 0.14);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -128,28 +128,28 @@ import { TPipe } from './shared/pipes/t.pipe';
     .se-icon {
       width: 40px;
       height: 40px;
-      background: rgba(245, 158, 11, 0.2);
-      border-radius: 12px;
+      background: rgb(var(--bapp-ch-primary) / 0.2);
+      border-radius: var(--bapp-radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fbbf24;
-      font-size: 24px;
+      color: var(--bapp-amber-400);
+      font-size: var(--bapp-text-2xl);
     }
 
     .se-header h3 {
       margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #f9fafb;
+      font-size: var(--bapp-text-md);
+      font-weight: var(--bapp-font-bold);
+      color: var(--bapp-text-primary);
     }
 
     .se-message {
       margin: 0;
       padding: 18px;
-      color: #cbd5e1;
+      color: var(--bapp-text-secondary);
       line-height: 1.6;
-      font-size: 14px;
+      font-size: var(--bapp-text-sm);
     }
 
     .se-actions {
@@ -160,18 +160,18 @@ import { TPipe } from './shared/pipes/t.pipe';
 
     .se-btn {
       border: none;
-      border-radius: 10px;
+      border-radius: var(--bapp-radius-md);
       padding: 10px 20px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: var(--bapp-text-sm);
+      font-weight: var(--bapp-font-bold);
       cursor: pointer;
-      background: #fde68a;
-      color: #111827;
+      background: var(--bapp-color-primary-light);
+      color: var(--bapp-bg-base);
       transition: background 0.15s ease;
     }
 
     .se-btn:hover {
-      background: #fcd34d;
+      background: var(--bapp-color-primary);
     }
   `],
 })

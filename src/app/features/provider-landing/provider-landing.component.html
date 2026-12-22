@@ -29,7 +29,7 @@
       <!-- CTA -->
       <button type="button"
          (click)="openRegisterModal()"
-         class="bg-primary-500 text-surface-base font-bold text-[11px] sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-primary-400 active:scale-95 transition-all duration-150 shadow-lg shadow-primary-500/20 whitespace-nowrap shrink-0">
+         class="bg-primary-500 text-surface-base font-bold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-primary-400 active:scale-95 transition-all duration-150 shadow-lg shadow-primary-500/20 whitespace-nowrap shrink-0">
         <span class="sm:hidden">Registrarme</span>
         <span class="hidden sm:inline">Registrarme Gratis →</span>
       </button>
@@ -574,7 +574,7 @@
             <button
               class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-surface-raised transition-colors"
               (click)="toggleFaq($index)">
-              <span class="font-semibold text-text-primary text-base">{{ faq.question }}</span>
+              <span class="min-w-0 flex-1 font-semibold text-text-primary text-base">{{ faq.question }}</span>
               <div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-200"
                    [class.rotate-180]="activeFaqIndex() === $index">
                 <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -801,7 +801,7 @@
               <span class="text-gray-400 text-sm mt-1 block">Validando contenido...</span>
             }
             @if (rf['name'].touched && rf['name'].errors?.['offensiveContent']) {
-              <div class="mt-2 rounded-xl border border-[#FDE68A]/40 bg-[#1A1D25] px-3 py-2 text-xs text-[#FDE68A] [font-family:'Plus_Jakarta_Sans',ui-sans-serif,system-ui]">
+              <div class="mt-2 rounded-xl border border-primary/40 bg-surface-card px-3 py-2 text-xs text-primary-300 font-sans">
                 <div class="flex items-start gap-2">
                   <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v4m0 4h.01M4.93 19h14.14c1.54 0 2.5-1.67 1.73-3L13.73 3c-.77-1.33-2.69-1.33-3.46 0L3.2 16c-.77 1.33.19 3 1.73 3z"/>

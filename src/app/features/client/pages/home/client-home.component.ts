@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import { BookingService } from '../../../../core/services/booking.service';
+import { BookingResponse } from '../../../../core/models/booking.model';
 import { NotificationStateService } from '../../../../core/services/notification-state.service';
 
 interface StatItem {
@@ -52,91 +53,89 @@ interface Transaction {
         </button>
       </header>
 
-      <section class="stats-grid" aria-label="Resumen del cliente">
-        <article class="stat-card stat-card--gold" *ngFor="let item of stats()">
-          <span class="stat-card__label">{{ item.label }}</span>
-          <strong class="stat-card__value">{{ item.value }}</strong>
-          <small class="stat-card__detail">{{ item.detail }}</small>
-        </article>
-      </section>
-
-      <section class="panel-grid">
-        <article class="panel panel--wide">
-          <div class="panel__header">
-            <h2>Actividad de búsqueda</h2>
-            <a routerLink="/client/categories">Buscar ahora</a>
+      <section class="library-grid" aria-label="Resumen del cliente">
+        <article class="lib-card">
+          <div class="lib-card__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
           </div>
-
-          <div class="search-activity-box">
-            <strong class="search-activity-value">{{ searchesToday() }}</strong>
-            <span class="search-activity-label">
-              {{ searchesToday() === 1 ? 'búsqueda realizada hoy' : 'búsquedas realizadas hoy' }}
-            </span>
+          <h2 class="lib-card__title">Actividad de búsqueda</h2>
+          <p class="lib-card__count">
+            <strong>{{ searchesToday() }}</strong>
+            <span>{{ searchesToday() === 1 ? 'búsqueda realizada hoy' : 'búsquedas realizadas hoy' }}</span>
+          </p>
+          <div class="lib-card__footer">
+            <small class="lib-card__tag">Búsquedas hoy</small>
+            <a class="lib-card__link" routerLink="/client/categories">Buscar ahora</a>
           </div>
         </article>
 
-        <article class="panel">
-          <div class="panel__header">
-            <h2>Mensajes</h2>
-            <span>Hoy</span>
+        <article class="lib-card">
+          <div class="lib-card__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
           </div>
-
-          <ul class="list compact">
-            <li class="list__item" *ngFor="let item of messages()">
-              <div class="list__main">
-                <span class="list__avatar">{{ item.name.slice(0, 1) }}</span>
-                <div>
+          <h2 class="lib-card__title">Mensajes</h2>
+          <p class="lib-card__count">
+            <strong>{{ stats()[1].value }}</strong>
+            <span>{{ stats()[1].detail }}</span>
+          </p>
+          <div class="lib-card__footer">
+            <small class="lib-card__tag">Hoy</small>
+            <ul class="lib-list" *ngIf="messages().length">
+              <li class="lib-list__item" *ngFor="let item of messages()">
+                <div class="lib-list__main">
                   <strong>{{ item.name }}</strong>
                   <small>{{ item.preview }}</small>
                 </div>
-              </div>
-              <div class="list__meta">
-                <span class="list__time">{{ item.time }}</span>
-                <span class="counter" *ngIf="item.unread > 0">{{ item.unread }}</span>
-              </div>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section class="panel-grid panel-grid--bottom">
-        <article class="panel">
-          <div class="panel__header">
-            <h2>Reservas</h2>
-            <a routerLink="/client/tabs/bookings">Ver agenda</a>
+                <div class="lib-list__meta">
+                  <span class="lib-list__time">{{ item.time }}</span>
+                  <span class="counter" *ngIf="item.unread > 0">{{ item.unread }}</span>
+                </div>
+              </li>
+            </ul>
           </div>
+        </article>
 
-          <ul class="list compact">
-            <li class="list__item booking" *ngFor="let item of bookings()">
-              <div class="list__main">
-                <div>
+        <article class="lib-card">
+          <div class="lib-card__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h2 class="lib-card__title">Reservas</h2>
+          <p class="lib-card__count">
+            <strong>{{ stats()[2].value }}</strong>
+            <span>{{ stats()[2].detail }}</span>
+          </p>
+          <div class="lib-card__footer">
+            <a class="lib-card__link" routerLink="/client/tabs/bookings">Ver agenda</a>
+            <ul class="lib-list" *ngIf="bookings().length">
+              <li class="lib-list__item" *ngFor="let item of bookings()">
+                <div class="lib-list__main">
                   <strong>{{ item.title }}</strong>
                   <small>{{ item.client }}</small>
                 </div>
-              </div>
-              <div class="booking__meta">
-                <span>{{ item.date }}</span>
-                <em [class]="'state state--' + item.state.toLowerCase()">{{ item.state }}</em>
-              </div>
-            </li>
-          </ul>
+                <div class="lib-list__meta">
+                  <span class="lib-list__time">{{ item.date }}</span>
+                  <em [class]="'state state--' + item.state.toLowerCase()">{{ item.state }}</em>
+                </div>
+              </li>
+            </ul>
+          </div>
         </article>
 
-        <article class="panel plan-panel">
-          <div class="panel__header">
-            <h2>Plan</h2>
-            <span>{{ activePlan()?.status || 'Sin plan' }}</span>
+        <article class="lib-card">
+          <div class="lib-card__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
           </div>
-
-          <div class="plan-box">
-            <div class="plan-box__header">
-              <span class="plan-badge">{{ activePlan()?.name || 'Plan Gratuito' }}</span>
-            </div>
-            <ul *ngIf="activePlan()">
+          <h2 class="lib-card__title">Plan</h2>
+          <p class="lib-card__count">
+            <strong>{{ activePlan()?.name || 'Plan Gratuito' }}</strong>
+            <span>{{ activePlan()?.status || 'Sin plan' }}</span>
+          </p>
+          <div class="lib-card__footer">
+            <ul class="lib-plan" *ngIf="activePlan()">
               <li>Plan activo desde {{ activePlan()?.startDate }}</li>
               <li>Vence el {{ activePlan()?.endDate }}</li>
             </ul>
-            <ul *ngIf="!activePlan()">
+            <ul class="lib-plan" *ngIf="!activePlan()">
               <li>Acceso básico sin límites</li>
               <li>Atención estándar</li>
             </ul>
@@ -150,6 +149,8 @@ interface Transaction {
   `,
   styles: [
     `
+      @import '../../../../../styles/bapp-ui-kit';
+
       :host {
         display: block;
         width: 100%;
@@ -157,357 +158,190 @@ interface Transaction {
 
       .client-home {
         display: grid;
-        gap: 1.25rem;
-        padding: 1.2rem 1rem 2rem;
-        color: #f5f7fb;
+        gap: var(--bapp-gap-grid);
+        padding: var(--bapp-space-4) var(--bapp-space-4) var(--bapp-space-6);
+        color: var(--bapp-text-primary);
       }
 
       .page-header,
-      .stats-grid,
-      .panel-grid {
-        width: min(100%, 1200px);
+      .library-grid {
+        width: min(100%, calc(var(--bapp-container-xl) - 2 * var(--bapp-space-4)));
         margin: 0 auto;
       }
 
       .page-header {
+        @include kit-hero;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
+        gap: var(--bapp-space-4);
+        padding: var(--bapp-pad-hero);
       }
 
       .eyebrow {
         margin: 0;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        font-size: 0.7rem;
-        color: #d6ba79;
-        font-weight: 800;
+        font-size: var(--bapp-text-xs);
+        color: var(--bapp-color-primary);
+        font-weight: var(--bapp-font-bold);
       }
 
       h1 {
-        margin: 0.15rem 0 0;
-        font-size: clamp(2rem, 3vw, 2.7rem);
+        margin: var(--bapp-space-1) 0 0;
+        font-size: var(--bapp-text-3xl);
+        font-weight: var(--bapp-font-bold);
         line-height: 1.05;
-        letter-spacing: -0.06em;
       }
 
-      .primary-action,
-      .secondary-action {
-        border: none;
-        border-radius: 999px;
-        font-weight: 800;
-        cursor: pointer;
-      }
+      .primary-action { @include kit-btn-primary; flex-shrink: 0; }
+      .secondary-action { @include kit-btn-secondary; }
 
-      .primary-action {
-        padding: 0.8rem 1.1rem;
-        background: linear-gradient(135deg, #d7c785, #b19052);
-        color: #17130f;
-      }
-
-      .stats-grid {
+      .library-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.9rem;
+        gap: var(--bapp-gap-grid);
+        align-items: stretch;
       }
 
-      .stat-card {
-        display: grid;
-        gap: 0.45rem;
-        padding: 1rem 1.05rem;
-        background: rgba(13, 18, 27, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 22px;
-      }
-
-      .stat-card--gold {
-        background: linear-gradient(135deg, rgba(185, 150, 80, 0.18), rgba(12, 18, 27, 0.96));
-      }
-
-      .stat-card--blue {
-        background: linear-gradient(135deg, rgba(70, 95, 220, 0.16), rgba(12, 18, 27, 0.96));
-      }
-
-      .stat-card--green {
-        background: linear-gradient(135deg, rgba(46, 182, 122, 0.15), rgba(12, 18, 27, 0.96));
-      }
-
-      .stat-card__label {
-        color: rgba(229, 234, 245, 0.76);
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-
-      .stat-card__value {
-        font-size: clamp(1.6rem, 2vw, 2.2rem);
-        line-height: 1;
-        letter-spacing: -0.05em;
-      }
-
-      .stat-card__detail {
-        color: rgba(229, 234, 245, 0.74);
-        font-size: 0.8rem;
-      }
-
-      .panel-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
-        gap: 1rem;
-      }
-
-      .panel {
-        display: grid;
-        gap: 0.8rem;
-        padding: 1rem 1rem 0.8rem;
-        background: rgba(13, 18, 27, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 24px;
-      }
-
-      .panel__header {
+      /* Card estilo "Exercise Library": icono con gradiente, título, contador y pie con divisor */
+      .lib-card {
+        @include kit-card;
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
+        min-width: 0;
+        padding: var(--bapp-pad-card);
+      }
+
+      .lib-card__icon {
+        display: flex;
         align-items: center;
-        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: var(--bapp-space-3);
+        padding: var(--bapp-space-5);
+        border-radius: var(--bapp-radius-lg);
+        background: linear-gradient(135deg, rgb(var(--bapp-ch-primary) / 0.2), rgb(var(--bapp-ch-primary-dark) / 0.1));
+        color: var(--bapp-color-primary);
+        svg { width: 28px; height: 28px; flex-shrink: 0; }
       }
 
-      .panel__header h2 {
+      .lib-card__title {
+        margin: 0 0 var(--bapp-space-1);
+        font-size: var(--bapp-text-md);
+        font-weight: var(--bapp-font-semibold);
+        line-height: 1.25;
+      }
+
+      .lib-card__count {
         margin: 0;
-        font-size: 1.05rem;
-      }
-
-      .panel__header a,
-      .panel__header span {
-        color: #d8bd78;
-        text-decoration: none;
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      .search-activity-box {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
-        gap: 0.6rem;
-        padding: 1.2rem 1rem;
-        border-radius: 18px;
-        background: linear-gradient(155deg, rgba(214, 183, 106, 0.12), rgba(47, 66, 131, 0.12));
-        border: 1px solid rgba(214, 183, 106, 0.28);
+        gap: var(--bapp-space-2);
+        min-width: 0;
+        color: var(--bapp-text-secondary);
+        font-size: var(--bapp-text-xs);
+        strong {
+          @include kit-stat-value(var(--bapp-text-primary));
+          font-size: var(--bapp-text-2xl);
+          overflow-wrap: anywhere;
+        }
       }
 
-      .search-activity-value {
-        font-size: clamp(1.8rem, 3vw, 2.4rem);
-        line-height: 1;
-        color: #f5f7fb;
+      .lib-card__footer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--bapp-space-3);
+        align-content: start;
+        margin-top: var(--bapp-space-3);
+        padding-top: var(--bapp-space-3);
+        border-top: 1px solid rgb(var(--bapp-ch-primary) / 0.1);
+        flex: 1 1 auto;
       }
 
-      .search-activity-label {
-        color: rgba(229, 234, 245, 0.74);
-        font-size: 0.85rem;
+      .lib-card__tag,
+      .lib-card__link {
+        color: var(--bapp-color-primary);
+        font-size: var(--bapp-text-xs);
+        text-decoration: none;
       }
 
-      .list {
+      .lib-card__link {
+        font-weight: var(--bapp-font-semibold);
+        &:hover { text-decoration: underline; }
+      }
+
+      .lib-list {
         list-style: none;
         margin: 0;
         padding: 0;
         display: grid;
-        gap: 0.7rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--bapp-space-2);
       }
 
-      .list.compact {
-        gap: 0.6rem;
-      }
-
-      .list__item {
+      .lib-list__item {
+        @include kit-list-item;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.8rem 0.75rem;
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 18px;
-      }
-
-      .list__main {
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
+        gap: var(--bapp-space-2);
         min-width: 0;
+        padding: var(--bapp-space-2) var(--bapp-space-3);
       }
 
-      .list__badge,
-      .list__avatar {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #d7c785, #8ea7ff);
-        color: #0d1117;
-        font-weight: 800;
-        flex-shrink: 0;
-      }
+      .lib-list__main { min-width: 0; }
 
-      .list__main strong,
-      .booking__meta strong {
+      .lib-list__main strong,
+      .lib-list__main small {
         display: block;
-        font-size: 0.9rem;
-      }
-
-      .list__main small,
-      .booking__meta small {
-        display: block;
-        color: rgba(227, 233, 245, 0.7);
-        font-size: 0.73rem;
-      }
-
-      .list__time {
-        color: rgba(227, 233, 245, 0.72);
-        font-size: 0.72rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
         white-space: nowrap;
       }
 
-      .list__meta {
-        display: grid;
-        justify-items: end;
-        gap: 0.3rem;
-      }
+      .lib-list__main strong { font-size: var(--bapp-text-sm); font-weight: var(--bapp-font-semibold); }
+      .lib-list__main small { color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); }
+
+      .lib-list__meta { display: grid; justify-items: end; gap: var(--bapp-space-1); flex-shrink: 0; }
+      .lib-list__time { color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); white-space: nowrap; }
 
       .counter {
         display: inline-grid;
         place-items: center;
-        min-width: 18px;
-        height: 18px;
-        border-radius: 999px;
-        background: #d7b76e;
-        color: #1b160d;
-        font-size: 0.68rem;
-        font-weight: 800;
-        padding: 0 0.35rem;
+        min-width: 20px;
+        height: 20px;
+        border-radius: var(--bapp-radius-full);
+        background: var(--bapp-gradient-primary);
+        color: var(--bapp-color-on-primary);
+        font-size: var(--bapp-text-xs);
+        font-weight: var(--bapp-font-bold);
+        padding: 0 var(--bapp-space-2);
       }
 
-      .booking {
-        align-items: flex-start;
-      }
+      .state { @include kit-badge(--bapp-ch-primary); font-style: normal; }
+      .state--confirmada { @include kit-badge(--bapp-ch-success); }
+      .state--pendiente { @include kit-badge(--bapp-ch-warning); }
+      .state--finalizada { @include kit-badge(--bapp-ch-text-secondary); }
 
-      .booking__meta {
-        display: grid;
-        justify-items: end;
-        gap: 0.3rem;
-      }
-
-      .booking__meta span {
-        color: rgba(227, 233, 245, 0.7);
-        font-size: 0.72rem;
-      }
-
-      .state {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.2rem 0.45rem;
-        border-radius: 999px;
-        font-style: normal;
-        font-size: 0.68rem;
-        font-weight: 800;
-      }
-
-      .state--confirmada {
-        background: rgba(76, 201, 140, 0.18);
-        color: #8ae5b9;
-      }
-
-      .state--pendiente {
-        background: rgba(255, 186, 92, 0.15);
-        color: #f6c988;
-      }
-
-      .state--finalizada {
-        background: rgba(109, 118, 255, 0.16);
-        color: #a6b4ff;
-      }
-
-      .plan-panel {
-        min-height: 100%;
-      }
-
-      .plan-box {
-        display: grid;
-        gap: 1rem;
-        padding: 0.8rem;
-        border-radius: 18px;
-        background: linear-gradient(155deg, rgba(214, 183, 106, 0.12), rgba(47, 66, 131, 0.12));
-        border: 1px solid rgba(214, 183, 106, 0.28);
-      }
-
-      .plan-box__header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-      }
-
-      .plan-badge {
-        display: inline-flex;
-        padding: 0.35rem 0.6rem;
-        border-radius: 999px;
-        background: rgba(215, 183, 106, 0.18);
-        border: 1px solid rgba(215, 183, 106, 0.25);
-        color: #e9d39a;
-        font-size: 0.7rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-
-      .plan-box__header strong {
-        font-size: 1.8rem;
-      }
-
-      .plan-box ul {
+      .lib-plan {
         margin: 0;
-        padding-left: 1.1rem;
-        color: rgba(235, 240, 248, 0.82);
+        padding-left: var(--bapp-space-5);
         display: grid;
-        gap: 0.45rem;
+        gap: var(--bapp-space-1);
+        color: var(--bapp-text-secondary);
+        font-size: var(--bapp-text-sm);
       }
 
-      .secondary-action {
-        padding: 0.75rem 1rem;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        color: #f4f7ff;
-      }
-
-      @media (max-width: 900px) {
-        .stats-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .panel-grid {
-          grid-template-columns: 1fr;
-        }
+      @media (max-width: 1100px) {
+        .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       @media (max-width: 560px) {
-        .client-home {
-          padding-top: 0.9rem;
-        }
-
-        .page-header {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        .primary-action {
-          width: 100%;
-        }
-
-        .stats-grid {
-          grid-template-columns: 1fr;
-        }
+        .client-home { padding-top: var(--bapp-space-4); }
+        .page-header { align-items: flex-start; flex-direction: column; }
+        .primary-action { width: 100%; }
+        .library-grid { grid-template-columns: minmax(0, 1fr); }
       }
     `
   ]
@@ -590,6 +424,7 @@ export class ClientHomeComponent implements OnInit, OnDestroy {
 
     const record = payload as Record<string, unknown>;
     const candidate = record['notifications']
+      ?? record['bookings']
       ?? record['items']
       ?? record['results']
       ?? record['data']
@@ -605,7 +440,7 @@ export class ClientHomeComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (bookings) => {
           try {
-            const list = bookings || [];
+            const list = this.normalizeListResponse<BookingResponse>(bookings as unknown as BookingResponse[]);
             const sorted = [...list].sort(
               (a, b) => new Date(b.scheduled_date).getTime() - new Date(a.scheduled_date).getTime()
             );

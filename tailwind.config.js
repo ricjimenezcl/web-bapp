@@ -6,19 +6,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // BAPP Primary (Amarillo marca — dark theme)
+        // BAPP Primary (naranja del sistema móvil) — lee los tokens de variables.scss
         primary: {
-          50:  'rgba(253,215,53,0.10)',  // icon bg tint dark
-          100: 'rgba(253,215,53,0.15)',  // hover tint dark
-          200: 'rgba(253,215,53,0.25)',  // border subtle
-          300: '#FFEE58',
-          400: '#FFCA28',
-          500: '#FDD735', // Brand color
-          600: '#FDD735', // ← dark: brand color (en light era F9A825)
-          700: '#FDD735', // ← dark: brand color (en light era F57F17)
-          800: '#FFCA28', // ← dark: slightly dimmer (en light era E65100)
-          900: '#FDD735',
-          DEFAULT: '#FDD735',
+          50:  'rgb(var(--bapp-ch-primary) / 0.10)',
+          100: 'rgb(var(--bapp-ch-primary) / 0.15)',
+          200: 'rgb(var(--bapp-ch-primary) / 0.25)',
+          300: 'rgb(var(--bapp-ch-primary-light) / <alpha-value>)',
+          400: 'rgb(var(--bapp-ch-primary-light) / <alpha-value>)',
+          500: 'rgb(var(--bapp-ch-primary) / <alpha-value>)',
+          600: 'rgb(var(--bapp-ch-primary-dark) / <alpha-value>)',
+          700: 'rgb(var(--bapp-ch-primary-dark) / <alpha-value>)',
+          800: 'rgb(var(--bapp-ch-primary-dark) / <alpha-value>)',
+          900: 'rgb(var(--bapp-ch-primary-dark) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--bapp-ch-primary) / <alpha-value>)',
         },
         // BAPP Accent (Azul cielo para proveedores)
         accent: {
@@ -36,33 +36,33 @@ module.exports = {
         },
         // Surfaces (dark theme)
         surface: {
-          base: '#141414',
-          page: '#1A1A1A',
-          card: '#232323',
-          raised: '#2C2C2C',
-          input: '#2A2A2A',
-          elevated: '#2C2C2C',
-          hover: 'rgba(255, 255, 255, 0.06)',
-          active: 'rgba(255, 255, 255, 0.10)',
-          DEFAULT: '#232323',
-          50:  '#1A1A1A',   // ← dark: page background (era light gray)
-          100: '#232323',   // ← dark: card background (era lighter gray)
-          200: '#2C2C2C',   // ← dark: raised background (era lightest gray)
+          base: 'rgb(var(--bapp-ch-bg-base) / <alpha-value>)',
+          page: 'rgb(var(--bapp-ch-bg-base) / <alpha-value>)',
+          card: 'rgb(var(--bapp-ch-bg-card) / <alpha-value>)',
+          raised: 'rgb(var(--bapp-ch-bg-raised) / <alpha-value>)',
+          input: 'rgb(var(--bapp-ch-bg-card) / <alpha-value>)',
+          elevated: 'rgb(var(--bapp-ch-bg-raised) / <alpha-value>)',
+          hover: 'var(--bapp-surface-hover)',
+          active: 'var(--bapp-surface-active)',
+          DEFAULT: 'rgb(var(--bapp-ch-bg-card) / <alpha-value>)',
+          50:  'rgb(var(--bapp-ch-bg-base) / <alpha-value>)',
+          100: 'rgb(var(--bapp-ch-bg-card) / <alpha-value>)',
+          200: 'rgb(var(--bapp-ch-bg-raised) / <alpha-value>)',
         },
         // Borders
         border: {
-          DEFAULT: 'rgba(255, 255, 255, 0.08)',
-          medium: 'rgba(255, 255, 255, 0.14)',
-          strong: 'rgba(255, 255, 255, 0.24)',
-          subtle: 'rgba(255, 255, 255, 0.08)',
+          DEFAULT: 'rgb(var(--bapp-ch-border) / <alpha-value>)',
+          medium: 'var(--bapp-border-medium)',
+          strong: 'var(--bapp-border-strong)',
+          subtle: 'rgb(var(--bapp-ch-border) / <alpha-value>)',
         },
         // Text colors
         text: {
-          primary: '#FFFFFF',
-          secondary: 'rgba(255, 255, 255, 0.62)',
-          tertiary: 'rgba(255, 255, 255, 0.38)',
-          disabled: 'rgba(255, 255, 255, 0.24)',
-          inverse: '#141414',
+          primary: 'var(--bapp-text-primary)',
+          secondary: 'rgb(var(--bapp-ch-text-secondary) / <alpha-value>)',
+          tertiary: 'rgb(var(--bapp-ch-text-tertiary) / <alpha-value>)',
+          disabled: 'var(--bapp-text-disabled)',
+          inverse: 'var(--bapp-text-inverse)',
         },
         // Semantic colors
         success: {
@@ -91,38 +91,38 @@ module.exports = {
         },
         // Crypgo colors
         crypgo: {
-          primary: "#FFF9C4",      // Amarillo 100 - PASTEL PRIMARY
-          secondary: "#FFF176",    // Amarillo 200 - PASTEL SECONDARY
-          darkmode: "#000510",
-          darklight: "#0c372a",
-          deepSlate: "#282C36",
-          slateGray: "#2F3543",
-          tealGreen: "#FFFDE7",    // Amarillo 50 - PASTEL MUY SUAVE
-          charcoalGray: "#666C78",
-          dark_border: "#959595",
-          error: "#CF3127",
-          warning: "#F7931A",
-          success: "#3cd278",
+          primary: 'rgb(var(--bapp-ch-primary-light) / <alpha-value>)',
+          secondary: 'rgb(var(--bapp-ch-primary-light) / <alpha-value>)',
+          darkmode: 'rgb(var(--bapp-ch-bg-base) / <alpha-value>)',
+          darklight: 'rgb(var(--bapp-ch-bg-card) / <alpha-value>)',
+          deepSlate: 'rgb(var(--bapp-ch-bg-card) / <alpha-value>)',
+          slateGray: 'rgb(var(--bapp-ch-bg-raised) / <alpha-value>)',
+          tealGreen: 'rgb(var(--bapp-ch-primary-light) / <alpha-value>)',
+          charcoalGray: 'rgb(var(--bapp-ch-text-tertiary) / <alpha-value>)',
+          dark_border: 'var(--bapp-border-strong)',
+          error: 'rgb(var(--bapp-ch-danger) / <alpha-value>)',
+          warning: 'rgb(var(--bapp-ch-warning) / <alpha-value>)',
+          success: 'rgb(var(--bapp-ch-success) / <alpha-value>)',
         },
       },
       fontFamily: {
         // Noto Sans = fuente oficial BAPP (misma que app Ionic)
-        sans: ['Noto Sans', 'NotoSans', '-apple-system', 'Segoe UI', 'system-ui', 'sans-serif'],
-        display: ['Good Times', 'Noto Sans', 'system-ui', 'sans-serif'],
+        sans: ['NotoSans', '-apple-system', 'Segoe UI', 'system-ui', 'sans-serif'],
+        display: ['Good Times', 'NotoSans', 'system-ui', 'sans-serif'],
         mono: ['SF Mono', 'Fira Code', 'Cascadia Code', 'monospace'],
       },
       fontSize: {
-        '2xs': ['11px', { lineHeight: '1.35' }],
-        xs: ['13px', { lineHeight: '1.5' }],
-        sm: ['13px', { lineHeight: '1.5' }],
+        '2xs': ['12px', { lineHeight: '1.35' }],
+        xs: ['12px', { lineHeight: '1.5' }],
+        sm: ['14px', { lineHeight: '1.5' }],
         base: ['15px', { lineHeight: '1.5' }],
         md: ['15px', { lineHeight: '1.5' }],
-        lg: ['17px', { lineHeight: '1.5' }],
-        xl: ['20px', { lineHeight: '1.35' }],
-        '2xl': ['24px', { lineHeight: '1.2' }],
-        '3xl': ['28px', { lineHeight: '1.2' }],
-        '4xl': ['32px', { lineHeight: '1.2' }],
-        '5xl': ['40px', { lineHeight: '1' }],
+        lg: ['16px', { lineHeight: '1.5' }],
+        xl: ['18px', { lineHeight: '1.35' }],
+        '2xl': ['20px', { lineHeight: '1.2' }],
+        '3xl': ['24px', { lineHeight: '1.2' }],
+        '4xl': ['28px', { lineHeight: '1.2' }],
+        '5xl': ['32px', { lineHeight: '1' }],
         // Crypgo font sizes
         '18': ['1.125rem', { lineHeight: '1.5' }],
         '21': ['1.3125rem', { lineHeight: '1.4' }],
@@ -193,7 +193,7 @@ module.exports = {
         'card-lg': '0 4px 20px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(255, 255, 255, 0.04)',
         modal:     '0 24px 64px rgba(0, 0, 0, 0.64)',
         // Sombras coloreadas — extraídas de --bapp-shadow-* del design system
-        primary: '0 4px 24px rgba(253, 215, 53, 0.30)',
+        primary: 'var(--bapp-shadow-primary)',
         accent:  '0 4px 24px rgba(14, 165, 233, 0.28)',
         danger:  '0 4px 24px rgba(239, 68, 68, 0.28)',
         success: '0 4px 24px rgba(16, 185, 129, 0.28)',

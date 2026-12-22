@@ -16,23 +16,23 @@
 :root {
   // Surfaces — consolidadas desde chats (#121214) y service-search/profile (#0E0E0E)
   // Se elige #0E0E0E como valor canónico (más cálido, mejor contraste)
-  --bw-bg:            #000000;
-  --bw-surface-dark:  #0A0A0C;
-  --bw-surface-card:  #0E0E0E;
-  --bw-surface-hover: #1A1A1D;
-  --bw-input-bg:      #0A0A0C;
+  --bw-bg:            var(--bapp-bg-base);
+  --bw-surface-dark:  var(--bapp-bg-base);
+  --bw-surface-card:  var(--bapp-bg-base);
+  --bw-surface-hover: var(--bapp-bg-card);
+  --bw-input-bg:      var(--bapp-bg-base);
 
   // Accent — #FDE68A es el cream/amber del dark design system (≠ #FDD735 Ionic)
-  --bw-accent:        #FDE68A;
-  --bw-accent-dim:    rgba(253, 230, 138, 0.15);
-  --bw-accent-mint:   #A7F3D0;
-  --bw-red:           #BE202E;
-  --bw-verified-blue: #3B82F6;
+  --bw-accent:        var(--bapp-color-primary-light);
+  --bw-accent-dim:    rgb(var(--bapp-ch-primary) / 0.15);
+  --bw-accent-mint:   var(--bapp-green-400);
+  --bw-red:           var(--bapp-color-danger);
+  --bw-verified-blue: var(--bapp-color-info);
 
   // Text — valores canónicos (unifica #FFFFFF vs #F9FAFB → #F9FAFB)
-  --bw-text-p:        #F9FAFB;
-  --bw-text-s:        #94A3B8;
-  --bw-text-muted:    #334155;
+  --bw-text-p:        var(--bapp-text-primary);
+  --bw-text-s:        var(--bapp-text-secondary);
+  --bw-text-muted:    var(--bapp-bg-card-raised);
 
   // Borders
   --bw-border:        rgba(255, 255, 255, 0.08);
@@ -54,11 +54,11 @@
   --surface-card:  var(--bw-surface-card);
   --surface-dark:  var(--bw-surface-dark);
   --surface-hover: var(--bw-surface-hover);
-  --surface-active:#161616;
+  --surface-active:var(--bapp-bg-base);
   --bg-deep:       var(--bw-bg);
   --input-bg:      var(--bw-input-bg);
   --success:       var(--bw-accent-mint);
-  --danger:        #FCA5A5;
+  --danger:        var(--bapp-red-400);
 
   // ── Aliases de categories (nombres propios del componente) ────────
   --cream:         var(--bw-accent);
@@ -75,7 +75,7 @@
 [class*="app-frame"],
 [class*="chat-app"],
 [class*="dashboard"] {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-family: var(--bapp-font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -92,7 +92,7 @@
   min-height: 0;
   background: var(--bw-surface-card);
   border: 1px solid var(--bw-border);
-  border-radius: 24px;
+  border-radius: var(--bapp-radius-2xl);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   display: flex;
@@ -189,7 +189,7 @@
 .bw-surface {
   background: var(--bw-surface-card);
   border: 1px solid var(--bw-border);
-  border-radius: 16px;
+  border-radius: var(--bapp-radius-lg);
 
   &--sm  { border-radius: 10px; }
   &--lg  { border-radius: 24px; }
@@ -216,7 +216,7 @@
 .bw-search-bar {
   background: var(--bw-input-bg);
   border: 1px solid var(--bw-border);
-  border-radius: 14px;
+  border-radius: var(--bapp-radius-lg);
   padding: 14px 16px;
   display: flex;
   align-items: center;
@@ -224,8 +224,8 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:focus-within {
-    border-color: rgba(253, 230, 138, 0.5);
-    box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.08);
+    border-color: rgb(var(--bapp-ch-primary) / 0.5);
+    box-shadow: 0 0 0 3px rgb(var(--bapp-ch-primary) / 0.08);
   }
 
   // Ícono de lupa
@@ -244,7 +244,7 @@
     width: 100%;
     outline: none;
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--bapp-text-sm);
 
     &::placeholder { color: var(--bw-text-muted); }
   }
@@ -255,10 +255,10 @@
   width: 100%;
   background: var(--bw-input-bg);
   border: 1px solid var(--bw-border);
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   padding: 14px 16px;
   color: var(--bw-text-p);
-  font-size: 14px;
+  font-size: var(--bapp-text-sm);
   font-family: inherit;
   outline: none;
   resize: none;
@@ -267,11 +267,11 @@
   &::placeholder { color: var(--bw-text-muted); }
 
   &:focus {
-    border-color: rgba(253, 230, 138, 0.5);
-    box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.08);
+    border-color: rgb(var(--bapp-ch-primary) / 0.5);
+    box-shadow: 0 0 0 3px rgb(var(--bapp-ch-primary) / 0.08);
   }
 
-  &.is-error { border-color: #FCA5A5; }
+  &.is-error { border-color: var(--bapp-red-400); }
   &:disabled  { opacity: 0.5; cursor: not-allowed; }
 }
 
@@ -289,7 +289,7 @@
   display: flex;
   background: var(--bw-input-bg);
   border: 1px solid var(--bw-border);
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   padding: 4px;
   gap: 4px;
 }
@@ -302,9 +302,9 @@
   justify-content: center;
   gap: 6px;
   padding: 10px 8px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: var(--bapp-radius-sm);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   font-family: inherit;
   color: var(--bw-text-s);
   background: transparent;
@@ -324,23 +324,23 @@
 
   &:hover:not(.active):not(.ref-segment-btn--active) {
     color: var(--bw-text-p);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--bapp-surface-hover);
   }
 
   // Estado activo sutil (filtros de lista: service-search, bookings)
   &.active {
-    background: rgba(253, 230, 138, 0.10);
+    background: rgb(var(--bapp-ch-primary) / 0.10);
     color: var(--bw-accent);
-    border: 1px solid rgba(253, 230, 138, 0.3);
+    border: 1px solid rgb(var(--bapp-ch-primary) / 0.3);
   }
 
   // Estado activo sólido (tabs de navegación: provider-info)
   &.active-solid {
     background: var(--bw-accent);
-    color: #000000;
-    box-shadow: 0 4px 15px rgba(253, 230, 138, 0.2);
+    color: var(--bapp-color-on-primary);
+    box-shadow: 0 4px 15px rgb(var(--bapp-ch-primary) / 0.2);
 
-    svg { color: #000000; }
+    svg { color: var(--bapp-color-on-primary); }
   }
 }
 
@@ -358,9 +358,9 @@
   border: 1px solid var(--bw-border);
   color: var(--bw-text-s);
   padding: 5px 12px;
-  border-radius: 9999px;
-  font-size: 11px;
-  font-weight: 600;
+  border-radius: var(--bapp-radius-full);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -373,14 +373,14 @@
 
   &.active {
     border-color: var(--bw-accent);
-    background: rgba(253, 230, 138, 0.08);
+    background: rgb(var(--bapp-ch-primary) / 0.08);
     color: var(--bw-accent);
   }
 
   // Variante: badge de servicio activo (rojo)
   &--service {
-    background: rgba(190, 32, 46, 0.10);
-    border-color: rgba(190, 32, 46, 0.30);
+    background: rgb(var(--bapp-ch-danger) / 0.10);
+    border-color: rgb(var(--bapp-ch-danger) / 0.30);
     color: var(--bw-text-p);
     cursor: default;
   }
@@ -397,8 +397,8 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--bapp-radius-md);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--bw-border);
   color: var(--bw-text-p);
   cursor: pointer;
@@ -409,7 +409,7 @@
 
   &:hover {
     background: var(--bw-accent);
-    color: #000;
+    color: var(--bapp-color-on-primary);
     border-color: var(--bw-accent);
   }
 
@@ -419,11 +419,11 @@
   // Variante siempre amarillo (botón "nuevo chat")
   &--accent {
     background: var(--bw-accent);
-    color: #000;
+    color: var(--bapp-color-on-primary);
     border-color: var(--bw-accent);
 
     &:hover {
-      box-shadow: 0 4px 12px rgba(253, 230, 138, 0.3);
+      box-shadow: 0 4px 12px rgb(var(--bapp-ch-primary) / 0.3);
       transform: scale(1.05);
     }
   }
@@ -436,30 +436,30 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--bw-accent);
-  color: #000000;
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-color-on-primary);
   border: none;
-  border-radius: 14px;
+  border-radius: var(--bapp-radius-lg);
   padding: 14px 28px;
-  font-size: 13px;
-  font-weight: 800;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 4px 15px rgba(253, 230, 138, 0.15);
+  box-shadow: 0 4px 15px rgb(var(--bapp-ch-primary) / 0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.15s ease;
 
   svg { width: 16px; height: 16px; flex-shrink: 0; }
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(253, 230, 138, 0.25);
+    box-shadow: 0 8px 25px rgb(var(--bapp-ch-primary) / 0.25);
   }
 
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 
-  &--sm    { padding: 10px 18px; font-size: 12px; border-radius: 10px; }
-  &--lg    { padding: 16px 32px; font-size: 15px; border-radius: 16px; }
+  &--sm    { padding: 10px 18px; font-size: var(--bapp-text-xs); border-radius: 10px; }
+  &--lg    { padding: 16px 32px; font-size: var(--bapp-text-md); border-radius: 16px; }
   &--block { width: 100%; }
 }
 
@@ -472,10 +472,10 @@
   background: transparent;
   color: var(--bw-text-p);
   border: 1px solid var(--bw-border);
-  border-radius: 14px;
+  border-radius: var(--bapp-radius-lg);
   padding: 12px 24px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   font-family: inherit;
   cursor: pointer;
   text-decoration: none;
@@ -501,7 +501,7 @@
   object-fit: cover;
   display: block;
   flex-shrink: 0;
-  background: rgba(253, 230, 138, 0.06);
+  background: rgb(var(--bapp-ch-primary) / 0.06);
 
   &--circle  { border-radius: 50%; }
   &--rounded { border-radius: 12px; }
@@ -516,7 +516,7 @@
     align-items: center;
     justify-content: center;
     border: 1px solid var(--bw-border);
-    color: rgba(253, 230, 138, 0.3);
+    color: rgb(var(--bapp-ch-primary) / 0.3);
 
     svg { width: 40%; height: 40%; }
   }
@@ -534,23 +534,23 @@
   min-width: 18px;
   height: 18px;
   background: var(--bw-accent);
-  color: #000000;
-  font-size: 10px;
-  font-weight: 800;
-  border-radius: 9999px;
+  color: var(--bapp-color-on-primary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
+  border-radius: var(--bapp-radius-full);
   padding: 0 5px;
   line-height: 1;
 
   &--warning {
-    background: rgba(253, 230, 138, 0.20);
+    background: rgb(var(--bapp-ch-primary) / 0.20);
     color: var(--bw-accent);
-    border: 1px solid rgba(253, 230, 138, 0.30);
+    border: 1px solid rgb(var(--bapp-ch-primary) / 0.30);
   }
 
   &--danger {
-    background: rgba(252, 165, 165, 0.15);
-    color: #FCA5A5;
-    border: 1px solid rgba(252, 165, 165, 0.30);
+    background: rgb(var(--bapp-ch-danger) / 0.15);
+    color: var(--bapp-red-400);
+    border: 1px solid rgb(var(--bapp-ch-danger) / 0.30);
   }
 }
 
@@ -573,33 +573,33 @@
 .bw-empty__icon {
   width: 56px;
   height: 56px;
-  border-radius: 18px;
-  background: rgba(253, 230, 138, 0.05);
+  border-radius: var(--bapp-radius-xl);
+  background: rgb(var(--bapp-ch-primary) / 0.05);
   border: 1px dashed var(--bw-border-light);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 6px;
-  color: rgba(253, 230, 138, 0.35);
+  color: rgb(var(--bapp-ch-primary) / 0.35);
 
   svg { width: 26px; height: 26px; }
 
   &--danger {
-    background: rgba(252, 165, 165, 0.06);
-    border-color: rgba(252, 165, 165, 0.15);
-    color: rgba(252, 165, 165, 0.5);
+    background: rgb(var(--bapp-ch-danger) / 0.06);
+    border-color: rgb(var(--bapp-ch-danger) / 0.15);
+    color: rgb(var(--bapp-ch-danger) / 0.5);
   }
 }
 
 .bw-empty__title {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--bapp-text-md);
+  font-weight: var(--bapp-font-bold);
   color: var(--bw-text-p);
   margin: 0;
 }
 
 .bw-empty__sub {
-  font-size: 13px;
+  font-size: var(--bapp-text-sm);
   color: var(--bw-text-s);
   margin: 0;
   line-height: 1.55;
@@ -648,8 +648,8 @@
 
 // Skeleton base — reemplaza los bloques .sk-* locales de cada componente
 .bw-skeleton {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
+  background: var(--bapp-surface-hover);
+  border-radius: var(--bapp-radius-sm);
   animation: bw-pulse 1.8s ease-in-out infinite;
 }
 
@@ -673,8 +673,8 @@
 // Label de sección — pi-section-title, nav-label, stat-label
 .bw-label {
   display: block;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--bw-text-s);

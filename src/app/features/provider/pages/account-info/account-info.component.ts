@@ -11,7 +11,7 @@ import { ModalService } from '../../../../core/services/modal.service';
   standalone: true,
   imports: [CommonModule, RouterLink, ReactiveFormsModule],
   styles: [`
-    :host { display: block; background: #000; min-height: 100vh; }
+    :host { display: block; background: var(--bapp-bg-base); min-height: 100vh; }
 
     .ai-container {
       max-width: 600px;
@@ -21,76 +21,79 @@ import { ModalService } from '../../../../core/services/modal.service';
 
     .ai-back {
       display: inline-flex; align-items: center; gap: 8px;
-      color: #94A3B8; font-size: 13px; font-weight: 500;
-      text-decoration: none; margin-bottom: 28px;
+      color: var(--bapp-text-secondary); font-size: var(--bapp-text-sm); font-weight: var(--bapp-font-medium);
+      text-decoration: none; margin-bottom: 20px; min-height: 40px;
       transition: color 0.15s;
       background: none; border: none; cursor: pointer; font-family: inherit;
-      &:hover { color: #F9FAFB; }
+      &:hover { color: var(--bapp-text-primary); }
       svg { width: 16px; height: 16px; }
     }
 
     .ai-header {
       margin-bottom: 32px;
-      h1 { font-size: 26px; font-weight: 700; color: #F9FAFB; margin: 0 0 6px; }
-      p  { font-size: 14px; color: #94A3B8; margin: 0; }
+      h1 { font-size: var(--bapp-text-3xl); font-weight: var(--bapp-font-bold); color: var(--bapp-text-primary); margin: 0 0 6px; }
+      p  { font-size: var(--bapp-text-sm); color: var(--bapp-text-secondary); margin: 0; }
     }
 
     .ai-card {
-      background: #0E0E0E;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 16px;
-      padding: 24px;
+      background: var(--bapp-bg-base);
+      border: 1px solid var(--bapp-border);
+      border-radius: var(--bapp-radius-xl);
+      padding: var(--bapp-pad-card, 20px);
       margin-bottom: 16px;
     }
 
     .ai-card-label {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: #94A3B8; margin-bottom: 10px;
+      font-size: var(--bapp-text-xs); font-weight: var(--bapp-font-bold); text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--bapp-text-secondary); margin-bottom: 10px;
     }
 
     .ai-email-value {
-      font-size: 15px; font-weight: 500; color: #F9FAFB;
+      font-size: var(--bapp-text-md); font-weight: var(--bapp-font-medium); color: var(--bapp-text-primary);
     }
 
     .ai-card-title {
-      font-size: 16px; font-weight: 600; color: #F9FAFB;
+      font-size: var(--bapp-text-md); font-weight: var(--bapp-font-semibold); color: var(--bapp-text-primary);
       margin: 0 0 20px;
     }
 
     .ai-form-group {
       display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;
-      label { font-size: 12px; font-weight: 600; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em; }
+      label { font-size: var(--bapp-text-xs); font-weight: var(--bapp-font-semibold); color: var(--bapp-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
       input {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 10px; padding: 11px 14px;
-        font-size: 14px; color: #F9FAFB; outline: none;
+        width: 100%; box-sizing: border-box; min-height: var(--bapp-size-control);
+        background: var(--bapp-surface-hover);
+        border: 1px solid var(--bapp-border);
+        border-radius: var(--bapp-radius-md); padding: 0 var(--bapp-space-4, 16px);
+        font-size: var(--bapp-text-sm); color: var(--bapp-text-primary); outline: none;
         transition: border-color 0.15s; font-family: inherit;
-        &::placeholder { color: #94A3B8; }
-        &:focus { border-color: rgba(253,230,138,0.5); }
-        &.is-error { border-color: rgba(252,165,165,0.6); }
+        &::placeholder { color: var(--bapp-text-secondary); }
+        &:focus { border-color: rgb(var(--bapp-ch-primary) / 0.5); }
+        &.is-error { border-color: rgb(var(--bapp-ch-danger) / 0.6); }
       }
     }
 
     .ai-form-error {
-      font-size: 11px; color: #FCA5A5;
+      font-size: var(--bapp-text-xs); color: var(--bapp-red-400);
     }
 
     .ai-password-wrap {
       position: relative;
-      input { padding-right: 42px; }
+      input { padding-right: 48px; }
     }
 
     .ai-eye-btn {
       position: absolute;
       top: 50%;
-      right: 10px;
+      right: 4px;
       transform: translateY(-50%);
       border: none;
       background: transparent;
-      color: #94A3B8;
+      color: var(--bapp-text-secondary);
       cursor: pointer;
       padding: 2px;
+      min-width: 40px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -99,9 +102,9 @@ import { ModalService } from '../../../../core/services/modal.service';
 
     .ai-btn-primary {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 12px 20px;
-      background: #FDE68A; color: #0a0a0a;
-      border: none; border-radius: 10px; font-size: 14px; font-weight: 700;
+      width: 100%; min-height: var(--bapp-size-control); padding: 0 20px;
+      background: var(--bapp-gradient-primary); color: var(--bapp-color-on-primary);
+      border: none; border-radius: var(--bapp-radius-xl); font-size: var(--bapp-text-sm); font-weight: var(--bapp-font-bold);
       cursor: pointer; transition: opacity 0.15s; font-family: inherit;
       margin-top: 8px;
       &:hover { opacity: 0.9; }
@@ -111,18 +114,18 @@ import { ModalService } from '../../../../core/services/modal.service';
     .ai-spinner {
       width: 16px; height: 16px;
       border: 2px solid rgba(0,0,0,0.2);
-      border-top-color: #0a0a0a;
+      border-top-color: var(--bapp-bg-base);
       border-radius: 50%; animation: aiSpin 0.7s linear infinite;
     }
     @keyframes aiSpin { to { transform: rotate(360deg); } }
 
     .ai-alert {
       display: flex; align-items: center; gap: 10px;
-      padding: 13px 16px; border-radius: 12px; font-size: 14px;
-      font-weight: 500; margin-bottom: 16px;
+      padding: 13px 16px; border-radius: 12px; font-size: var(--bapp-text-sm);
+      font-weight: var(--bapp-font-medium); margin-bottom: 16px;
       svg { width: 18px; height: 18px; flex-shrink: 0; }
-      &--success { background: rgba(167,243,208,0.08); border: 1px solid rgba(167,243,208,0.25); color: #A7F3D0; }
-      &--error   { background: rgba(252,165,165,0.08); border: 1px solid rgba(252,165,165,0.25); color: #FCA5A5; }
+      &--success { background: rgb(var(--bapp-ch-success) / 0.08); border: 1px solid rgb(var(--bapp-ch-success) / 0.25); color: var(--bapp-green-400); }
+      &--error   { background: rgb(var(--bapp-ch-danger) / 0.08); border: 1px solid rgb(var(--bapp-ch-danger) / 0.25); color: var(--bapp-red-400); }
     }
 
     @media (max-width: 640px) {

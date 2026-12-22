@@ -1,3 +1,4 @@
+@import '../../../../../styles/bapp-ui-kit';
 // ════════════════════════════════════════════════════════════════════
 // PROVIDER-INBOX — DNA visual: client-chats (split-panel)
 // Tokens: viven en :root vía _bapp-web.scss
@@ -12,7 +13,7 @@
   height: 100%;
   padding: 20px;
   background: var(--bw-bg);
-  background-image: radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.03), transparent 60%);
+  background-image: radial-gradient(circle at 50% 0%, rgb(var(--bapp-ch-primary) / 0.03), transparent 60%);
   box-sizing: border-box;
   color: var(--bw-text-p);
   overflow: hidden;
@@ -32,13 +33,13 @@
   flex: 1;
   background: var(--surface-card);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: var(--bapp-radius-2xl);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   display: flex;
   overflow: hidden;
   
   @media (max-width: 767px) {
-    border-radius: 16px;
+    border-radius: var(--bapp-radius-lg);
   }
 }
 
@@ -72,8 +73,8 @@
   margin-bottom: 20px;
 
   h2 {
-    font-size: 20px;
-    font-weight: 800;
+    font-size: var(--bapp-text-xl);
+    font-weight: var(--bapp-font-bold);
     letter-spacing: -0.5px;
     color: var(--text-p);
     margin: 0;
@@ -88,8 +89,8 @@
 .pi-action-btn {
   width: 36px;
   height: 36px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--bapp-radius-md);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--border);
   color: var(--text-p);
   display: flex;
@@ -103,7 +104,7 @@
 
   &:hover {
     background: var(--accent);
-    color: #000;
+    color: var(--bapp-color-on-primary);
     border-color: var(--accent);
   }
 }
@@ -113,7 +114,7 @@
 .pi-search {
   background: var(--surface-card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--bapp-radius-lg);
   padding: 10px 16px;
   display: flex;
   align-items: center;
@@ -122,7 +123,7 @@
 
   &:focus-within {
     border-color: var(--accent);
-    background: rgba(253, 230, 138, 0.04);
+    background: rgb(var(--bapp-ch-primary) / 0.04);
   }
 
   svg {
@@ -139,7 +140,7 @@
     width: 100%;
     outline: none;
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--bapp-text-sm);
 
     &::placeholder { color: var(--text-muted); }
   }
@@ -160,7 +161,7 @@
   &::-webkit-scrollbar { width: 6px; }
   &::-webkit-scrollbar-thumb {
     background: var(--text-muted);
-    border-radius: 10px;
+    border-radius: var(--bapp-radius-md);
   }
 }
 
@@ -171,7 +172,7 @@
   align-items: center;
   gap: 15px;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: var(--bapp-radius-lg);
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
   border: 1px solid transparent;
@@ -188,13 +189,13 @@
   }
 
   &.pi-active {
-    background: rgba(253, 230, 138, 0.05);
-    border-color: rgba(253, 230, 138, 0.2);
+    background: rgb(var(--bapp-ch-primary) / 0.05);
+    border-color: rgb(var(--bapp-ch-primary) / 0.2);
 
     .pi-chat-preview { color: var(--text-p); }
   }
 
-  &.pi-unread .pi-chat-name { font-weight: 800; }
+  &.pi-unread .pi-chat-name { font-weight: var(--bapp-font-bold); }
 
   &.pi-chat-item--skeleton {
     pointer-events: none;
@@ -209,8 +210,8 @@
   border: none;
   cursor: pointer;
   padding: 6px;
-  border-radius: 8px;
-  color: rgba(255,255,255,0.25);
+  border-radius: var(--bapp-radius-sm);
+  color: var(--bapp-text-tertiary);
   opacity: 0;
   transition: opacity 0.15s, color 0.15s, background 0.15s;
   display: flex;
@@ -219,7 +220,7 @@
   margin-left: auto;
 
   svg { width: 16px; height: 16px; }
-  &:hover { color: #FF6B6B; background: rgba(255,107,107,0.1); }
+  &:hover { color: var(--bapp-color-danger); background: rgb(var(--bapp-ch-danger) / 0.1); }
 }
 
 // ── Avatar ─────────────────────────────────────────────────────────
@@ -231,7 +232,7 @@
   img {
     width: 48px;
     height: 48px;
-    border-radius: 16px;
+    border-radius: var(--bapp-radius-lg);
     object-fit: cover;
     display: block;
   }
@@ -240,8 +241,8 @@
 .pi-avatar-fallback {
   width: 48px;
   height: 48px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -274,8 +275,8 @@
 }
 
 .pi-chat-name {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -283,13 +284,13 @@
 }
 
 .pi-chat-time {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   color: var(--text-s);
   flex-shrink: 0;
   margin-left: 8px;
 
-  &.pi-chat-time--now { color: var(--accent-mint); font-weight: 700; }
+  &.pi-chat-time--now { color: var(--accent-mint); font-weight: var(--bapp-font-bold); }
 }
 
 .pi-chat-bottom {
@@ -300,7 +301,7 @@
 }
 
 .pi-chat-preview {
-  font-size: 13px;
+  font-size: var(--bapp-text-sm);
   color: var(--text-s);
   white-space: nowrap;
   overflow: hidden;
@@ -312,11 +313,11 @@
 
 .pi-unread-badge {
   background: var(--bapp-red);
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 800;
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 2px 7px;
-  border-radius: 10px;
+  border-radius: var(--bapp-radius-md);
   min-width: 20px;
   text-align: center;
   flex-shrink: 0;
@@ -334,8 +335,8 @@
 .pi-sk-avatar {
   width: 48px;
   height: 48px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-surface-hover);
   flex-shrink: 0;
   animation: bw-pulse 1.8s ease-in-out infinite;
 }
@@ -348,8 +349,8 @@
 }
 
 .pi-sk-line {
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--bapp-radius-sm);
+  background: var(--bapp-surface-hover);
   animation: bw-pulse 1.8s ease-in-out infinite;
 }
 
@@ -369,27 +370,27 @@
 .pi-empty-list-icon {
   width: 56px;
   height: 56px;
-  background: rgba(253, 230, 138, 0.06);
-  border: 1px solid rgba(253, 230, 138, 0.15);
-  border-radius: 18px;
+  background: rgb(var(--bapp-ch-primary) / 0.06);
+  border: 1px solid rgb(var(--bapp-ch-primary) / 0.15);
+  border-radius: var(--bapp-radius-xl);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 16px;
-  color: rgba(253, 230, 138, 0.38);
+  color: rgb(var(--bapp-ch-primary) / 0.38);
 
   svg { width: 28px; height: 28px; }
 }
 
 .pi-empty-list-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--bapp-text-md);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-p);
   margin: 0 0 6px;
 }
 
 .pi-empty-list-sub {
-  font-size: 12px;
+  font-size: var(--bapp-text-xs);
   color: var(--text-s);
   margin: 0;
   line-height: 1.5;
@@ -407,7 +408,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(18, 18, 20, 0.5);
+  background: rgb(var(--bapp-ch-bg-base) / 0.5);
 }
 
 .pi-bappie-canvas {
@@ -444,8 +445,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-s);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -501,8 +502,8 @@
 }
 
 .pi-empty-chat-state h2 {
-  font-size: 28px;
-  font-weight: 800;
+  font-size: var(--bapp-text-3xl);
+  font-weight: var(--bapp-font-bold);
   letter-spacing: 2px;
   color: var(--text-p);
   opacity: 0.4;
@@ -510,7 +511,7 @@
 }
 
 .pi-empty-chat-state p {
-  font-size: 14px;
+  font-size: var(--bapp-text-sm);
   color: var(--text-s);
   margin: 0;
   opacity: 0.6;
@@ -523,7 +524,7 @@
 @media (max-width: 900px) {
   :host { padding: 10px; }
   .pi-container {
-    border-radius: 16px;
+    border-radius: var(--bapp-radius-lg);
     position: relative;
     height: calc(100dvh - 20px);
     max-height: calc(100dvh - 20px);
@@ -550,4 +551,18 @@
 @media (max-width: 375px) {
   :host { padding: 0; }
   .pi-container { border-radius: 0; }
+}
+// ═══ BAPP UI Kit: Conversation cards ═══════════════════════════════
+.pi-chat-item {
+  @include kit-list-item;
+  margin-bottom: var(--bapp-space-2);
+}
+.pi-chat-avatar {
+  border: 2px solid rgb(var(--bapp-ch-primary) / 0.3);
+  box-shadow: 0 4px 12px rgb(var(--bapp-ch-primary) / 0.2);
+}
+.pi-unread-badge {
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-color-on-primary);
+  box-shadow: 0 2px 8px rgb(var(--bapp-ch-primary) / 0.4);
 }

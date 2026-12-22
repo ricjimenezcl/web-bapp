@@ -1,3 +1,4 @@
+@import '../../../../../styles/bapp-ui-kit';
 // ════════════════════════════════════════════════════════════════════
 // MY-SERVICES — DNA visual: profile + provider-info + service-search
 // Tokens: viven en :root vía _bapp-web.scss
@@ -10,7 +11,7 @@
   min-height: 100%;
   padding: 30px 40px;
   background: var(--bw-bg);
-  background-image: radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.03), transparent 60%);
+  background-image: radial-gradient(circle at 50% 0%, rgb(var(--bapp-ch-primary) / 0.03), transparent 60%);
   box-sizing: border-box;
   color: var(--bw-text-p);
 
@@ -35,7 +36,7 @@
   min-height: calc(100svh - 60px);
   background: var(--surface-card);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: var(--bapp-radius-2xl);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   display: flex;
@@ -61,7 +62,7 @@
   gap: 20px;
   padding: 28px 40px;
   border-bottom: 1px solid var(--border);
-  background: rgba(10, 10, 12, 0.85);
+  background: rgb(var(--bapp-ch-bg-base) / 0.85);
   backdrop-filter: blur(20px);
   flex-shrink: 0;
   flex-wrap: wrap;
@@ -84,21 +85,21 @@
 }
 
 .ms-topbar-eyebrow {
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--text-s);
 }
 
 .ms-topbar-title {
-  font-size: 26px;
-  font-weight: 800;
+  font-size: var(--bapp-text-3xl);
+  font-weight: var(--bapp-font-bold);
   letter-spacing: -0.5px;
   color: var(--text-p);
   margin: 0;
 
-  @media (max-width: 767px) { font-size: 20px; }
+  @media (max-width: 767px) { font-size: var(--bapp-text-xl); }
 }
 
 // ── Botón "Nuevo servicio" ────────────────────────────────────────
@@ -108,17 +109,17 @@
   align-items: center;
   gap: 8px;
   background: var(--accent);
-  color: #000000;
+  color: var(--bapp-color-on-primary);
   border: none;
   padding: 13px 22px;
-  border-radius: 14px;
-  font-weight: 800;
-  font-size: 13px;
+  border-radius: var(--bapp-radius-lg);
+  font-weight: var(--bapp-font-bold);
+  font-size: var(--bapp-text-sm);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   line-height: 1.2;
-  box-shadow: 0 4px 16px rgba(253, 230, 138, 0.18);
+  box-shadow: 0 4px 16px rgb(var(--bapp-ch-primary) / 0.18);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
 
@@ -126,12 +127,12 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(253, 230, 138, 0.26);
+    box-shadow: 0 8px 28px rgb(var(--bapp-ch-primary) / 0.26);
   }
 
   &.ms-btn-add--cta {
     padding: 15px 28px;
-    font-size: 14px;
+    font-size: var(--bapp-text-sm);
   }
 }
 
@@ -139,21 +140,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(253, 230, 138, 0.35);
-  background: rgba(253, 230, 138, 0.08);
+  border: 1px solid rgb(var(--bapp-ch-primary) / 0.35);
+  background: rgb(var(--bapp-ch-primary) / 0.08);
   color: var(--accent);
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   padding: 11px 14px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   font-family: inherit;
   line-height: 1.2;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    background: rgba(253, 230, 138, 0.14);
-    border-color: rgba(253, 230, 138, 0.5);
+    background: rgb(var(--bapp-ch-primary) / 0.14);
+    border-color: rgb(var(--bapp-ch-primary) / 0.5);
   }
 }
 
@@ -162,7 +163,7 @@
 // ════════════════════════════════════════════════════════════════════
 
 .ms-body {
-  padding: 36px 40px;
+  padding: var(--bapp-space-5) var(--bapp-space-6);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -191,8 +192,8 @@
 }
 
 .ms-summary-count {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-p);
 }
 
@@ -206,31 +207,31 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 4px 12px;
-  border-radius: 9999px;
+  border-radius: var(--bapp-radius-full);
   border: 1px solid;
 
   &.ms-chip--approved {
-    background: rgba(52, 211, 153, 0.08);
-    border-color: rgba(52, 211, 153, 0.25);
-    color: #34D399;
-    .ms-chip-dot { background: #34D399; }
+    background: rgb(var(--bapp-ch-success) / 0.08);
+    border-color: rgb(var(--bapp-ch-success) / 0.25);
+    color: var(--bapp-green-400);
+    .ms-chip-dot { background: var(--bapp-green-400); }
   }
 
   &.ms-chip--pending {
-    background: rgba(251, 191, 36, 0.08);
-    border-color: rgba(251, 191, 36, 0.25);
-    color: #FBBF24;
-    .ms-chip-dot { background: #FBBF24; }
+    background: rgb(var(--bapp-ch-primary) / 0.08);
+    border-color: rgb(var(--bapp-ch-primary) / 0.25);
+    color: var(--bapp-amber-400);
+    .ms-chip-dot { background: var(--bapp-amber-400); }
   }
 
   &.ms-chip--rejected {
-    background: rgba(248, 113, 113, 0.08);
-    border-color: rgba(248, 113, 113, 0.25);
-    color: #F87171;
-    .ms-chip-dot { background: #F87171; }
+    background: rgb(var(--bapp-ch-danger) / 0.08);
+    border-color: rgb(var(--bapp-ch-danger) / 0.25);
+    color: var(--bapp-red-400);
+    .ms-chip-dot { background: var(--bapp-red-400); }
   }
 }
 
@@ -260,9 +261,9 @@
 // ════════════════════════════════════════════════════════════════════
 
 .ms-service-card {
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  background: var(--bapp-bg-base);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -277,22 +278,22 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.03), transparent 60%);
+    background: radial-gradient(circle at 50% 0%, rgb(var(--bapp-ch-primary) / 0.03), transparent 60%);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
   }
 
   &:hover {
-    border-color: rgba(253, 230, 138, 0.18);
+    border-color: rgb(var(--bapp-ch-primary) / 0.18);
     transform: translateY(-3px);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 
     &::before { opacity: 1; }
 
     .ms-card-icon {
-      background: rgba(253, 230, 138, 0.1);
-      border-color: rgba(253, 230, 138, 0.2);
+      background: rgb(var(--bapp-ch-primary) / 0.1);
+      border-color: rgb(var(--bapp-ch-primary) / 0.2);
 
       svg { color: var(--accent); }
     }
@@ -318,9 +319,9 @@
 .ms-card-icon {
   width: 44px;
   height: 44px;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-surface-hover);
+  border: 1px solid var(--bapp-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,8 +340,8 @@
 }
 
 .ms-card-name {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--bapp-text-md);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-p);
   margin: 0;
   white-space: nowrap;
@@ -349,8 +350,8 @@
 }
 
 .ms-card-category {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
   color: var(--accent);
   opacity: 0.75;
 }
@@ -367,43 +368,43 @@
 
 .ms-status-badge {
   display: inline-block;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   padding: 3px 10px;
-  border-radius: 9999px;
+  border-radius: var(--bapp-radius-full);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   white-space: nowrap;
 
   &.ms-status-badge--approved {
-    background: rgba(52, 211, 153, 0.1);
-    color: #34D399;
-    border: 1px solid rgba(52, 211, 153, 0.22);
+    background: rgb(var(--bapp-ch-success) / 0.1);
+    color: var(--bapp-green-400);
+    border: 1px solid rgb(var(--bapp-ch-success) / 0.22);
   }
 
   &.ms-status-badge--pending {
-    background: rgba(251, 191, 36, 0.1);
-    color: #FBBF24;
-    border: 1px solid rgba(251, 191, 36, 0.22);
+    background: rgb(var(--bapp-ch-primary) / 0.1);
+    color: var(--bapp-amber-400);
+    border: 1px solid rgb(var(--bapp-ch-primary) / 0.22);
   }
 
   &.ms-status-badge--rejected {
-    background: rgba(248, 113, 113, 0.08);
-    color: #F87171;
-    border: 1px solid rgba(248, 113, 113, 0.2);
+    background: rgb(var(--bapp-ch-danger) / 0.08);
+    color: var(--bapp-red-400);
+    border: 1px solid rgb(var(--bapp-ch-danger) / 0.2);
   }
 
   &.ms-status-badge--inactive {
-    background: rgba(148, 163, 184, 0.07);
-    color: #94A3B8;
-    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgb(var(--bapp-ch-text-secondary) / 0.07);
+    color: var(--bapp-text-secondary);
+    border: 1px solid rgb(var(--bapp-ch-text-secondary) / 0.15);
   }
 }
 
 // ── Descripción ───────────────────────────────────────────────────
 
 .ms-card-desc {
-  font-size: 13px;
+  font-size: var(--bapp-text-sm);
   line-height: 1.6;
   color: var(--text-s);
   margin: 0;
@@ -426,8 +427,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
   color: var(--accent);
 
   svg { width: 14px; height: 14px; flex-shrink: 0; }
@@ -437,8 +438,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-medium);
   color: var(--text-s);
   min-width: 0;
   overflow: hidden;
@@ -453,10 +454,8 @@
 
 .ms-card-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
-  margin: 0 -22px;
-
-  @media (max-width: 767px) { margin: 0 -18px; }
+  background: var(--bapp-surface-hover);
+  margin: 0 calc(-1 * var(--bapp-pad-card));
 }
 
 // ── Acciones ──────────────────────────────────────────────────────
@@ -472,9 +471,9 @@
   align-items: center;
   gap: 6px;
   padding: 9px 16px;
-  border-radius: 11px;
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: var(--bapp-radius-md);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   font-family: inherit;
   line-height: 1.2;
   cursor: pointer;
@@ -487,19 +486,19 @@
   &:active { transform: scale(0.96); }
 
   &.ms-action-btn--edit {
-    background: rgba(96, 165, 250, 0.08);
-    border-color: rgba(96, 165, 250, 0.2);
-    color: #60A5FA;
+    background: rgb(var(--bapp-ch-primary) / 0.08);
+    border-color: rgb(var(--bapp-ch-primary) / 0.2);
+    color: var(--bapp-color-primary);
 
-    &:hover { background: rgba(96, 165, 250, 0.15); border-color: rgba(96, 165, 250, 0.35); }
+    &:hover { background: rgb(var(--bapp-ch-primary) / 0.15); border-color: rgb(var(--bapp-ch-primary) / 0.35); }
   }
 
   &.ms-action-btn--delete {
-    background: rgba(248, 113, 113, 0.07);
-    border-color: rgba(248, 113, 113, 0.18);
-    color: #F87171;
+    background: rgb(var(--bapp-ch-danger) / 0.07);
+    border-color: rgb(var(--bapp-ch-danger) / 0.18);
+    color: var(--bapp-red-400);
 
-    &:hover { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.3); }
+    &:hover { background: rgb(var(--bapp-ch-danger) / 0.14); border-color: rgb(var(--bapp-ch-danger) / 0.3); }
   }
 }
 
@@ -523,32 +522,32 @@
 .ms-empty-icon {
   width: 72px;
   height: 72px;
-  border-radius: 20px;
-  background: rgba(253, 230, 138, 0.06);
-  border: 1px solid rgba(253, 230, 138, 0.12);
+  border-radius: var(--bapp-radius-xl);
+  background: rgb(var(--bapp-ch-primary) / 0.06);
+  border: 1px solid rgb(var(--bapp-ch-primary) / 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
 
-  svg { width: 32px; height: 32px; color: rgba(253, 230, 138, 0.4); }
+  svg { width: 32px; height: 32px; color: rgb(var(--bapp-ch-primary) / 0.4); }
 
   &.ms-empty-icon--error {
-    background: rgba(248, 113, 113, 0.06);
-    border-color: rgba(248, 113, 113, 0.15);
+    background: rgb(var(--bapp-ch-danger) / 0.06);
+    border-color: rgb(var(--bapp-ch-danger) / 0.15);
 
-    svg { color: rgba(248, 113, 113, 0.5); }
+    svg { color: rgb(var(--bapp-ch-danger) / 0.5); }
   }
 }
 
 .ms-empty-title {
-  font-size: 20px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xl);
+  font-weight: var(--bapp-font-bold);
   color: var(--text-p);
   margin: 0;
 }
 
 .ms-empty-desc {
-  font-size: 14px;
+  font-size: var(--bapp-text-sm);
   color: var(--text-s);
   margin: 0;
   max-width: 380px;
@@ -559,20 +558,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--border);
   color: var(--text-p);
   padding: 12px 22px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 13px;
+  border-radius: var(--bapp-radius-md);
+  font-weight: var(--bapp-font-bold);
+  font-size: var(--bapp-text-sm);
   font-family: inherit;
   line-height: 1.2;
   cursor: pointer;
   transition: background 0.2s ease;
 
   svg { width: 15px; height: 15px; }
-  &:hover { background: rgba(255, 255, 255, 0.09); }
+  &:hover { background: var(--bapp-surface-active); }
 }
 
 @media (max-width: 430px) {
@@ -614,9 +613,9 @@
 }
 
 .ms-sk-card {
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
+  background: var(--bapp-bg-base);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -642,8 +641,8 @@
 }
 
 .ms-sk {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  background: var(--bapp-surface-hover);
+  border-radius: var(--bapp-radius-sm);
   animation: ms-pulse 1.8s ease-in-out infinite;
 
   &.ms-sk--icon    { width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0; }
@@ -657,4 +656,30 @@
 @keyframes ms-pulse {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.3; }
+}
+
+// ═══ BAPP UI Kit: Workout Cards + Icon Badges ═══════════════════════
+.ms-service-card {
+  @include kit-card;
+  position: relative;
+  overflow: hidden;
+  padding: var(--bapp-pad-card);
+}
+.ms-card-icon {
+  width: var(--bapp-size-icon-badge);
+  height: var(--bapp-size-icon-badge);
+  border-radius: var(--bapp-radius-full);
+  background: rgb(0 0 0 / 0.5);
+  border: 2px solid rgb(var(--bapp-ch-primary) / 0.2);
+  box-shadow: 0 4px 12px rgb(var(--bapp-ch-primary) / 0.2);
+  svg { width: var(--bapp-size-icon-glyph); height: var(--bapp-size-icon-glyph); color: var(--bapp-color-primary); }
+}
+.ms-card-name { font-size: var(--bapp-text-md); font-weight: var(--bapp-font-semibold); }
+.ms-card-divider { border-color: rgb(var(--bapp-ch-primary) / 0.1); }
+.ms-btn-add { @include kit-btn-primary; }
+.ms-action-btn.ms-action-btn--edit {
+  background: rgb(var(--bapp-ch-primary) / 0.12);
+  border-color: rgb(var(--bapp-ch-primary) / 0.3);
+  color: var(--bapp-color-primary);
+  svg { color: var(--bapp-color-primary); }
 }

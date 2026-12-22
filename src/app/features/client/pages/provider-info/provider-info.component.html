@@ -660,11 +660,11 @@
                       : 'bg-slate-50 border-slate-200 text-slate-300 opacity-40 cursor-not-allowed'"
                   [disabled]="!day.isActive"
                   (click)="selectCalendarDay(day)">
-                  <span class="text-[10px] font-semibold uppercase tracking-wide"
+                  <span class="text-xs font-semibold uppercase tracking-wide"
                         [class]="day.isSelected ? 'text-slate-900' : ''">{{ day.dayLabel }}</span>
                   <span class="text-lg font-bold leading-none"
                         [class]="day.isSelected ? 'text-slate-900' : ''">{{ day.dayNum }}</span>
-                  <span class="text-[10px] capitalize"
+                  <span class="text-xs capitalize"
                         [class]="day.isSelected ? 'text-slate-900' : ''">{{ day.monthLabel }}</span>
                 </button>
               }
@@ -715,7 +715,7 @@
                     (click)="slot.available && selectedSlot.set(slot.time)">
                     {{ slot.time }}
                     @if (!slot.available) {
-                      <span class="text-[9px] font-bold text-red-400 uppercase">Ocupado</span>
+                      <span class="text-xs font-bold text-red-400 uppercase">Ocupado</span>
                     }
                   </button>
                 }

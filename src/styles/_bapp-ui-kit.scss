@@ -1,0 +1,511 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// BAPP UI Kit (web) — réplica de frontend-bapp/diseño_figma.html
+// Fuente única de los componentes del kit: Metric Cards, Icon Badges, Goal
+// Cards, Workout/Plan Cards, Panels, Lists, Profile, Avatars, Badges, Progress,
+// Botones. Sólo consume tokens --bapp-* (themes/variables.scss).
+//
+// Uso:
+//   · Clases globales (.card, .metric-card, .icon-badge, .goal-card, …) para
+//     marcado nuevo (se importa en styles.scss).
+//   · Mixins kit-* para que los componentes existentes adopten el mismo diseño
+//     (se importa este archivo en el SCSS del componente: sólo emite CSS cuando
+//     se invocan los mixins, ver bloque "CLASES GLOBALES" al final).
+// ═══════════════════════════════════════════════════════════════════════════
+
+$bapp-kit-emit-globals: false !default;
+
+// ── Mixins ──────────────────────────────────────────────────────────────────
+
+// Card base (.card del kit): gradiente oscuro + inset highlight
+@mixin kit-card($hover: true) {
+  background: var(--bapp-gradient-bg-dark);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: var(--bapp-shadow-sm), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  transition: transform var(--bapp-transition-normal), border-color var(--bapp-transition-normal), box-shadow var(--bapp-transition-normal);
+  @if $hover {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--bapp-border-primary);
+      box-shadow: 0 6px 24px rgb(var(--bapp-ch-primary) / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    }
+  }
+}
+
+// Card sin elevación al hover (listas densas / contenedores grandes)
+@mixin kit-panel {
+  @include kit-card(false);
+  position: relative;
+  overflow: hidden;
+}
+
+// Card destacada (.card-featured): radial 3D naranja
+@mixin kit-card-featured {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bapp-gradient-primary-radial);
+  border: 0;
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: 0 8px 32px rgb(var(--bapp-ch-primary-dark) / 0.3);
+  color: var(--bapp-text-primary);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 100% 0%, rgb(255 255 255 / 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+// Metric Card: gradiente + resplandor naranja en la esquina
+@mixin kit-metric-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bapp-gradient-bg-dark);
+  border: 1px solid rgb(var(--bapp-ch-primary) / 0.15);
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: var(--bapp-shadow-md), inset 0 1px 0 rgb(var(--bapp-ch-primary) / 0.1);
+  transition: transform var(--bapp-transition-normal), border-color var(--bapp-transition-normal), box-shadow var(--bapp-transition-normal);
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 300px;
+    height: 300px;
+    border-radius: var(--bapp-radius-full);
+    z-index: -1;
+    background: radial-gradient(circle, rgb(var(--bapp-ch-primary) / 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--bapp-ch-primary) / 0.3);
+    box-shadow: 0 6px 24px rgb(var(--bapp-ch-primary) / 0.2), inset 0 1px 0 rgb(var(--bapp-ch-primary) / 0.15);
+  }
+}
+
+// Icon Badge: círculo oscuro con borde naranja
+@mixin kit-icon-badge($size: var(--bapp-size-icon-badge), $icon: var(--bapp-size-icon-glyph)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  border-radius: var(--bapp-radius-full);
+  background: rgb(0 0 0 / 0.5);
+  border: 2px solid rgb(var(--bapp-ch-primary) / 0.2);
+  color: var(--bapp-color-primary);
+  box-shadow: 0 4px 12px rgb(var(--bapp-ch-primary) / 0.2);
+  transition: transform var(--bapp-transition-fast), border-color var(--bapp-transition-fast), box-shadow var(--bapp-transition-fast);
+  svg, ion-icon, iconify-icon { width: $icon; height: $icon; font-size: $icon; flex-shrink: 0; }
+}
+
+@mixin kit-icon-badge-tone($ch) {
+  color: rgb(var(#{$ch}));
+  border-color: rgb(var(#{$ch}) / 0.2);
+  box-shadow: 0 4px 12px rgb(var(#{$ch}) / 0.2);
+}
+
+// Icono cuadrado suave (.bapp-kit-list-icon)
+@mixin kit-list-icon($size: var(--bapp-size-list-icon)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  border: 1px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-color-primary-subtle);
+  color: var(--bapp-color-primary);
+  svg, ion-icon, iconify-icon { width: var(--bapp-size-icon-glyph); height: var(--bapp-size-icon-glyph); font-size: var(--bapp-size-icon-glyph); }
+}
+
+// Fila de lista (.bapp-kit-list-item)
+@mixin kit-list-item {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: var(--bapp-shadow-md), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  transition: border-color var(--bapp-transition-fast), transform var(--bapp-transition-fast), background var(--bapp-transition-fast);
+  &:is(button, a, [routerLink], .clickable):hover {
+    border-color: var(--bapp-border-primary);
+    background: var(--bapp-bg-card-raised);
+  }
+}
+
+// Cabecera "hero" del kit (.bapp-kit-phone-header) con brillo radial
+@mixin kit-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bapp-gradient-bg-darker);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
+  box-shadow: var(--bapp-shadow-lg), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bapp-gradient-primary-radial);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+}
+
+// Badge/chip semántico (.badge-*)
+@mixin kit-badge($ch: --bapp-ch-primary) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bapp-space-1);
+  padding: var(--bapp-space-1) var(--bapp-space-3);
+  border-radius: var(--bapp-radius-full);
+  border: 1px solid rgb(var(#{$ch}) / 0.3);
+  background: rgb(var(#{$ch}) / 0.15);
+  color: rgb(var(#{$ch}));
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
+  line-height: 1.4;
+}
+
+// Barra de progreso (contenedor + relleno)
+@mixin kit-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--bapp-radius-full);
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: var(--bapp-shadow-inset);
+}
+@mixin kit-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bapp-gradient-primary);
+  box-shadow: 0 2px 12px rgb(var(--bapp-ch-primary) / 0.38);
+}
+
+// Avatar con gradiente naranja
+@mixin kit-avatar($size: var(--bapp-size-avatar-lg)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  overflow: hidden;
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-gradient-primary);
+  border: 2px solid rgb(255 255 255 / 0.1);
+  color: var(--bapp-color-on-primary);
+  font-weight: var(--bapp-font-bold);
+  box-shadow: 0 8px 24px rgb(var(--bapp-ch-primary) / 0.3);
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// Botón primario (.btn-primary del kit)
+@mixin kit-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: var(--bapp-size-control);
+  padding: var(--bapp-space-2) var(--bapp-space-5);
+  border: 0;
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-color-on-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgb(var(--bapp-ch-primary) / 0.3);
+  transition: transform var(--bapp-transition-fast), box-shadow var(--bapp-transition-fast);
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgb(var(--bapp-ch-primary) / 0.4);
+  }
+  &:disabled { opacity: 0.48; cursor: not-allowed; }
+}
+
+// Botón secundario (outline naranja)
+@mixin kit-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: var(--bapp-size-control);
+  padding: var(--bapp-space-1) var(--bapp-space-5);
+  border: 1.5px solid var(--bapp-color-primary);
+  border-radius: var(--bapp-radius-full);
+  background: transparent;
+  color: var(--bapp-color-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  cursor: pointer;
+  transition: background var(--bapp-transition-fast), transform var(--bapp-transition-fast);
+  &:hover:not(:disabled) { background: rgb(var(--bapp-ch-primary) / 0.1); transform: translateY(-1px); }
+  &:disabled { opacity: 0.48; cursor: not-allowed; }
+}
+
+// Título de sección (section h2 del kit)
+@mixin kit-section-title {
+  margin: 0;
+  color: var(--bapp-color-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// Valor estadístico grande
+@mixin kit-stat-value($color: var(--bapp-color-primary)) {
+  margin: 0;
+  color: $color;
+  font-size: var(--bapp-text-2xl);
+  font-weight: var(--bapp-font-bold);
+  line-height: 1.15;
+}
+@mixin kit-stat-label {
+  color: var(--bapp-text-secondary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// ── CLASES GLOBALES ─────────────────────────────────────────────────────────
+// Se emiten únicamente si $bapp-kit-emit-globals es true (styles.scss).
+
+@if $bapp-kit-emit-globals {
+
+  // Contenedores / grids
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--bapp-space-4);
+  }
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: var(--bapp-space-4);
+    align-items: start;
+  }
+
+  // Cards
+  .card { @include kit-card; }
+  .card-featured {
+    @include kit-card-featured;
+    min-height: 110px;
+    padding: var(--bapp-space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .metric-card {
+    @include kit-metric-card;
+    min-height: 112px;
+    padding: var(--bapp-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bapp-space-3);
+  }
+  .metric-title { margin: 0; color: var(--bapp-text-primary); font-size: var(--bapp-text-md); font-weight: var(--bapp-font-semibold); line-height: 1.3; }
+  .metric-description { margin: 0; color: var(--bapp-text-secondary); font-size: var(--bapp-text-sm); line-height: 1.4; }
+  .metric-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 2px var(--bapp-space-2);
+    border-radius: var(--bapp-radius-full);
+    background: rgb(var(--bapp-ch-primary) / 0.2);
+    color: var(--bapp-color-primary);
+    font-size: var(--bapp-text-xs);
+    font-weight: var(--bapp-font-semibold);
+    text-transform: uppercase;
+  }
+
+  .stat-box {
+    @include kit-card(false);
+    min-height: 140px;
+    padding: var(--bapp-space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bapp-space-2);
+    text-align: center;
+    .stat-value { @include kit-stat-value(var(--bapp-text-primary)); }
+    .stat-label { @include kit-stat-label; }
+  }
+
+  .plan-card {
+    @include kit-card;
+    padding: var(--bapp-space-6) var(--bapp-space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bapp-space-4);
+    text-align: center;
+    &:hover .plan-icon { border-color: rgb(var(--bapp-ch-primary) / 0.4); transform: scale(1.08); }
+  }
+  .plan-icon { @include kit-icon-badge(56px, 28px); border-color: rgb(255 255 255 / 0.15); box-shadow: none; }
+  .plan-title { margin: 0; color: var(--bapp-text-primary); font-size: var(--bapp-text-lg); font-weight: var(--bapp-font-semibold); }
+  .plan-description { margin: 0; color: var(--bapp-text-secondary); font-size: var(--bapp-text-sm); line-height: 1.4; }
+
+  // Workout card
+  .workout-card { @include kit-card; padding: var(--bapp-space-5); display: flex; flex-direction: column; }
+  .workout-icon {
+    margin-bottom: var(--bapp-space-3);
+    padding: var(--bapp-space-4);
+    border-radius: var(--bapp-radius-md);
+    background: linear-gradient(135deg, rgb(var(--bapp-ch-primary) / 0.1), rgb(var(--bapp-ch-primary-dark) / 0.05));
+    color: var(--bapp-color-primary);
+    text-align: center;
+    svg, ion-icon { width: 32px; height: 32px; font-size: 32px; }
+  }
+  .workout-title { margin: 0 0 var(--bapp-space-1); font-size: var(--bapp-text-md); font-weight: var(--bapp-font-semibold); }
+  .workout-description { margin: 0; font-size: var(--bapp-text-sm); color: var(--bapp-text-secondary); }
+  .workout-footer {
+    margin-top: var(--bapp-space-3);
+    padding-top: var(--bapp-space-3);
+    border-top: 1px solid rgb(var(--bapp-ch-primary) / 0.1);
+    color: var(--bapp-text-tertiary);
+    font-size: var(--bapp-text-xs);
+  }
+
+  // Goal card
+  .goal-card { @include kit-card; display: flex; flex-direction: column; gap: var(--bapp-space-3); padding: var(--bapp-space-5); }
+  .goal-card--done { opacity: 0.7; }
+  .goal-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--bapp-space-3); }
+  .goal-title { margin: 0 0 var(--bapp-space-1); color: var(--bapp-text-primary); font-size: var(--bapp-text-md); font-weight: var(--bapp-font-semibold); }
+  .goal-description { margin: 0; color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); }
+  .goal-progress {
+    padding: var(--bapp-space-3);
+    border-radius: var(--bapp-radius-sm, 8px);
+    background: rgb(0 0 0 / 0.3);
+  }
+  .goal-progress__row { display: flex; justify-content: space-between; margin-bottom: var(--bapp-space-2); font-size: var(--bapp-text-xs); color: var(--bapp-text-secondary); strong { color: var(--bapp-color-primary); font-weight: var(--bapp-font-semibold); font-size: var(--bapp-text-sm); } }
+  .goal-meta { display: flex; justify-content: space-between; gap: var(--bapp-space-2); font-size: var(--bapp-text-xs); color: var(--bapp-text-secondary); }
+
+  // Icon badges
+  .icon-badge { @include kit-icon-badge(56px, 28px); }
+  .icon-badge:hover { transform: scale(1.05); border-color: rgb(var(--bapp-ch-primary) / 0.4); box-shadow: 0 6px 16px rgb(var(--bapp-ch-primary) / 0.3); }
+  .icon-badge-sm { width: 40px; height: 40px; svg, ion-icon { width: 20px; height: 20px; font-size: 20px; } }
+  .icon-badge-lg { width: 72px; height: 72px; svg, ion-icon { width: 36px; height: 36px; font-size: 36px; } }
+  .icon-badge-success { @include kit-icon-badge-tone(--bapp-ch-success); }
+  .icon-badge-warning { @include kit-icon-badge-tone(--bapp-ch-warning); }
+  .icon-badge-danger  { @include kit-icon-badge-tone(--bapp-ch-danger); }
+
+  // Progress
+  .progress-container { @include kit-progress-track; }
+  .progress-fill { @include kit-progress-fill; }
+  .progress-fill--warning { background: linear-gradient(90deg, rgb(var(--bapp-ch-warning)) 0%, var(--bapp-amber-400) 100%); }
+  .progress-fill--success { background: linear-gradient(90deg, rgb(var(--bapp-ch-success)) 0%, var(--bapp-green-400) 100%); }
+
+  // Dots / skeleton
+  .carousel-dots { display: flex; justify-content: center; gap: var(--bapp-space-2); }
+  .dot { width: 8px; height: 8px; border-radius: var(--bapp-radius-full); background: rgb(255 255 255 / 0.3); transition: all var(--bapp-transition-normal); }
+  .dot.active { width: 24px; border-radius: 4px; background: var(--bapp-gradient-primary); box-shadow: 0 2px 8px rgb(var(--bapp-ch-primary) / 0.4); }
+
+  // Perfil
+  .kit-profile { @include kit-hero; padding: var(--bapp-space-6); }
+  .kit-profile__stats { display: flex; justify-content: space-around; text-align: center; gap: var(--bapp-space-4); }
+  .kit-profile__stat strong { display: block; @include kit-stat-value(var(--bapp-color-primary)); font-size: var(--bapp-text-2xl); }
+  .kit-profile__stat span { display: block; margin-top: var(--bapp-space-1); color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); }
+  .kit-profile-cover {
+    position: relative;
+    min-height: 110px;
+    overflow: hidden;
+    border-radius: var(--bapp-radius-lg);
+    background: var(--bapp-gradient-bg-darker);
+    &::after { content: ''; position: absolute; inset: 0; background: var(--bapp-gradient-primary-radial); opacity: 0.16; }
+  }
+  .kit-profile-avatar {
+    position: absolute;
+    left: 50%;
+    bottom: -24px;
+    z-index: 2;
+    transform: translateX(-50%);
+    width: 82px;
+    height: 82px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 4px solid var(--bapp-bg-card);
+    border-radius: var(--bapp-radius-full);
+    background: var(--bapp-color-primary-subtle);
+    color: var(--bapp-color-primary);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.38);
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  // Panels / listas del kit maestro
+  .bapp-kit-phone { @include kit-hero; border-radius: var(--bapp-radius-xl); }
+  .bapp-kit-phone-header { padding: var(--bapp-space-5); display: flex; flex-direction: column; gap: var(--bapp-space-2); min-height: 130px; justify-content: flex-end; }
+  .bapp-kit-phone-body { display: flex; flex-direction: column; gap: var(--bapp-space-3); padding: var(--bapp-space-4); }
+  .bapp-kit-panel { @include kit-list-item; padding: var(--bapp-space-4); }
+  .bapp-kit-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bapp-space-3); }
+  .bapp-kit-metric {
+    @include kit-list-item;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    strong { color: var(--bapp-text-primary); font-size: var(--bapp-text-2xl); }
+    span { color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); }
+  }
+  .bapp-kit-list { display: flex; flex-direction: column; gap: 10px; }
+  .bapp-kit-list-item { @include kit-list-item; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: var(--bapp-space-3); padding: var(--bapp-space-3); }
+  .bapp-kit-list-icon { @include kit-list-icon(48px); }
+  .bapp-kit-muted { color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); }
+  .bapp-kit-progress { @include kit-progress-track; height: 10px; > span { display: block; @include kit-progress-fill; } }
+  .bapp-kit-primary { @include kit-btn-primary; width: 100%; min-height: 52px; border-radius: var(--bapp-radius-md); font-weight: var(--bapp-font-bold); }
+  .bapp-kit-tab {
+    flex: 1;
+    min-height: 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-md);
+    background: rgb(0 0 0 / 0.18);
+    color: var(--bapp-text-secondary);
+    &.is-active { border-color: var(--bapp-color-primary); background: var(--bapp-gradient-primary); color: var(--bapp-bg-base); box-shadow: var(--bapp-shadow-primary); }
+  }
+
+  // Info box (nota destacada)
+  .info-box {
+    padding: var(--bapp-space-4);
+    border-left: 4px solid var(--bapp-color-primary);
+    border-radius: 4px;
+    background: rgb(var(--bapp-ch-primary) / 0.1);
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-sm);
+  }
+
+  // Encabezado de sección
+  .kit-section-title { @include kit-section-title; }
+
+  // Toggle (switch)
+  .kit-toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    border: 1px solid rgb(var(--bapp-ch-primary) / 0.2);
+    border-radius: 12px;
+    background: rgb(var(--bapp-ch-primary) / 0.3);
+    &::after { content: ''; position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: var(--bapp-radius-full); background: var(--bapp-color-primary); transition: all var(--bapp-transition-normal); }
+  }
+}

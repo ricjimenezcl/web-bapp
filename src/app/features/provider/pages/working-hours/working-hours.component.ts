@@ -18,7 +18,7 @@ import { ModalService } from '../../../../core/services/modal.service';
         <h1 class="text-base font-semibold flex-1">Horarios de trabajo</h1>
       </header>
 
-      <div class="p-4 space-y-3">
+      <div class="p-4 space-y-3 max-w-3xl mx-auto">
         @if (loading()) {
           <div class="flex justify-center py-8"><span class="spinner w-6 h-6 border-primary-600"></span></div>
         } @else {
@@ -35,15 +35,15 @@ import { ModalService } from '../../../../core/services/modal.service';
               </div>
               @if (day.is_active) {
                 <div class="flex items-center gap-3 mt-2">
-                  <div class="form-group flex-1">
+                  <div class="form-group flex-1 min-w-0">
                     <label class="form-label text-xs">Inicio</label>
-                    <input type="time" class="form-input text-sm" [value]="day.start_time"
+                    <input type="time" class="form-input text-sm min-w-0 w-full" [value]="day.start_time"
                       (change)="updateTime(day, 'start_time', ($any($event.target)).value)">
                   </div>
                   <div class="text-slate-400 pt-5">—</div>
-                  <div class="form-group flex-1">
+                  <div class="form-group flex-1 min-w-0">
                     <label class="form-label text-xs">Fin</label>
-                    <input type="time" class="form-input text-sm" [value]="day.end_time"
+                    <input type="time" class="form-input text-sm min-w-0 w-full" [value]="day.end_time"
                       (change)="updateTime(day, 'end_time', ($any($event.target)).value)">
                   </div>
                 </div>

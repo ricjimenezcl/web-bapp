@@ -84,7 +84,7 @@ interface FaqItem {
                       type="button"
                       class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-surface-raised transition-colors"
                       (click)="toggleClient($index)">
-                      <span class="font-semibold text-text-primary text-base">{{ faq.questionKey | t }}</span>
+                      <span class="min-w-0 flex-1 font-semibold text-text-primary text-base">{{ faq.questionKey | t }}</span>
                       <div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-200"
                            [class.rotate-180]="activeClientIndex() === $index">
                         <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,7 +110,7 @@ interface FaqItem {
                       type="button"
                       class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-surface-raised transition-colors"
                       (click)="toggleProvider($index)">
-                      <span class="font-semibold text-text-primary text-base">{{ faq.questionKey | t }}</span>
+                      <span class="min-w-0 flex-1 font-semibold text-text-primary text-base">{{ faq.questionKey | t }}</span>
                       <div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-200"
                            [class.rotate-180]="activeProviderIndex() === $index">
                         <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">

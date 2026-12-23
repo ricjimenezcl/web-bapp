@@ -26,7 +26,7 @@
       <!-- Search pill (desktop) -->
       <button (click)="goToCategories()"
               class="hidden md:flex items-center gap-2 bg-surface-card hover:bg-surface-raised border border-border hover:border-border-medium rounded-full px-4 h-10 text-sm text-text-secondary transition-colors">
-        <ion-icon name="search-outline" class="text-base text-primary"></ion-icon>
+        <app-iconify-icon icon="mdi:magnify" class="text-base text-primary" aria-hidden="true"></app-iconify-icon>
         <span class="flex-1 text-left">{{ 'nav.newSearch' | t }}</span>
       </button>
 
@@ -37,34 +37,34 @@
         <button (click)="goToCategories()"
                 class="md:hidden flex items-center gap-1.5 h-10 px-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
                 [attr.aria-label]="'nav.newSearch' | t">
-          <ion-icon name="search-outline" class="text-xl flex-shrink-0"></ion-icon>
+          <app-iconify-icon icon="mdi:magnify" class="text-xl flex-shrink-0" aria-hidden="true"></app-iconify-icon>
           <span class="text-sm font-medium max-[379px]:sr-only">{{ 'nav.newSearch' | t }}</span>
         </button>
 
         <!-- Inicio -->
         <a routerLink="home" routerLinkActive="text-primary bg-primary/10"
            class="hidden lg:flex items-center gap-1.5 px-3 h-10 rounded-full text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors">
-          <ion-icon name="home-outline" class="text-lg"></ion-icon>
+          <app-iconify-icon icon="mdi:home" class="text-lg" aria-hidden="true"></app-iconify-icon>
           <span>Inicio</span>
         </a>
         <!-- Mapa (desktop) -->
         <a routerLink="service-search" routerLinkActive="text-primary bg-primary/10"
            class="hidden lg:flex items-center gap-1.5 px-3 h-10 rounded-full text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors">
-          <ion-icon name="rocket-outline" class="text-lg"></ion-icon>
+          <svg class="text-lg" style="width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
           <span>{{ 'nav.providers' | t }}</span>
         </a>
         <!-- Reservas (desktop) -->
-        <a routerLink="bookings" routerLinkActive="text-primary bg-primary/10"
+        <a routerLink="bookings" (click)="requireGuestAccount($event)" routerLinkActive="text-primary bg-primary/10"
            class="hidden lg:flex items-center gap-1.5 px-3 h-10 rounded-full text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors">
-          <ion-icon name="calendar-outline" class="text-lg"></ion-icon>
+          <app-iconify-icon icon="mdi:calendar-star" class="text-lg" aria-hidden="true"></app-iconify-icon>
           <span>{{ 'nav.bookings' | t }}</span>
         </a>
 
         <!-- Mensajes (desktop + tablet) -->
-        <a routerLink="chats" routerLinkActive="text-primary bg-primary/10"
+        <a routerLink="chats" (click)="requireGuestAccount($event)" routerLinkActive="text-primary bg-primary/10"
            class="hidden md:flex items-center gap-1.5 px-3 h-10 rounded-full text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors relative">
           <div class="relative">
-            <ion-icon name="chatbubbles-outline" class="text-lg"></ion-icon>
+            <app-iconify-icon icon="mdi:message-text-outline" class="text-lg" aria-hidden="true"></app-iconify-icon>
             @if (unreadNotifications() > 0) {
               <span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-danger text-white text-xs font-bold rounded-full flex items-center justify-center">
                 {{ unreadNotifications() > 9 ? '9+' : unreadNotifications() }}
@@ -78,14 +78,14 @@
         <a routerLink="/notifications"
            class="w-10 h-10 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover flex items-center justify-center transition-colors relative"
             [attr.aria-label]="'nav.notifications' | t">
-          <ion-icon name="notifications-outline" class="text-xl"></ion-icon>
+          <app-iconify-icon icon="mdi:bell-outline" class="text-xl" aria-hidden="true"></app-iconify-icon>
           @if (unreadNotifications() > 0) {
             <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-danger rounded-full"></span>
           }
         </a>
 
         <!-- Avatar + nombre / Perfil -->
-        <a routerLink="profile" routerLinkActive="ring-2 ring-primary"
+        <a routerLink="profile" (click)="requireGuestAccount($event)" routerLinkActive="ring-2 ring-primary"
            class="flex items-center gap-2 rounded-full hover:opacity-80 transition-opacity pl-1 pr-2"
            [attr.aria-label]="'nav.myProfile' | t">
           <div class="w-9 h-9 rounded-full overflow-hidden border border-border bg-surface-card flex items-center justify-center flex-shrink-0">
@@ -95,7 +95,7 @@
                    class="w-full h-full object-cover"
                    (error)="handleAvatarError($event)">
             } @else {
-              <ion-icon name="person-outline" class="text-lg text-text-secondary"></ion-icon>
+              <app-iconify-icon icon="mdi:account-outline" class="text-lg text-text-secondary" aria-hidden="true"></app-iconify-icon>
             }
           </div>
           @if (firstName()) {
@@ -137,7 +137,7 @@
       <button (click)="closeSidebar()"
               class="p-2 -mr-2 text-text-secondary hover:text-text-primary"
               [attr.aria-label]="'nav.closeMenu' | t">
-        <ion-icon name="close" class="text-xl"></ion-icon>
+        <app-iconify-icon icon="mdi:close" class="text-xl" aria-hidden="true"></app-iconify-icon>
       </button>
     </div>
 
@@ -145,7 +145,7 @@
     <div class="px-4 py-4 border-b border-border">
       <button (click)="goToCategories()"
               class="w-full inline-flex items-center justify-center gap-2 h-10 bg-primary hover:bg-primary-600 text-text-inverse text-sm font-semibold rounded-full transition-colors">
-        <ion-icon name="search-outline" class="text-lg"></ion-icon>
+        <app-iconify-icon icon="mdi:magnify" class="text-lg" aria-hidden="true"></app-iconify-icon>
         {{ 'nav.newSearch' | t }}
       </button>
     </div>
@@ -154,22 +154,22 @@
     <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" [attr.aria-label]="'nav.mobileMenu' | t">
       <a routerLink="home" routerLinkActive="active"
          (click)="closeSidebar()" class="sidebar-link">
-        <ion-icon name="home-outline" class="text-xl"></ion-icon>
+        <app-iconify-icon icon="mdi:home" class="text-xl" aria-hidden="true"></app-iconify-icon>
         <span>Inicio</span>
       </a>
       <a routerLink="service-search" routerLinkActive="active"
          (click)="closeSidebar()" class="sidebar-link">
-        <ion-icon name="rocket-outline" class="text-xl"></ion-icon>
+        <svg class="text-xl" style="width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
         <span>{{ 'nav.providers' | t }}</span>
       </a>
-      <a routerLink="bookings" routerLinkActive="active"
+      <a routerLink="bookings" (click)="requireGuestAccount($event)" routerLinkActive="active"
          (click)="closeSidebar()" class="sidebar-link">
-        <ion-icon name="calendar-outline" class="text-xl"></ion-icon>
+        <app-iconify-icon icon="mdi:calendar-star" class="text-xl" aria-hidden="true"></app-iconify-icon>
         <span>{{ 'nav.myBookings' | t }}</span>
       </a>
-      <a routerLink="chats" routerLinkActive="active"
-         (click)="closeSidebar()" class="sidebar-link relative">
-        <ion-icon name="chatbubbles-outline" class="text-xl"></ion-icon>
+      <a routerLink="chats" (click)="requireGuestAccount($event); closeSidebar()" routerLinkActive="active"
+         class="sidebar-link relative">
+        <app-iconify-icon icon="mdi:message-text-outline" class="text-xl" aria-hidden="true"></app-iconify-icon>
         <span>{{ 'nav.messages' | t }}</span>
         @if (unreadNotifications() > 0) {
           <span class="ml-auto px-2 py-0.5 bg-danger text-white text-xs font-semibold rounded-full">
@@ -179,7 +179,7 @@
       </a>
       <a routerLink="profile" routerLinkActive="active"
          (click)="closeSidebar()" class="sidebar-link">
-        <ion-icon name="person-outline" class="text-xl"></ion-icon>
+        <app-iconify-icon icon="mdi:account-outline" class="text-xl" aria-hidden="true"></app-iconify-icon>
         <span>{{ 'nav.myProfile' | t }}</span>
       </a>
     </nav>
@@ -195,5 +195,9 @@
   <main class="flex-1 min-h-0 overflow-y-auto bg-surface-page">
     <router-outlet></router-outlet>
   </main>
+
+  @if (showGuestRegisterModal()) {
+    <app-guest-register-modal (closed)="showGuestRegisterModal.set(false)" />
+  }
 
 </div>

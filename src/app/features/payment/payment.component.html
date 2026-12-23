@@ -2,9 +2,7 @@
 
   <!-- Back -->
   <button class="back-btn" type="button" (click)="goBack()">
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-    </svg>
+    <app-iconify-icon icon="mdi:arrow-left"></app-iconify-icon>
     Volver al perfil
   </button>
 
@@ -14,9 +12,7 @@
     <div class="plan-panel">
 
       <div class="plan-header">
-        <svg class="plan-icon" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 14.59L5.41 12 6.83 10.58 10 13.75l7.17-7.17 1.42 1.42L10 16.59z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:shield-check" class="plan-icon"></app-iconify-icon>
         <div>
           <h2 class="plan-title">{{ activePlan().title }}</h2>
           <p class="plan-sub">{{ activePlan().subtitle }}</p>
@@ -44,16 +40,14 @@
       <ul class="plan-features">
         @for (benefit of activePlan().benefits; track benefit) {
           <li>
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.59L5.41 12 6.83 10.58 10 13.75l7.17-7.17 1.42 1.42L10 16.59z"/></svg>
+            <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
             {{ benefit }}
           </li>
         }
       </ul>
 
       <div class="plan-badge">
-        <svg fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
-        </svg>
+        <app-iconify-icon icon="mdi:lock-outline"></app-iconify-icon>
         Pago 100% seguro · SSL cifrado
       </div>
     </div>
@@ -75,9 +69,7 @@
       } @else if (success()) {
         <div class="success-state">
           <div class="success-icon">
-            <svg fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.59L5.41 12 6.83 10.58 10 13.75l7.17-7.17 1.42 1.42L10 16.59z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
           </div>
           <h3>¡Pago procesado!</h3>
           <p>Tu compra fue validada y el beneficio ya está activo en tu cuenta.</p>
@@ -120,26 +112,19 @@
 
         @if (selectedMethod() === 'transbank') {
           <div class="mp-info">
-            <svg fill="currentColor" viewBox="0 0 24 24">
-              <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
             Al hacer clic en "Continuar" serás redirigido a Webpay Plus para ingresar tu tarjeta en el portal seguro de Transbank.
           </div>
         } @else if (selectedMethod() === 'mercadopago') {
           <div class="mp-info">
-            <svg fill="currentColor" viewBox="0 0 24 24">
-              <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
             Al hacer clic en "Continuar" serás redirigido al checkout seguro de Mercado Pago.
           </div>
         }
 
         @if (error()) {
           <div class="pay-error">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
             {{ error() }}
             @if (mpPending()) {
               <button type="button" class="mp-recheck-btn" (click)="recheckMercadoPagoStatus()">
@@ -169,9 +154,7 @@
             </svg>
             Procesando...
           } @else {
-            <svg fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
-            </svg>
+            <app-iconify-icon icon="mdi:lock-outline"></app-iconify-icon>
             {{ getPayButtonText() }}
           }
         </button>

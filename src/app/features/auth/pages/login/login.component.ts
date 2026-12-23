@@ -17,11 +17,12 @@ import { offensiveContentAsyncValidator } from '../../../../shared/validators/co
 import { PhoneGuideComponent } from '../../../../shared/components/phone-guide/phone-guide.component';
 import { formatChileanPhone, formatChileanRUT, normalizeChileanPhoneForBackend, normalizeChileanRUTForBackend } from '../../../../shared/utils/form-formatters';
 import { ModalService } from '../../../../core/services/modal.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, Device3dLoginComponent, /* BappieChatbotComponent, */ AppFooterComponent, PhoneGuideComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, Device3dLoginComponent, /* BappieChatbotComponent, */ AppFooterComponent, PhoneGuideComponent, IconifyIconComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -1401,6 +1402,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   // ── Acceso rápido de invitado a búsqueda ─────────────────────────
   startGuestSearch(): void {
+    localStorage.setItem('bapp_user_role', 'client');
     this.router.navigate(['/guest/categories']);
   }
 }

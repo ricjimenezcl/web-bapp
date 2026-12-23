@@ -7,6 +7,7 @@ import { SearchStateService } from '../../../../core/services/search-state.servi
 import { LocationService } from '../../../../core/services/location.service';
 import { ModalService } from '../../../../core/services/modal.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { environment } from '../../../../../environments/environment';
 import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
@@ -16,7 +17,7 @@ type MapStyle = 'streets' | 'light' | 'dark';
 @Component({
   selector: 'app-service-map',
   standalone: true,
-  imports: [CommonModule, TPipe],
+  imports: [CommonModule, TPipe, IconifyIconComponent],
   templateUrl: './service-map.component.html',
   styleUrls: ['./service-map.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -154,8 +155,7 @@ export class ServiceMapComponent implements OnDestroy, AfterViewInit {
         if (target) {
           e.preventDefault();
           if (this.guestMode) {
-            // En modo invitado: mostrar modal de registro en lugar de navegar
-            this.guestProviderClick.emit();
+            this.router.navigate(['/guest/provider-info', target.dataset['providerId']]);
             return;
           }
           const id = target.dataset['providerId'];
@@ -336,7 +336,7 @@ export class ServiceMapComponent implements OnDestroy, AfterViewInit {
 
     providers.forEach((p: ServiceProvider, index: number) => {
       if (p.latitude && p.longitude) {
-        const isLocked = index >= this.freeProviderLimit;
+        const isLocked = !this.guestMode && index >= this.freeProviderLimit;
 
         // Crear ícono de proveedor con imagen personalizada (PNG para mejor compatibilidad)
         const providerIcon = this.L.icon({

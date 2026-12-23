@@ -220,9 +220,10 @@ export const routes: Routes = [
     loadComponent: () => import('./shared/pages/faq/faq.component').then(m => m.FaqComponent)
   },
 
-  // GUEST FLOW — acceso sin registro para explorar categorías y resultados
+  // GUEST FLOW — tabs visibles, navegación restringida mediante modal
   {
     path: 'guest',
+    loadComponent: () => import('./features/guest/guest-tabs.component').then(m => m.GuestTabsComponent),
     children: [
       {
         path: 'categories',
@@ -231,6 +232,14 @@ export const routes: Routes = [
       {
         path: 'service-search',
         loadComponent: () => import('./features/client/pages/service-search/service-search.component').then(m => m.ServiceSearchComponent)
+      },
+      {
+        path: 'provider',
+        loadComponent: () => import('./features/provider-landing/provider-landing.component').then(m => m.ProviderLandingComponent)
+      },
+      {
+        path: 'provider-info/:id',
+        loadComponent: () => import('./features/client/pages/provider-info/provider-info.component').then(m => m.ProviderInfoComponent)
       },
       { path: '', redirectTo: 'categories', pathMatch: 'full' },
     ]

@@ -4,9 +4,7 @@
   <!-- ══ TOPBAR ════════════════════════════════════════════════════ -->
   <header class="es-topbar">
     <a routerLink="/provider/tabs/my-services" class="es-back-btn" aria-label="Volver">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-      </svg>
+      <app-iconify-icon icon="mdi:arrow-left"></app-iconify-icon>
     </a>
     <div class="es-topbar-meta">
       <span class="es-topbar-eyebrow">Panel de proveedor</span>
@@ -38,9 +36,7 @@
         @if (success()) {
           <div class="es-alert es-alert--success" role="status">
             <div class="es-alert-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 6L9 17l-5-5"/>
-              </svg>
+              <app-iconify-icon icon="mdi:check"></app-iconify-icon>
             </div>
             <div>
               <p class="es-alert-title">Servicio actualizado exitosamente</p>
@@ -51,11 +47,7 @@
         @if (error()) {
           <div class="es-alert es-alert--error" role="alert">
             <div class="es-alert-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
+              <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
             </div>
             <div>
               <p class="es-alert-title">Error al actualizar</p>
@@ -71,10 +63,7 @@
         <div class="es-section">
           <div class="es-section-header">
             <div class="es-section-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-              </svg>
+              <app-iconify-icon icon="mdi:file-document-outline"></app-iconify-icon>
             </div>
             <h2 class="es-section-title">Información del servicio</h2>
           </div>
@@ -174,9 +163,7 @@
 
               @if (f['address'].value && !searchingAddress()) {
                 <button type="button" class="es-address-clear" (click)="clearAddress()" aria-label="Limpiar dirección">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:close"></app-iconify-icon>
                 </button>
               }
               @if (searchingAddress()) {
@@ -215,10 +202,7 @@
               (change)="onFileSelected($event)"
               [disabled]="portfolioImages().length >= maxPortfolioImages || uploadingImages()"
               class="es-file-input">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-            </svg>
+            <app-iconify-icon icon="mdi:camera-outline"></app-iconify-icon>
             @if (uploadingImages()) {
               <span>Subiendo...</span>
             } @else {
@@ -238,9 +222,7 @@
                     (click)="removeImage(i)"
                     [disabled]="uploadingImages()"
                     aria-label="Eliminar imagen">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:close"></app-iconify-icon>
                   </button>
                 </div>
               }
@@ -248,10 +230,7 @@
           }
 
           <p class="es-hint">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
             Formatos: JPG, PNG, WEBP. Máximo 5 MB por imagen.
           </p>
         </div>
@@ -260,10 +239,7 @@
         <div class="es-section">
           <div class="es-section-header">
             <div class="es-section-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
+              <app-iconify-icon icon="mdi:clock-outline"></app-iconify-icon>
             </div>
             <h2 class="es-section-title">Horario disponible</h2>
             @if (loadingHours()) {

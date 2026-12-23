@@ -11,7 +11,7 @@
         type="button"
         (click)="cancelSelection()"
         class=" w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-border flex items-center justify-center transition-colors">
-        <ion-icon name="close-outline" class="text-xl text-text-secondary"></ion-icon>
+        <app-iconify-icon icon="mdi:close" class="text-xl text-text-secondary"></app-iconify-icon>
       </button>
     </div>
 
@@ -44,7 +44,7 @@
       @if (locationError()) {
         <div class="absolute top-4 left-4 right-4 z-20">
           <div class="bg-red-500/10 border border-red-500/30 backdrop-blur-sm rounded-lg px-4 py-3 flex items-start gap-3">
-            <ion-icon name="alert-circle" class="text-xl text-red-400 flex-shrink-0 mt-0.5"></ion-icon>
+            <app-iconify-icon icon="mdi:alert-circle" class="text-xl text-red-400 flex-shrink-0 mt-0.5"></app-iconify-icon>
             <p class="text-sm text-red-300 flex-1">{{ locationError() }}</p>
           </div>
         </div>
@@ -85,7 +85,7 @@
         (click)="confirmLocation()"
         [disabled]="loading()"
         class="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-400 to-primary-600 hover:from-primary-300 hover:to-primary-500 disabled:from-surface-200 disabled:to-surface-200 disabled:text-text-disabled text-text-inverse font-semibold rounded-xl shadow-lg transition-all flex-1 disabled:cursor-not-allowed">
-        <ion-icon name="checkmark-circle-outline" class="text-lg"></ion-icon>
+        <app-iconify-icon icon="mdi:check-circle-outline" class="text-lg"></app-iconify-icon>
         <span>{{ 'common.confirm' | t }}</span>
       </button>
     </div>

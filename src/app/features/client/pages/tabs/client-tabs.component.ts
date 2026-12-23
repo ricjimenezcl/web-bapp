@@ -7,12 +7,14 @@ import { ChatService } from '../../../../core/services/chat.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { Subscription } from 'rxjs';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
+import { GuestRegisterModalComponent } from '../../../../shared/components/guest-register-modal/guest-register-modal.component';
 
 @Component({
   selector: 'app-client-tabs',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterOutlet, RouterLinkActive, TPipe],
+  imports: [CommonModule, RouterLink, RouterOutlet, RouterLinkActive, TPipe, IconifyIconComponent, GuestRegisterModalComponent],
   templateUrl: './client-tabs.component.html',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
@@ -30,6 +32,7 @@ export class ClientTabsComponent implements OnInit, OnDestroy {
   
   // Sidebar state (mobile/tablet)
   sidebarOpen = signal(false);
+  readonly showGuestRegisterModal = signal(false);
 
   toggleSidebar(): void {
     this.sidebarOpen.set(!this.sidebarOpen());
@@ -58,6 +61,18 @@ export class ClientTabsComponent implements OnInit, OnDestroy {
     }
     image.dataset['fallbackApplied'] = 'true';
     image.src = DEFAULT_AVATAR_URL;
+  }
+
+  isGuestMode(): boolean {
+    return !this.auth.currentUser() && localStorage.getItem('bapp_user_role') === 'client';
+  }
+
+  requireGuestAccount(event: Event): boolean {
+    if (!this.isGuestMode()) return true;
+    event.preventDefault();
+    event.stopPropagation();
+    this.showGuestRegisterModal.set(true);
+    return false;
   }
 
   ngOnInit(): void {

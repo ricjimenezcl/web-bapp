@@ -9,11 +9,12 @@ import { ModalService } from '../../../../core/services/modal.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ServiceEntitlementService } from '../../../../core/services/service-entitlement.service';
 import { environment } from '../../../../../environments/environment';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-my-services',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, IconifyIconComponent],
   templateUrl: './my-services.component.html',
   styleUrl: './my-services.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

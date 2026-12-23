@@ -17,6 +17,7 @@ import { ModalService } from '../../../../core/services/modal.service';
 import { PlatformLanguage, PlatformLanguageService } from '../../../../core/services/platform-language.service';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { environment } from '../../../../../environments/environment';
 import { parseUtcDate } from '../../../../shared/utils/date-utils';
 
@@ -39,7 +40,7 @@ interface ClientPlanTransaction {
 @Component({
   selector: 'app-client-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, TPipe],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, TPipe, IconifyIconComponent],
   templateUrl: './client-profile.component.html',
   styleUrl: './client-profile.component.scss',
 })

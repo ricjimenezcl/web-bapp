@@ -5,11 +5,12 @@ import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-terms-acceptance',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TPipe],
+  imports: [CommonModule, FormsModule, RouterLink, TPipe, IconifyIconComponent],
   templateUrl: './terms-acceptance.component.html',
 })
 export class TermsAcceptanceComponent {

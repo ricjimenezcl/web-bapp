@@ -17,6 +17,7 @@ import { TPipe } from '../../../../shared/pipes/t.pipe';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { ModalService } from '../../../../core/services/modal.service';
 import { PaymentService } from '../../../../core/services/payment.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { parseUtcDate } from '../../../../shared/utils/date-utils';
 
 interface ServiceTransaction {
@@ -40,7 +41,7 @@ type ProviderProductType = 'PROVIDER_PLAN_MONTHLY' | 'PROVIDER_PLAN_7D' | 'PROVI
 @Component({
   selector: 'app-provider-profile',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, TPipe],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, TPipe, IconifyIconComponent],
   templateUrl: './provider-profile.component.html',
   styleUrl: './provider-profile.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

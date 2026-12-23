@@ -4,16 +4,17 @@ import { RouterLink } from '@angular/router';
 import { ProviderService } from '../../../../core/services/provider.service';
 import { ProviderWorkingHours, DAY_NAMES } from '../../../../core/models/provider.model';
 import { ModalService } from '../../../../core/services/modal.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-working-hours',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, IconifyIconComponent],
   template: `
     <div class="min-h-full bg-surface-50">
       <header class="bg-white border-b border-surface-200 px-4 py-3.5 flex items-center gap-3 sticky top-0 z-10">
         <a routerLink="/provider/tabs/profile" class="p-2 -ml-2 text-slate-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <app-iconify-icon class="w-5 h-5" style="font-size:20px" icon="mdi:arrow-left"></app-iconify-icon>
         </a>
         <h1 class="text-base font-semibold flex-1">Horarios de trabajo</h1>
       </header>

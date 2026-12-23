@@ -7,13 +7,14 @@ import { ProfileService } from '../../../../core/services/profile.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { PlatformLanguage, PlatformLanguageService } from '../../../../core/services/platform-language.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { ModalService } from '../../../../core/services/modal.service';
 import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, TPipe],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, TPipe, IconifyIconComponent],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
 })

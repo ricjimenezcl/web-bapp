@@ -11,12 +11,13 @@ import { ProductType } from '../../../../core/services/payment.service';
 import { ModalService } from '../../../../core/services/modal.service';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
-import { isFontAwesomeIcon, isImageIcon } from '../../../../shared/utils/icon-kind.util';
+import { isFontAwesomeIcon, isIconifyName, isImageIcon } from '../../../../shared/utils/icon-kind.util';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-categories',
   standalone: true,
-  imports: [CommonModule, FormsModule, MapPickerComponent, TPipe],
+  imports: [CommonModule, FormsModule, MapPickerComponent, TPipe, IconifyIconComponent],
   templateUrl: './categories.component.html',
   styleUrls: ['./categories.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -346,6 +347,35 @@ export class CategoriesComponent implements OnInit {
   /** true cuando el icono viene como clase(s) de Font Awesome (ej. "fa-solid fa-house") */
   isFontAwesomeIcon(icon: string | null | undefined): boolean {
     return isFontAwesomeIcon(icon);
+  }
+
+  /** true cuando el icono viene como nombre Iconify con prefijo (ej. "mdi:spa") */
+  isIconifyIcon(icon: string | null | undefined): boolean {
+    return isIconifyName(icon);
+  }
+
+  /** Icono Iconify por defecto según el nombre de la categoría (misma tabla que frontend-bapp). */
+  getCategoryIconifyName(categoryName: string): string {
+    const name = (categoryName ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const table: Array<[string, string]> = [
+      ['construccion', 'mdi:hammer-wrench'],
+      ['fontaneria', 'mdi:water-pump'],
+      ['plomeria', 'mdi:water-pump'],
+      ['electricidad', 'mdi:lightning-bolt'],
+      ['carpinteria', 'mdi:saw-blade'],
+      ['jardineria', 'mdi:leaf'],
+      ['limpieza', 'mdi:broom'],
+      ['mascotas', 'mdi:paw'],
+      ['reparaciones', 'mdi:tools'],
+      ['belleza', 'mdi:content-cut'],
+      ['salud', 'mdi:medical-bag'],
+      ['educacion', 'mdi:school'],
+      ['transporte', 'mdi:car-wrench'],
+      ['eventos', 'mdi:calendar-star'],
+      ['tecnologia', 'mdi:laptop'],
+      ['alimentos', 'mdi:food'],
+    ];
+    return table.find(([key]) => name.includes(key))?.[1] ?? 'mdi:toolbox';
   }
 
   select(cat: MainCategory): void {

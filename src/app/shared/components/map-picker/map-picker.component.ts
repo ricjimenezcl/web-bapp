@@ -4,12 +4,13 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { LocationService, LocationSuggestion } from '../../../core/services/location.service';
 import { TPipe } from '../../pipes/t.pipe';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 import { PlatformI18nService } from '../../../core/services/platform-i18n.service';
 
 @Component({
   selector: 'app-map-picker',
   standalone: true,
-  imports: [CommonModule, TPipe],
+  imports: [CommonModule, TPipe, IconifyIconComponent],
   templateUrl: './map-picker.component.html',
   styleUrls: ['./map-picker.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

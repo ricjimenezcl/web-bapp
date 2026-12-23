@@ -13,6 +13,7 @@ import { CustomValidators } from '../../shared/validators/custom-validators';
 import { offensiveContentAsyncValidator } from '../../shared/validators/content-filter.validators';
 import { formatChileanPhone, formatChileanRUT, normalizeChileanRUTForBackend } from '../../shared/utils/form-formatters';
 import { ModalService } from '../../core/services/modal.service';
+import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
 
 interface Category {
   name: string;
@@ -63,7 +64,7 @@ interface ComparisonRow {
 @Component({
   selector: 'app-provider-landing',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, IconifyIconComponent],
   templateUrl: './provider-landing.component.html',
   styleUrls: ['./provider-landing.component.scss'],
 })

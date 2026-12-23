@@ -11,11 +11,12 @@ import { ContentFilterService } from '../../shared/services/content-filter.servi
 import { offensiveContentAsyncValidator } from '../../shared/validators/content-filter.validators';
 import { TPipe } from '../../shared/pipes/t.pipe';
 import { ModalService } from '../../core/services/modal.service';
+import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-chat-view',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, TPipe],
+  imports: [CommonModule, ReactiveFormsModule, TPipe, IconifyIconComponent],
   templateUrl: './chat-view.component.html',
   styleUrl: './chat.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

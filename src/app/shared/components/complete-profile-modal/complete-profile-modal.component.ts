@@ -7,11 +7,12 @@ import { AuthService } from '../../../core/services/auth.service';
 import { CustomValidators } from '../../validators/custom-validators';
 import { formatChileanPhone, formatChileanRUT, normalizeChileanPhoneForBackend, normalizeChileanRUTForBackend } from '../../utils/form-formatters';
 import { environment } from '../../../../environments/environment';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-complete-profile-modal',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, IconifyIconComponent],
   templateUrl: './complete-profile-modal.component.html',
   styleUrl: './complete-profile-modal.component.scss',
 })

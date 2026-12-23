@@ -131,6 +131,8 @@
   overflow-wrap: normal;
   text-align: center;
   line-height: 1.2;
+
+  app-iconify-icon { width: 12px; height: 12px; flex-shrink: 0; }
 }
 
 // ── Content scrollable ─────────────────────────────────────────────
@@ -194,30 +196,30 @@
   justify-content: center;
   flex-shrink: 0;
 
-  svg { width: 20px !important; height: 20px !important; }
+  svg, app-iconify-icon { width: 20px !important; height: 20px !important; }
 
   &--pending {
     background: rgb(var(--bapp-ch-primary) / 0.1);
     border: 1px solid rgb(var(--bapp-ch-primary) / 0.2);
-    svg { color: var(--bapp-color-primary-light); }
+    svg, app-iconify-icon { color: var(--bapp-color-primary-light); }
   }
 
   &--confirmed {
     background: rgb(var(--bapp-ch-success) / 0.1);
     border: 1px solid rgb(var(--bapp-ch-success) / 0.2);
-    svg { color: var(--bapp-green-400); }
+    svg, app-iconify-icon { color: var(--bapp-green-400); }
   }
 
   &--completed {
     background: rgb(var(--bapp-ch-text-secondary) / 0.1);
     border: 1px solid rgb(var(--bapp-ch-text-secondary) / 0.15);
-    svg { color: var(--bapp-text-secondary); }
+    svg, app-iconify-icon { color: var(--bapp-text-secondary); }
   }
 
   &--cancelled {
     background: rgb(var(--bapp-ch-danger) / 0.1);
     border: 1px solid rgb(var(--bapp-ch-danger) / 0.15);
-    svg { color: var(--bapp-red-400); }
+    svg, app-iconify-icon { color: var(--bapp-red-400); }
   }
 }
 
@@ -340,7 +342,8 @@
   text-decoration: none;
   min-height: 40px;
 
-  svg { width: 14px !important; height: 14px !important; flex-shrink: 0; }
+  svg,
+  app-iconify-icon { width: 14px !important; height: 14px !important; flex-shrink: 0; }
   &:active { transform: scale(0.97); }
 
   &.pb-btn--reject {
@@ -369,7 +372,7 @@
     color: var(--bapp-color-on-primary);
     box-shadow: 0 4px 15px rgb(var(--bapp-ch-primary) / 0.15);
 
-    svg { color: var(--bapp-color-on-primary); }
+    svg, app-iconify-icon { color: var(--bapp-color-on-primary); }
     &:hover:not(:disabled) { box-shadow: 0 6px 20px rgb(var(--bapp-ch-primary) / 0.22); }
 
     &:disabled {
@@ -441,7 +444,8 @@
   margin-bottom: 8px;
   color: rgb(var(--bapp-ch-primary) / 0.38);
 
-  svg { width: 28px !important; height: 28px !important; }
+  svg,
+  app-iconify-icon { width: 28px !important; height: 28px !important; }
 }
 
 .pb-empty-title {

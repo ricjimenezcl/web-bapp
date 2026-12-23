@@ -6,11 +6,12 @@ import { environment } from '../../../environments/environment';
 import { NotificationStateService } from '../../core/services/notification-state.service';
 import { AppNotification } from '../../core/models/notification.model';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
+import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-notifications',
   standalone: true,
-  imports: [CommonModule, RouterLink, EmptyStateComponent],
+  imports: [CommonModule, RouterLink, EmptyStateComponent, IconifyIconComponent],
   templateUrl: './notifications.component.html',
 })
 export class NotificationsComponent implements OnInit {

@@ -70,17 +70,12 @@
             </h4>
           </div>
         </div>
-        <svg class="loc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-        </svg>
+        <app-iconify-icon icon="mdi:chevron-right" class="loc-arrow" aria-hidden="true"></app-iconify-icon>
       </div>
 
       <!-- Búsqueda -->
       <div class="ref-search-bar">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:magnify" style="font-size:15px;color:var(--text-muted);flex-shrink:0" aria-hidden="true"></app-iconify-icon>
         <input [formControl]="searchControl" type="search"
           [placeholder]="'search.whatService' | t" />
       </div>
@@ -90,9 +85,7 @@
         <button class="ref-segment-btn"
           [class.active]="selectedFilter() === 'rating'"
           (click)="changeFilter('rating')" type="button">
-          <svg fill="currentColor" viewBox="0 0 20 20">
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-          </svg>
+          <app-iconify-icon icon="mdi:star" style="font-size:12px;flex-shrink:0" aria-hidden="true"></app-iconify-icon>
           {{ 'search.bestRated' | t }}
         </button>
         <button class="ref-segment-btn"
@@ -126,14 +119,14 @@
         } @else {
           <span></span>
         }
-        @if (!hasPremium() && !showInitial() && contactLimit.remaining(currentServiceId()) < 5) {
-          <span [class]="contactLimit.remaining(currentServiceId()) === 0
+        @if (!hasPremium() && !showInitial() && contactLimit.remainingContacts() < contactLimit.DAILY_FREE_LIMIT) {
+          <span [class]="contactLimit.remainingContacts() === 0
               ? 'contact-limit contact-limit--danger'
               : 'contact-limit'">
-            @if (contactLimit.remaining(currentServiceId()) === 0) {
-              {{ 'search.limitReached' | t }}
+            @if (contactLimit.remainingContacts() === 0) {
+              Límite diario alcanzado · reinicia en {{ contactLimit.resetRemainingLabel() }}
             } @else {
-              {{ contactLimit.remaining(currentServiceId()) }} {{ 'search.freeRemaining' | t }}
+              {{ contactLimit.remainingContacts() }} contactos diarios restantes
             }
           </span>
         }
@@ -165,10 +158,7 @@
       @else if (error()) {
         <div class="list-empty">
           <div class="list-empty-icon">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:alert-circle" style="font-size:26px" aria-hidden="true"></app-iconify-icon>
           </div>
           <p class="list-empty-title">{{ 'common.errorLoading' | t }}</p>
           <p class="list-empty-sub">{{ error() }}</p>
@@ -180,10 +170,7 @@
       @else if (showInitial()) {
         <div class="list-empty">
           <div class="list-empty-icon">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:magnify" style="font-size:26px" aria-hidden="true"></app-iconify-icon>
           </div>
           <p class="list-empty-title">{{ 'search.findProviders' | t }}</p>
           <p class="list-empty-sub">{{ 'search.findProvidersSub' | t }}</p>
@@ -211,8 +198,8 @@
           <!-- Cada card es un link completo — igual que la referencia -->
           <a class="pro-card-floating"
              [class.pro-card-floating--active]="hoveredProviderId() === provider.provider_id"
-             [class.pro-card-floating--locked]="provider.locked || isGuestMode()"
-             [routerLink]="(provider.locked || isGuestMode()) ? null : ['/client/provider-info', provider.provider_id]"
+             [class.pro-card-floating--locked]="provider.locked && !isGuestMode()"
+             [routerLink]="isGuestMode() ? ['/guest/provider-info', provider.provider_id] : (provider.locked ? null : ['/client/provider-info', provider.provider_id])"
              (mouseenter)="hoveredProviderId.set(provider.provider_id)"
              (mouseleave)="hoveredProviderId.set(null)"
              (click)="onCardClick($event, provider.provider_id)">
@@ -236,19 +223,13 @@
                        decoding="async"
                        (error)="onImageError($event)" />
                   <div class="card-img card-img--fallback" style="display: none;">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:account-outline" style="font-size:24px" aria-hidden="true"></app-iconify-icon>
                   </div>
                   <div class="online-dot"></div>
                 </div>
               } @else {
                 <div class="card-img card-img--fallback">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:account-outline" style="font-size:24px" aria-hidden="true"></app-iconify-icon>
                 </div>
               }
 
@@ -262,9 +243,7 @@
                     <!-- ✅ BADGE VERIFICADO - Verde con texto -->
                     @if (provider.validation_status === 'approved') {
                       <span class="verification-badge verified">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
+                        <app-iconify-icon icon="mdi:shield-check" style="font-size:14px;flex-shrink:0;color:var(--bapp-color-success);filter:drop-shadow(0 0 4px rgb(var(--bapp-ch-success) / 0.6))" aria-hidden="true"></app-iconify-icon>
                         <span class="badge-text">{{ 'search.verified' | t }}</span>
                       </span>
                     }
@@ -272,9 +251,7 @@
                     <!-- ❌ BADGE NO VERIFICADO - Rojo con texto -->
                     @if (provider.validation_status === 'rejected') {
                       <span class="verification-badge rejected">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-                        </svg>
+                        <app-iconify-icon icon="mdi:shield-outline" style="font-size:14px;flex-shrink:0;color:var(--bapp-color-danger);filter:drop-shadow(0 0 4px rgb(var(--bapp-ch-danger) / 0.6))" aria-hidden="true"></app-iconify-icon>
                         <span class="badge-text">{{ 'search.notVerified' | t }}</span>
                       </span>
                     }
@@ -287,14 +264,10 @@
 
                 <!-- Rating — estrella SIEMPRE visible (igual que mobile) -->
                 <div class="rating">
-                  <svg fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:star" style="font-size:13px;flex-shrink:0" aria-hidden="true"></app-iconify-icon>
                   @if (provider.rating_avg != null) {
                     <span>{{ provider.rating_avg | number:'1.1-1' }}</span>
-                    <svg class="reviews-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:file-document-outline" class="reviews-icon" aria-hidden="true"></app-iconify-icon>
                     <span class="rating-count">{{ provider.total_reviews || 0 }}</span>
                   } @else {
                     <span>{{ 'common.new' | t }}</span>
@@ -328,10 +301,7 @@
                   {{ 'search.viewLocation' | t }}
                 }
               </span>
-              <svg class="card-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 5l7 7-7 7"/>
-              </svg>
+              <app-iconify-icon icon="mdi:chevron-right" class="card-chevron" aria-hidden="true"></app-iconify-icon>
             </div>
 
             @if (provider.locked) {
@@ -368,10 +338,7 @@
   <dialog open class="guest-modal" aria-modal="true" [attr.aria-label]="'search.guestCreateAccountTitle' | t">
     <!-- Icono decorativo -->
     <div class="guest-modal__icon">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-      </svg>
+      <app-iconify-icon icon="mdi:account-outline" style="font-size:28px" aria-hidden="true"></app-iconify-icon>
     </div>
 
     <!-- Título -->
@@ -383,10 +350,7 @@
     <!-- Acciones -->
     <div class="guest-modal__actions">
       <button type="button" class="guest-modal__btn-primary" (click)="navigateToRegister()">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:account-plus-outline" style="font-size:18px" aria-hidden="true"></app-iconify-icon>
         {{ 'search.createFreeAccount' | t }}
       </button>
       <button type="button" class="guest-modal__btn-secondary" (click)="navigateToLogin()">
@@ -396,9 +360,7 @@
 
     <!-- Botón cerrar -->
     <button type="button" class="guest-modal__close" (click)="closeGuestRegisterModal()" [attr.aria-label]="'common.close' | t">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-      </svg>
+      <app-iconify-icon icon="mdi:close" style="font-size:18px" aria-hidden="true"></app-iconify-icon>
     </button>
   </dialog>
 }

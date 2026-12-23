@@ -16,6 +16,8 @@ import { Review } from '../../../../core/models/review.model';
 import { ModalService } from '../../../../core/services/modal.service';
 import { ReportService, ReportType, REPORT_TYPE_LABELS } from '../../../../core/services/report.service';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
+import { GuestRegisterModalComponent } from '../../../../shared/components/guest-register-modal/guest-register-modal.component';
 
 interface CalendarDay {
   dateStr: string;      // YYYY-MM-DD
@@ -29,7 +31,7 @@ interface CalendarDay {
 @Component({
   selector: 'app-provider-info',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, IconifyIconComponent, GuestRegisterModalComponent],
   templateUrl: './provider-info.component.html',
   styleUrl: './provider-info.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -420,8 +422,16 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
 
   // ── Booking modal ─────────────────────────────────────────────────────────
   openBooking(service?: ServiceProvider): void {
-    const svc = service ?? this.services()[0] ?? null;
-    this.selectedService.set(svc);
+    if (this.isGuestMode) {
+      this.showGuestRegisterModal.set(true);
+      return;
+    }
+    if (!this.hasPremium && !this.contactLimit.isProviderContactedToday(this.providerId) && this.contactLimit.hasReachedDailyContactLimit()) {
+      this.showContactLimitModal.set(true);
+      return;
+    }
+    const serviceId = this.services()[0]?.service_id ?? 0;
+    this.selectedService.set(service ?? this.services()[0] ?? null);
     this.bookingOpen.set(true);
     this.bookingAttempted.set(false);
     this.selectedSlot.set('');
@@ -655,8 +665,8 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
 
   // ── Chat ─────────────────────────────────────────────────────────────────
   startChat(): void {
-    if (!this.providerId) {
-      this.showToast('Error: ID de proveedor no disponible', 'danger');
+    if (this.isGuestMode) {
+      this.showGuestRegisterModal.set(true);
       return;
     }
     const serviceId = this.services()[0]?.service_id ?? 0;
@@ -797,5 +807,11 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
     } else {
       this.location.back();
     }
+  }
+
+  readonly showGuestRegisterModal = signal(false);
+
+  get isGuestMode(): boolean {
+    return this.router.url.startsWith('/guest') || (!this.auth.currentUser() && localStorage.getItem('bapp_user_role') === 'client');
   }
 }

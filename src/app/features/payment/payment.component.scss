@@ -29,6 +29,7 @@
   transition: color 0.15s ease;
 
   svg { width: 18px; height: 18px; }
+  app-iconify-icon { font-size: 18px; }
   &:hover { color: var(--bapp-text-primary); }
 }
 
@@ -162,6 +163,11 @@
       flex-shrink: 0;
       color: var(--bapp-green-400);
     }
+    app-iconify-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      color: var(--bapp-green-400);
+    }
   }
 }
 
@@ -174,6 +180,7 @@
   color: var(--bapp-text-tertiary);
 
   svg { width: 14px; height: 14px; }
+  app-iconify-icon { font-size: 14px; }
 }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -344,6 +351,7 @@
   animation: bw-slide-down 0.2s ease;
 
   svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--bapp-color-primary-light); }
+  app-iconify-icon { font-size: 18px; flex-shrink: 0; color: var(--bapp-color-primary-light); }
 }
 
 // ── Pay error ────────────────────────────────────────────────────────
@@ -361,6 +369,7 @@
   margin-bottom: 20px;
 
   svg { width: 18px; height: 18px; flex-shrink: 0; }
+  app-iconify-icon { font-size: 18px; flex-shrink: 0; }
 
   .mp-recheck-btn {
     margin-left: auto;
@@ -429,6 +438,7 @@
   overflow-wrap: anywhere;
 
   svg { width: 18px; height: 18px; }
+  app-iconify-icon { font-size: 18px; }
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
@@ -496,6 +506,7 @@
   margin: 0 auto;
 
   svg { width: 36px; height: 36px; color: var(--bapp-green-400); }
+  app-iconify-icon { font-size: 36px; color: var(--bapp-green-400); }
 }
 
 // bw-fade-in y bw-slide-down de _bapp-web.scss

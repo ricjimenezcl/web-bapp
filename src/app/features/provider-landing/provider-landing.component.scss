@@ -724,6 +724,11 @@ dialog.services-modal-backdrop::backdrop {
     color: var(--bapp-text-primary);
   }
 
+  app-iconify-icon {
+    font-size: 20px;
+    color: var(--bapp-text-primary);
+  }
+
   &:hover {
     background: rgb(var(--bapp-ch-danger) / 0.9);
     border-color: var(--bapp-color-danger);

@@ -8,11 +8,12 @@ import { DatePipe } from '@angular/common';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
 import { ModalService } from '../../../../core/services/modal.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-client-chats',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatePipe, ChatViewComponent, TPipe],
+  imports: [CommonModule, FormsModule, DatePipe, ChatViewComponent, TPipe, IconifyIconComponent],
   templateUrl: './client-chats.component.html',
   styleUrl: './client-chats.component.scss',
 })

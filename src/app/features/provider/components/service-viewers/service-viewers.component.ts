@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 export interface UnlockStatus {
   is_unlocked: boolean;
@@ -39,7 +40,7 @@ type PanelState = 'loading' | 'locked' | 'unlocked' | 'paying' | 'confirming' | 
 @Component({
   selector: 'app-service-viewers',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconifyIconComponent],
   templateUrl: './service-viewers.component.html',
   styleUrl: './service-viewers.component.scss',
 })

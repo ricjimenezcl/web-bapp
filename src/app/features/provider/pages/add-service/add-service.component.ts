@@ -20,6 +20,7 @@ import { offensiveContentAsyncValidator } from '../../../../shared/validators/co
 import { environment } from '../../../../../environments/environment';
 import { ServiceEntitlementService, ServiceLimitEvaluation, ServiceLimitProductType } from '../../../../core/services/service-entitlement.service';
 import { MapPickerComponent } from '../../../../shared/components/map-picker/map-picker.component';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 const DAY_NAMES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const MAX_PORTFOLIO_IMAGES = 5;
@@ -33,7 +34,7 @@ interface PortfolioImage {
 @Component({
   selector: 'app-add-service',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, MapPickerComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, MapPickerComponent, IconifyIconComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './add-service.component.html',
   styleUrl: './add-service.component.scss',

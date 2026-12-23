@@ -50,7 +50,7 @@
   border-radius: var(--bapp-radius-full);
   background: var(--bapp-gradient-primary);
   color: var(--bapp-color-on-primary);
-  svg { width: 50%; height: 50%; }
+  svg, app-iconify-icon { width: 50%; height: 50%; }
 }
 .avatar-flag {
   position: absolute;
@@ -65,7 +65,7 @@
   align-items: center;
   justify-content: center;
   border: 2px solid var(--bapp-bg-base);
-  svg { width: 14px; height: 14px; }
+  svg, app-iconify-icon { width: 14px; height: 14px; }
 }
 
 .eyebrow {
@@ -87,7 +87,7 @@ h1 {
   gap: var(--bapp-space-2);
 }
 
-.verified-badge { width: 18px; height: 18px; color: var(--bapp-color-success); flex-shrink: 0; }
+.verified-badge { width: 18px; height: 18px; font-size: 18px; color: var(--bapp-color-success); flex-shrink: 0; }
 
 .tagline-row {
   display: flex;
@@ -97,7 +97,7 @@ h1 {
 }
 .tagline-chip {
   @include kit-badge(--bapp-ch-success);
-  svg { width: 13px; height: 13px; }
+  svg, app-iconify-icon { width: 13px; height: 13px; }
 }
 .tagline-chip--accent {
   @include kit-badge(--bapp-ch-primary);
@@ -410,7 +410,7 @@ h1 {
   flex-shrink: 0;
   transition: background 0.2s;
   &:hover { background: var(--bapp-surface-active); }
-  svg { width: 18px; height: 18px; }
+  svg, app-iconify-icon { width: 18px; height: 18px; }
 }
 .ph-rv-body {
   flex: 1;
@@ -440,14 +440,14 @@ h1 {
   flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  svg { width: 22px; height: 22px; color: var(--bapp-text-tertiary); }
+  svg, app-iconify-icon { width: 22px; height: 22px; color: var(--bapp-text-tertiary); }
 }
 .ph-rv-card-meta { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .ph-rv-client-name { font-size: var(--bapp-text-sm); font-weight: var(--bapp-font-bold); color: var(--bw-text-p, var(--bapp-text-primary)); }
 .ph-rv-date        { font-size: var(--bapp-text-xs); color: var(--bw-text-s, var(--bapp-text-secondary)); }
 .ph-rv-stars {
   display: flex; gap: 2px;
-  svg {
+  svg, app-iconify-icon {
     width: 14px; height: 14px;
     color: var(--bapp-text-tertiary);
     &.filled { color: var(--bapp-color-primary-light); }
@@ -471,7 +471,7 @@ h1 {
   gap: 12px;
   padding: 40px 20px;
   text-align: center;
-  svg { width: 48px; height: 48px; color: var(--bapp-text-tertiary); }
+  svg, app-iconify-icon { width: 48px; height: 48px; color: var(--bapp-text-tertiary); }
   p    { font-size: var(--bapp-text-md); font-weight: var(--bapp-font-bold); color: var(--bw-text-p, var(--bapp-text-primary)); margin: 0; }
   span { font-size: var(--bapp-text-sm); color: var(--bw-text-s, var(--bapp-text-secondary)); line-height: 1.5; }
 }

@@ -20,10 +20,7 @@
       </div>
 
       <div class="pi-search">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:magnify"></app-iconify-icon>
         <input type="text" [placeholder]="'runtime.searchClient' | t" [(ngModel)]="searchText" />
       </div>
     </div>
@@ -44,10 +41,7 @@
       } @else if (filteredConversations.length === 0) {
         <div class="pi-empty-list">
           <div class="pi-empty-list-icon">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:chat-outline"></app-iconify-icon>
           </div>
           <p class="pi-empty-list-title">{{ 'chat.noConversations' | t }}</p>
           <p class="pi-empty-list-sub">{{ 'chat.noConversationsProviderSub' | t }}</p>
@@ -68,10 +62,7 @@
                      (error)="$any($event.target).style.display='none'" />
               } @else {
                 <div class="pi-avatar-fallback">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>
                 </div>
               }
               <div class="pi-status-dot"></div>
@@ -90,10 +81,7 @@
                 @if ((conv.unread_count ?? 0) > 0) {
                   <span class="pi-unread-badge">{{ conv.unread_count }}</span>
                 } @else {
-                  <svg class="pi-read-receipt" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M5 13l4 4L19 7M9 17l-4-4"/>
-                  </svg>
+                  <app-iconify-icon class="pi-read-receipt" icon="mdi:check"></app-iconify-icon>
                 }
               </div>
             </div>
@@ -102,10 +90,7 @@
             <button class="pi-conv-delete-btn" type="button"
                     (click)="deleteConversation(conv.id, $event)"
                   [attr.title]="'chat.deleteConversation' | t">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-              </svg>
+              <app-iconify-icon icon="mdi:delete-outline"></app-iconify-icon>
             </button>
 
           </button>

@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { animate, stagger } from 'animejs';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 type Anim = ReturnType<typeof animate>;
 type GuideVariant = 'client' | 'provider';
@@ -41,6 +42,7 @@ const PROVIDER_STEPS: Step[] = [
 @Component({
   selector: 'app-phone-guide',
   standalone: true,
+  imports: [IconifyIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './phone-guide.component.html',
   styleUrl: './phone-guide.component.scss'

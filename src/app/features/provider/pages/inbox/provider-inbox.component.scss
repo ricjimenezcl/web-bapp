@@ -126,7 +126,8 @@
     background: rgb(var(--bapp-ch-primary) / 0.04);
   }
 
-  svg {
+  svg,
+  app-iconify-icon {
     width: 15px;
     height: 15px;
     color: var(--text-muted);
@@ -219,7 +220,8 @@
   justify-content: center;
   margin-left: auto;
 
-  svg { width: 16px; height: 16px; }
+  svg,
+  app-iconify-icon { width: 16px; height: 16px; }
   &:hover { color: var(--bapp-color-danger); background: rgb(var(--bapp-ch-danger) / 0.1); }
 }
 
@@ -249,7 +251,8 @@
   justify-content: center;
   color: var(--text-muted);
 
-  svg { width: 22px; height: 22px; }
+  svg,
+  app-iconify-icon { width: 22px; height: 22px; }
 }
 
 .pi-status-dot {
@@ -379,7 +382,8 @@
   margin: 0 auto 16px;
   color: rgb(var(--bapp-ch-primary) / 0.38);
 
-  svg { width: 28px; height: 28px; }
+  svg,
+  app-iconify-icon { width: 28px; height: 28px; }
 }
 
 .pi-empty-list-title {

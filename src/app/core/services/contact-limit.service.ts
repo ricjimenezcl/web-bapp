@@ -5,13 +5,23 @@ type ContactMap = Record<number, number[]>;
 
 const STORAGE_KEY = 'bapp_contacts_v2';
 const OLD_KEY     = 'bapp_contacted_providers';
-export const FREE_CONTACT_LIMIT = 5;
+export const FREE_CONTACT_LIMIT = 3;
+export const FREE_PROVIDER_LIMIT = 5;
+const DAILY_CONTACT_KEY = 'bapp_daily_contacts_v2';
+
+interface DailyContactMap {
+  date: string;
+  providerIds: number[];
+}
 
 @Injectable({ providedIn: 'root' })
 export class ContactLimitService {
   private contactMap = signal<ContactMap>(this.loadFromStorage());
+  private readonly dailyContactMap = signal<DailyContactMap>(this.loadDailyContacts());
 
   readonly FREE_LIMIT = FREE_CONTACT_LIMIT;
+  readonly DAILY_FREE_LIMIT = FREE_CONTACT_LIMIT;
+  readonly FREE_PROVIDER_LIMIT_VALUE = FREE_PROVIDER_LIMIT;
 
   /** Contactos gratuitos restantes para un servicio */
   remaining(serviceId: number): number {
@@ -44,6 +54,7 @@ export class ContactLimitService {
     const updated = { ...current, [serviceId]: [...forService, providerId] };
     this.contactMap.set(updated);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)); } catch { /* safari private */ }
+    this.recordDailyContact(providerId);
   }
 
   private loadFromStorage(): ContactMap {
@@ -65,5 +76,63 @@ export class ContactLimitService {
       const parsed = raw ? JSON.parse(raw) : {};
       return (typeof parsed === 'object' && parsed !== null) ? parsed as ContactMap : {};
     } catch { return {}; }
+  }
+
+  private todayKey(): string {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  remainingContacts(): number {
+    const current = this.dailyContactMap();
+    if (current.date !== this.todayKey()) return FREE_CONTACT_LIMIT;
+    return Math.max(0, FREE_CONTACT_LIMIT - current.providerIds.length);
+  }
+
+  hasReachedDailyContactLimit(): boolean {
+    return this.remainingContacts() === 0;
+  }
+
+  recordDailyContact(providerId: number): boolean {
+    const today = this.todayKey();
+    const current = this.dailyContactMap();
+    const providerIds = current.date === today ? current.providerIds : [];
+    if (providerIds.includes(providerId)) return true;
+    if (providerIds.length >= FREE_CONTACT_LIMIT) return false;
+
+    const updated = { date: today, providerIds: [...providerIds, providerId] };
+    this.dailyContactMap.set(updated);
+    try { localStorage.setItem(DAILY_CONTACT_KEY, JSON.stringify(updated)); } catch { /* no-op */ }
+    return true;
+  }
+
+  resetRemainingLabel(resetSeconds?: number): string {
+    const seconds = resetSeconds ?? this.secondsUntilUtcReset();
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.max(0, Math.ceil((seconds % 3600) / 60));
+    if (hours > 0) return `${hours} h ${minutes} min`;
+    return `${minutes} min`;
+  }
+
+  private secondsUntilUtcReset(): number {
+    const now = new Date();
+    const next = new Date(now);
+    next.setUTCHours(24, 0, 0, 0);
+    return Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
+  }
+
+  private loadDailyContacts(): DailyContactMap {
+    try {
+      const raw = localStorage.getItem(DAILY_CONTACT_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed?.date === this.todayKey() && Array.isArray(parsed.providerIds)) {
+        return parsed as DailyContactMap;
+      }
+    } catch { /* no-op */ }
+    return { date: this.todayKey(), providerIds: [] };
+  }
+
+  isProviderContactedToday(providerId: number): boolean {
+    const current = this.dailyContactMap();
+    return current.date === this.todayKey() && current.providerIds.includes(providerId);
   }
 }

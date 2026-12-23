@@ -87,9 +87,11 @@
       background: var(--bapp-surface-hover);
     }
 
-    svg {
+    svg,
+    app-iconify-icon {
       width: 20px;
       height: 20px;
+      font-size: 20px;
     }
   }
 
@@ -103,7 +105,8 @@
     justify-content: center;
     flex-shrink: 0;
 
-    ion-icon {
+    ion-icon,
+    app-iconify-icon {
       font-size: var(--bapp-text-xl);
       color: var(--bapp-color-primary-light);
     }
@@ -230,6 +233,7 @@
   transition: background 0.15s;
 
   svg { width: 14px; height: 14px; flex-shrink: 0; }
+  app-iconify-icon { font-size: 14px; flex-shrink: 0; }
 
   &--danger {
     color: var(--bapp-color-danger);

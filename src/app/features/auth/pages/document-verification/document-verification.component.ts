@@ -9,6 +9,7 @@ import { DocumentUploadService, normalizeRunToDigits } from '../../../../core/se
 import { Subject, firstValueFrom } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { normalizeChileanRUTForBackend } from '../../../../shared/utils/form-formatters';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 export interface DocumentCaptureRectInput {
   canvasWidth: number;
@@ -95,7 +96,7 @@ interface VerificationState {
 @Component({
   selector: 'app-document-verification',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, IconifyIconComponent],
   templateUrl: './document-verification.component.html',
 })
 export class DocumentVerificationComponent implements OnInit, OnDestroy {

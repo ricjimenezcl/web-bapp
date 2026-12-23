@@ -102,7 +102,7 @@ $bapp-kit-emit-globals: false !default;
   color: var(--bapp-color-primary);
   box-shadow: 0 4px 12px rgb(var(--bapp-ch-primary) / 0.2);
   transition: transform var(--bapp-transition-fast), border-color var(--bapp-transition-fast), box-shadow var(--bapp-transition-fast);
-  svg, ion-icon, iconify-icon { width: $icon; height: $icon; font-size: $icon; flex-shrink: 0; }
+  svg, ion-icon, iconify-icon, app-iconify-icon { width: $icon; height: $icon; font-size: $icon; flex-shrink: 0; }
 }
 
 @mixin kit-icon-badge-tone($ch) {
@@ -123,7 +123,7 @@ $bapp-kit-emit-globals: false !default;
   border-radius: var(--bapp-radius-lg);
   background: var(--bapp-color-primary-subtle);
   color: var(--bapp-color-primary);
-  svg, ion-icon, iconify-icon { width: var(--bapp-size-icon-glyph); height: var(--bapp-size-icon-glyph); font-size: var(--bapp-size-icon-glyph); }
+  svg, ion-icon, iconify-icon, app-iconify-icon { width: var(--bapp-size-icon-glyph); height: var(--bapp-size-icon-glyph); font-size: var(--bapp-size-icon-glyph); }
 }
 
 // Fila de lista (.bapp-kit-list-item)

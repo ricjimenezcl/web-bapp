@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AppFooterComponent } from '../../components/app-footer/app-footer.component';
 import { TPipe } from '../../pipes/t.pipe';
+import { IconifyIconComponent } from '../../components/iconify-icon/iconify-icon.component';
 
 interface FaqItem {
   questionKey: string;
@@ -12,7 +13,7 @@ interface FaqItem {
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [CommonModule, RouterLink, AppFooterComponent, TPipe],
+  imports: [CommonModule, RouterLink, AppFooterComponent, TPipe, IconifyIconComponent],
   template: `
     <div class="min-h-screen bg-surface-base flex flex-col">
 
@@ -87,9 +88,7 @@ interface FaqItem {
                       <span class="min-w-0 flex-1 font-semibold text-text-primary text-base">{{ faq.questionKey | t }}</span>
                       <div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-200"
                            [class.rotate-180]="activeClientIndex() === $index">
-                        <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
+                        <app-iconify-icon class="w-4 h-4 text-text-secondary rotate-90" icon="mdi:chevron-right" aria-hidden="true"></app-iconify-icon>
                       </div>
                     </button>
                     @if (activeClientIndex() === $index) {
@@ -113,9 +112,7 @@ interface FaqItem {
                       <span class="min-w-0 flex-1 font-semibold text-text-primary text-base">{{ faq.questionKey | t }}</span>
                       <div class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-raised flex items-center justify-center transition-transform duration-200"
                            [class.rotate-180]="activeProviderIndex() === $index">
-                        <svg class="w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
+                        <app-iconify-icon class="w-4 h-4 text-text-secondary rotate-90" icon="mdi:chevron-right" aria-hidden="true"></app-iconify-icon>
                       </div>
                     </button>
                     @if (activeProviderIndex() === $index) {
@@ -134,9 +131,7 @@ interface FaqItem {
               <p class="font-semibold text-text-primary mb-4">{{ 'faq.ctaSubtitle' | t }}</p>
               <a href="mailto:soporte@bappsearch.com"
                  class="inline-flex items-center gap-2 bg-primary-500 text-surface-base font-bold px-8 py-3 rounded-xl hover:bg-primary-400 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
+                <app-iconify-icon class="w-4 h-4" icon="mdi:email-outline" aria-hidden="true"></app-iconify-icon>
                  soporte&#64;bappsearch.com
               </a>
             </div>

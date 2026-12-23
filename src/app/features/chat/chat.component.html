@@ -4,12 +4,10 @@
       <!-- Header -->
       <header class="chat-header-bar">
         <button type="button" (click)="goBack()" class="back-btn" [attr.aria-label]="'common.close' | t">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
+          <app-iconify-icon icon="mdi:arrow-left"></app-iconify-icon>
         </button>
         <div class="avatar-wrap">
-          <ion-icon name="person"></ion-icon>
+          <app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>
         </div>
         <div class="header-info">
           <p class="font-semibold">

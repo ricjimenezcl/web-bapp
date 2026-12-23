@@ -7,6 +7,7 @@ import { PaymentService, ProductType } from '../../core/services/payment.service
 import { StorageService } from '../../core/services/storage.service';
 import { environment } from '../../../environments/environment';
 import { catchError, firstValueFrom, of } from 'rxjs';
+import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
 
 export type PayMethod = 'transbank' | 'mercadopago';
 
@@ -87,7 +88,7 @@ const PLAN_CATALOG: Record<ProductType, PlanUi> = {
 @Component({
   selector: 'app-payment',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, IconifyIconComponent],
   templateUrl: './payment.component.html',
   styleUrl: './payment.component.scss',
 })

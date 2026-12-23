@@ -10,11 +10,12 @@ import { ReviewService } from '../../../../core/services/review.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
 import { ServiceViewersComponent } from '../../components/service-viewers/service-viewers.component';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-provider-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, ServiceViewersComponent],
+  imports: [CommonModule, RouterLink, ServiceViewersComponent, IconifyIconComponent],
   templateUrl: './provider-home.component.html',
   styleUrl: './provider-home.component.scss',
 })

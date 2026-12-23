@@ -193,7 +193,7 @@
   font-weight: var(--bapp-font-medium);
   margin-bottom: 24px;
 
-  svg { width: 18px; height: 18px; flex-shrink: 0; }
+  app-iconify-icon { font-size: 18px; flex-shrink: 0; }
 
   &.alert-bar--success {
     background: rgb(var(--bapp-ch-success) / 0.08);
@@ -260,7 +260,7 @@
   cursor: pointer;
   transition: background 0.2s ease;
 
-  svg { width: 13px; height: 13px; color: var(--bapp-color-on-primary); }
+  app-iconify-icon { font-size: 13px; color: var(--bapp-color-on-primary); }
   input { display: none; }
   &:hover { background: var(--bapp-color-primary-light); }
 }

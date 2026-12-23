@@ -17,12 +17,13 @@ import { ServiceMapComponent } from '../service-map/service-map.component';
 import { ContactLimitService } from '../../../../core/services/contact-limit.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 
 @Component({
   selector: 'app-service-search',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, ServiceMapComponent, TPipe],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, ServiceMapComponent, TPipe, IconifyIconComponent],
   templateUrl: './service-search.component.html',
   styleUrl: './service-search.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -80,30 +81,12 @@ export class ServiceSearchComponent implements OnInit {
    */
   readonly visibleProviders = computed((): LockedProvider[] => {
     const providers = this.filteredProviders();
-    if (this.hasPremium()) return providers.map(p => ({ ...p, locked: false }));
+    if (this.isGuestMode() || this.hasPremium()) {
+      return providers.map(p => ({ ...p, locked: false }));
+    }
 
-    // Mapa de slots restantes por service_id (se decrementa al asignar)
-    const slotsMap = new Map<number, number>();
-
-    return providers.map(p => {
-      const svcId = p.service_id ?? 0;
-      const contacted = new Set(this.contactLimit.contactedProviders(svcId));
-
-      // Ya contactó a este proveedor → siempre visible
-      if (contacted.has(p.provider_id)) return { ...p, locked: false };
-
-      // Inicializar contador para este service_id si aún no existe
-      if (!slotsMap.has(svcId)) {
-        slotsMap.set(svcId, this.contactLimit.remaining(svcId));
-      }
-
-      const slots = slotsMap.get(svcId)!;
-      if (slots > 0) {
-        slotsMap.set(svcId, slots - 1);
-        return { ...p, locked: false };
-      }
-      return { ...p, locked: true };
-    });
+    const limit = this.contactLimit.FREE_PROVIDER_LIMIT_VALUE;
+    return providers.map((p, index) => ({ ...p, locked: index >= limit }));
   });
 
   /**
@@ -422,15 +405,13 @@ export class ServiceSearchComponent implements OnInit {
    * En modo invitado: siempre muestra modal de registro.
    */
   onCardClick(event: Event, providerId: number): void {
-    // Modo invitado: bloquear navegación y mostrar modal de registro
     if (this.isGuestMode()) {
       event.preventDefault();
       event.stopPropagation();
-      this.showGuestRegisterModal.set(true);
+      void this.router.navigate(['/guest/provider-info', providerId]);
       return;
     }
 
-    // Highlight del pin en el mapa independientemente del dispositivo
     this.hoveredProviderId.set(
       this.hoveredProviderId() === providerId ? null : providerId
     );

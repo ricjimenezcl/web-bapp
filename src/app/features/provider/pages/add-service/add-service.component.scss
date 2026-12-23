@@ -84,7 +84,8 @@
   transition: background 0.2s, color 0.2s, border-color 0.2s;
   text-decoration: none;
 
-  svg { width: 16px; height: 16px; }
+  svg,
+  app-iconify-icon { width: 16px; height: 16px; }
 
   &:hover {
     background: var(--bw-accent);
@@ -196,7 +197,8 @@
   color: var(--bw-accent);
   margin-bottom: 8px;
 
-  svg { width: 36px; height: 36px; }
+  svg,
+  app-iconify-icon { width: 36px; height: 36px; }
 }
 
 .as-gate-title {
@@ -261,7 +263,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  svg { width: 18px; height: 18px; }
+  svg,
+  app-iconify-icon { width: 18px; height: 18px; }
 }
 
 .as-alert-title {
@@ -307,7 +310,8 @@
   justify-content: center;
   flex-shrink: 0;
 
-  svg { width: 15px; height: 15px; }
+  svg,
+  app-iconify-icon { width: 15px; height: 15px; }
 }
 
 .as-section-title {
@@ -469,7 +473,7 @@
   cursor: pointer;
   transition: color 0.2s, background 0.2s;
 
-  svg { width: 12px; height: 12px; }
+  svg, app-iconify-icon { width: 12px; height: 12px; }
 
   &:hover { color: var(--bw-text-p); background: var(--bw-surface-hover); }
 }
@@ -768,7 +772,8 @@
   transition: all 0.2s;
   margin-bottom: 16px;
 
-  svg {
+  svg,
+  app-iconify-icon {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
@@ -829,7 +834,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 
-  svg {
+  svg, app-iconify-icon {
     width: 14px;
     height: 14px;
     color: white;
@@ -855,7 +860,8 @@
   line-height: 1.4;
   margin-top: 8px;
 
-  svg {
+  svg,
+  app-iconify-icon {
     width: 14px;
     height: 14px;
     flex-shrink: 0;

@@ -834,23 +834,25 @@
   font-size: var(--bapp-text-md);
   font-weight: var(--bapp-font-bold);
   color: var(--text-p);
-  margin: 0 0 24px;
+  max-width: 560px;
+  margin: 0 auto 24px;
 }
 
 // ── Categories grid — extraído del HTML de referencia ────────────
 
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  // Siempre 3 columnas: 9 categorías => 3 filas de 3, sin filas huérfanas
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px 16px;
+  max-width: 560px;
+  margin: 0 auto;
 
   @media (max-width: 400px) {
-    grid-template-columns: repeat(3, 1fr);
     gap: 16px 10px;
   }
 
   @media (max-width: 340px) {
-    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
     gap: 12px 8px;
   }
 }

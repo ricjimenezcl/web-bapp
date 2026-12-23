@@ -22,10 +22,7 @@
           class="ref-segment-btn"
           [class.ref-segment-btn--active]="activeTab() === 'pending'"
           type="button">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <app-iconify-icon icon="mdi:clock-outline"></app-iconify-icon>
           Pendientes / Activas
           @if (pending.length + activeList.length > 0) {
             <span class="ref-tab-badge ref-tab-badge--warning">{{ pending.length + activeList.length }}</span>
@@ -36,10 +33,7 @@
           class="ref-segment-btn"
           [class.ref-segment-btn--active]="activeTab() === 'history'"
           type="button">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-          </svg>
+          <app-iconify-icon icon="mdi:file-document-outline"></app-iconify-icon>
           Historial
           @if (historyList.length > 0) {
             <span class="ref-tab-badge">{{ historyList.length }}</span>
@@ -70,10 +64,7 @@
       @else if (displayed.length === 0) {
         <div class="pb-empty">
           <div class="pb-empty-icon">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="28" height="28">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:calendar-outline"></app-iconify-icon>
           </div>
           <p class="pb-empty-title">
             @if (activeTab() === 'pending') { Sin reservas pendientes }
@@ -100,10 +91,7 @@
                   [class.pb-icon-wrap--confirmed]="b.status === 'APPROVED' || b.status === 'CONFIRMED' || b.status === 'IN_PROGRESS'"
                   [class.pb-icon-wrap--completed]="b.status === 'COMPLETED'"
                   [class.pb-icon-wrap--cancelled]="b.status === 'REJECTED' || b.status === 'CANCELLED' || b.status === 'NOSHOW'">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>
                 </div>
                 <div class="pb-card-info">
                   <p class="pb-service-name">{{ b.service_category || 'Servicio' }}</p>
@@ -122,10 +110,7 @@
               <div class="pb-details">
                 @if (b.scheduled_date) {
                   <div class="pb-detail-row">
-                    <svg class="pb-detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="15" height="15">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
+                    <app-iconify-icon class="pb-detail-icon" icon="mdi:calendar-outline"></app-iconify-icon>
                     <span>
                       <span class="pb-detail-accent">{{ b.scheduled_date | date:'dd/MM/yyyy' }}</span>
                       @if (b.scheduled_time) {
@@ -149,10 +134,7 @@
                 }
                 @if (b.description) {
                   <div class="pb-detail-row">
-                    <svg class="pb-detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="15" height="15">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
+                    <app-iconify-icon class="pb-detail-icon" icon="mdi:file-document-outline"></app-iconify-icon>
                     <span class="pb-detail-clamp">{{ b.description }}</span>
                   </div>
                 }
@@ -162,15 +144,11 @@
               @if (b.status === 'PENDING') {
                 <div class="pb-actions">
                   <button class="pb-btn pb-btn--reject" type="button" (click)="reject(+b.id)">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:close"></app-iconify-icon>
                     Rechazar
                   </button>
                   <button class="pb-btn pb-btn--confirm" type="button" (click)="confirm(+b.id)">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:check"></app-iconify-icon>
                     Confirmar
                   </button>
                 </div>
@@ -182,10 +160,7 @@
                     (click)="complete(+b.id)"
                     [disabled]="!isAppointmentPast(b)"
                     [title]="isAppointmentPast(b) ? '' : 'Disponible una vez transcurrido el horario de la cita'">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
                     Marcar como completado
                   </button>
                 </div>

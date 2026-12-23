@@ -2,16 +2,17 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TPipe } from '../../pipes/t.pipe';
+import { IconifyIconComponent } from '../../components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-terms',
   standalone: true,
-  imports: [CommonModule, RouterLink, TPipe],
+  imports: [CommonModule, RouterLink, TPipe, IconifyIconComponent],
   template: `
     <div class="min-h-full bg-surface-50 text-slate-800">
       <header class="bg-white border-b border-surface-200 px-4 py-3.5 flex items-center gap-3 sticky top-0 z-10">
         <a (click)="window.history.back()" class="p-2 -ml-2 text-slate-600 cursor-pointer hover:bg-surface-100 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <app-iconify-icon class="w-5 h-5" icon="mdi:arrow-left" aria-hidden="true"></app-iconify-icon>
         </a>
         <h1 class="text-base font-semibold flex-1">{{ 'terms.pageTitle' | t }}</h1>
       </header>

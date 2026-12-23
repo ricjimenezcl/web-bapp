@@ -6,6 +6,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { CustomValidators } from '../../../../shared/validators/custom-validators';
 import { formatChileanPhone, formatChileanRUT, normalizeChileanPhoneForBackend, normalizeChileanRUTForBackend } from '../../../../shared/utils/form-formatters';
 import { ModalService } from '../../../../core/services/modal.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 function passwordMatch(ctrl: AbstractControl): ValidationErrors | null {
   const p = ctrl.get('password'), c = ctrl.get('confirmPassword');
@@ -17,7 +18,7 @@ function passwordMatch(ctrl: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-register-provider',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, IconifyIconComponent],
   templateUrl: './register-provider.component.html',
 })
 export class RegisterProviderComponent {

@@ -11,17 +11,12 @@
                (error)="handleAvatarError($event)" />
         } @else {
           <div class="avatar-fallback">
-            <svg fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>
           </div>
         }
         @if (!loading() && validationStatus() !== 'approved') {
           <span class="avatar-flag" title="Identidad pendiente">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
           </span>
         }
       </div>
@@ -31,26 +26,19 @@
         <h1>
           {{ profile()?.full_name || 'Mi panel' }}
           @if (validationStatus() === 'approved') {
-            <svg class="verified-badge" fill="currentColor" viewBox="0 0 24 24" title="Identidad verificada">
-              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
+            <app-iconify-icon class="verified-badge" icon="mdi:shield-check" title="Identidad verificada"></app-iconify-icon>
           }
         </h1>
         <div class="tagline-row">
           @if ((stats()?.active_services ?? 0) > 0) {
             <span class="tagline-chip">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
+              <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
               {{ stats()?.active_services }} servicio{{ (stats()?.active_services ?? 1) !== 1 ? 's' : '' }} activo{{ (stats()?.active_services ?? 1) !== 1 ? 's' : '' }}
             </span>
           }
           @if ((stats()?.average_rating ?? 0) > 0) {
             <span class="tagline-chip tagline-chip--accent">
-              <svg fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-              </svg>
+              <app-iconify-icon icon="mdi:star"></app-iconify-icon>
               {{ stats()!.average_rating | number:'1.1-1' }} promedio
             </span>
           }
@@ -73,25 +61,25 @@
   @if (!loading()) {
     <section class="stats-grid" aria-label="Resumen del proveedor">
       <article class="stat-card stat-card--gold">
-        <span class="stat-card__icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+        <span class="stat-card__icon" aria-hidden="true"><app-iconify-icon icon="mdi:clock-outline"></app-iconify-icon></span>
         <span class="stat-card__label">Pendientes</span>
         <strong class="stat-card__value">{{ stats()?.pending_bookings ?? 0 }}</strong>
         <small class="stat-card__detail">reservas por confirmar</small>
       </article>
       <article class="stat-card stat-card--green">
-        <span class="stat-card__icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+        <span class="stat-card__icon" aria-hidden="true"><app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon></span>
         <span class="stat-card__label">Completadas</span>
         <strong class="stat-card__value">{{ stats()?.completed_bookings ?? 0 }}</strong>
         <small class="stat-card__detail">servicios realizados</small>
       </article>
       <article class="stat-card stat-card--blue">
-        <span class="stat-card__icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></span>
+        <span class="stat-card__icon" aria-hidden="true"><app-iconify-icon icon="mdi:star"></app-iconify-icon></span>
         <span class="stat-card__label">Calificación</span>
         <strong class="stat-card__value">{{ (stats()?.average_rating ?? 0) | number:'1.1-1' }}</strong>
         <small class="stat-card__detail">{{ stats()?.total_reviews ?? profile()?.total_reviews ?? reviews().length }} reseña{{ (stats()?.total_reviews ?? profile()?.total_reviews ?? reviews().length) !== 1 ? 's' : '' }}</small>
       </article>
       <article class="stat-card stat-card--gold">
-        <span class="stat-card__icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></span>
+        <span class="stat-card__icon" aria-hidden="true"><app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon></span>
         <span class="stat-card__label">Servicios</span>
         <strong class="stat-card__value">{{ stats()?.active_services ?? 0 }}</strong>
         <small class="stat-card__detail">activos</small>
@@ -136,10 +124,7 @@
             <button type="button" class="list__item clickable" (click)="openServiceViewers()">
               <div class="list__main">
                 <span class="list__badge">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:file-document-outline"></app-iconify-icon>
                 </span>
                 <div>
                   <strong>Clientes interesados</strong>
@@ -154,9 +139,7 @@
             <button type="button" class="list__item clickable" (click)="openReviews()">
               <div class="list__main">
                 <span class="list__badge">
-                  <svg fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:star"></app-iconify-icon>
                 </span>
                 <div>
                   <strong>Reseñas recibidas</strong>
@@ -171,10 +154,7 @@
             <li class="list__item" routerLink="/provider/tabs/my-services">
               <div class="list__main">
                 <span class="list__badge">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
                 </span>
                 <div>
                   <strong>Servicios pendientes</strong>
@@ -196,10 +176,7 @@
           <li class="list__item" routerLink="/provider/tabs/bookings">
             <div class="list__main">
               <span class="list__avatar">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                </svg>
+                <app-iconify-icon icon="mdi:calendar-outline"></app-iconify-icon>
               </span>
               <div>
                 <strong>Mis reservas</strong>
@@ -211,10 +188,7 @@
           <li class="list__item" routerLink="/provider/tabs/my-services">
             <div class="list__main">
               <span class="list__avatar">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                </svg>
+                <app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon>
               </span>
               <div>
                 <strong>Mis servicios</strong>
@@ -226,10 +200,7 @@
           <li class="list__item" routerLink="/provider/tabs/inbox">
             <div class="list__main">
               <span class="list__avatar">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                </svg>
+                <app-iconify-icon icon="mdi:chat-outline"></app-iconify-icon>
               </span>
               <div>
                 <strong>Mensajes</strong>
@@ -311,9 +282,7 @@
         }
       </div>
       <button class="ph-rv-close" type="button" (click)="showReviews.set(false)" aria-label="Cerrar">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
+        <app-iconify-icon icon="mdi:close"></app-iconify-icon>
       </button>
     </div>
     <div class="ph-rv-body">
@@ -329,10 +298,7 @@
         }
       } @else if (reviews().length === 0) {
         <div class="ph-rv-empty">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
-          </svg>
+          <app-iconify-icon icon="mdi:star"></app-iconify-icon>
           <p>Aún no tienes reseñas</p>
           <span>Cuando completes servicios, tus clientes podrán dejarte una reseña aquí.</span>
         </div>
@@ -344,9 +310,7 @@
                 @if (review.client?.avatar) {
                   <img [src]="review.client!.avatar" [alt]="review.client?.full_name || 'Cliente'" />
                 } @else {
-                  <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                  </svg>
+                  <app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>
                 }
               </div>
               <div class="ph-rv-card-meta">
@@ -355,9 +319,7 @@
               </div>
               <div class="ph-rv-stars">
                 @for (star of [1,2,3,4,5]; track star) {
-                  <svg [class.filled]="star <= review.rating" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                  </svg>
+                  <app-iconify-icon [class.filled]="star <= review.rating" icon="mdi:star"></app-iconify-icon>
                 }
               </div>
             </div>

@@ -7,12 +7,13 @@ import { ConversationUI } from '../../../../core/models/chat.model';
 import { ChatViewComponent } from '../../../../features/chat/chat-view.component';
 import { PlatformI18nService } from '../../../../core/services/platform-i18n.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { ModalService } from '../../../../core/services/modal.service';
 
 @Component({
   selector: 'app-provider-inbox',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatePipe, ChatViewComponent, TPipe],
+  imports: [CommonModule, FormsModule, DatePipe, ChatViewComponent, TPipe, IconifyIconComponent],
   templateUrl: './provider-inbox.component.html',
   styleUrl: './provider-inbox.component.scss',
 })

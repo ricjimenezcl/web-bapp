@@ -223,10 +223,7 @@
   @if (showLocationSearch) {
     <div class="cat-location-dropdown">
       <div class="cat-location-search-row">
-        <svg class="cat-location-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:magnify" class="cat-location-search-icon" aria-hidden="true"></app-iconify-icon>
         <label class="sr-only" for="cat-location-input">{{ 'categories.locationPlaceholder' | t }}</label>
         <input
           id="cat-location-input"
@@ -259,10 +256,7 @@
 
   <!-- Search bar -->
     <div class="cat-search-wrapper">
-      <svg class="cat-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
+      <app-iconify-icon icon="mdi:magnify" class="cat-search-icon" aria-hidden="true"></app-iconify-icon>
       <label class="sr-only" for="cat-search-input">{{ 'categories.searchPlaceholder' | t }}</label>
       <input
         id="cat-search-input"
@@ -286,8 +280,10 @@
               <img [src]="cat.icon" [alt]="cat.name" class="cat-ac-img" />
             } @else if (isFontAwesomeIcon(cat.icon)) {
               <i class="cat-ac-ion {{ cat.icon }}" aria-hidden="true"></i>
+            } @else if (isIconifyIcon(cat.icon) || !cat.icon) {
+              <app-iconify-icon [icon]="cat.icon || getCategoryIconifyName(cat.name)" class="cat-ac-ion"></app-iconify-icon>
             } @else {
-              <ion-icon [name]="cat.icon || 'construct-outline'" class="cat-ac-ion"></ion-icon>
+              <ion-icon [name]="cat.icon" class="cat-ac-ion"></ion-icon>
             }
           </div>
           <div class="cat-ac-info">
@@ -296,9 +292,7 @@
               <p class="cat-ac-desc">{{ cat.description }}</p>
             }
           </div>
-          <svg class="cat-ac-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
+          <app-iconify-icon icon="mdi:chevron-right" class="cat-ac-chevron" aria-hidden="true"></app-iconify-icon>
         </button>
       }
     </div>
@@ -307,10 +301,7 @@
   <!-- No results -->
   @if (searchQuery().length >= 2 && filteredCategories().length === 0) {
     <div class="cat-no-results">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
+      <app-iconify-icon icon="mdi:magnify" style="font-size:48px;color:var(--text-muted);margin-bottom:4px" aria-hidden="true"></app-iconify-icon>
       <p>{{ 'common.noResultsFor' | t }} <strong>"{{ searchQuery() }}"</strong></p>
       <p class="cat-no-results-sub">{{ 'common.tryAnotherKeyword' | t }}</p>
     </div>
@@ -356,8 +347,10 @@
                   <img [src]="cat.icon" [alt]="cat.name" class="cat-icon-img" loading="lazy" />
                 } @else if (isFontAwesomeIcon(cat.icon)) {
                   <i class="cat-icon-ion {{ cat.icon }}" aria-hidden="true"></i>
+                } @else if (isIconifyIcon(cat.icon) || !cat.icon) {
+                  <app-iconify-icon [icon]="cat.icon || getCategoryIconifyName(cat.name)" class="cat-icon-ion"></app-iconify-icon>
                 } @else {
-                  <ion-icon [name]="cat.icon || 'construct-outline'" class="cat-icon-ion"></ion-icon>
+                  <ion-icon [name]="cat.icon" class="cat-icon-ion"></ion-icon>
                 }
               </div>
               <span class="cat-label">{{ cat.name }}</span>
@@ -373,10 +366,7 @@
           <div class="cat-sub-header">
             <button type="button" class="cat-back-btn"
                     (click)="selectedSubcategory() ? clearSubcategory() : back()">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M15 19l-7-7 7-7"/>
-              </svg>
+              <app-iconify-icon icon="mdi:arrow-left" style="font-size:16px" aria-hidden="true"></app-iconify-icon>
             </button>
             <div class="cat-sub-title-wrap">
               <h2 class="cat-sub-title">{{ selectedMainCategory()?.name }}</h2>
@@ -422,9 +412,10 @@
                         <img [src]="sub.icon" [alt]="sub.name" class="cat-icon-img" loading="lazy" />
                       } @else if (isFontAwesomeIcon(sub.icon)) {
                         <i class="cat-icon-ion {{ sub.icon }}" aria-hidden="true"></i>
+                      } @else if (isIconifyIcon(sub.icon) || !sub.icon) {
+                        <app-iconify-icon [icon]="sub.icon || getCategoryIconifyName(sub.name)" class="cat-icon-ion"></app-iconify-icon>
                       } @else {
-                        <ion-icon [name]="sub.icon || selectedMainCategory()?.icon || 'construct-outline'"
-                                  class="cat-icon-ion"></ion-icon>
+                        <ion-icon [name]="sub.icon" class="cat-icon-ion"></ion-icon>
                       }
                     </div>
                     <span class="cat-label">{{ sub.name }}</span>
@@ -457,15 +448,7 @@
                   (click)="toggleService(service)">
                   <div class="cat-service-check">
                     @if (isServiceSelected(service)) {
-                      <svg fill="currentColor" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd"
-                              d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75
-                                 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25
-                                 17.385 2.25 12zm13.36-1.814a.75.75 0
-                                 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75
-                                 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14
-                                 -.094l3.75-5.25z" clip-rule="evenodd"/>
-                      </svg>
+                      <app-iconify-icon icon="mdi:check-circle-outline" style="font-size:22px" aria-hidden="true"></app-iconify-icon>
                     } @else {
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -475,10 +458,7 @@
                   </div>
                   <span class="cat-service-name">{{ service.name }}</span>
                   @if (!isServiceSelected(service)) {
-                    <svg class="cat-service-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
+                    <app-iconify-icon icon="mdi:chevron-right" class="cat-service-chevron" aria-hidden="true"></app-iconify-icon>
                   }
                 </button>
               }
@@ -504,18 +484,7 @@
             <!-- Selection summary -->
             @if (selectedServices().length > 0) {
               <div class="cat-selection-summary animate-fade-in">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                        stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42
-                        3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42
-                        0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0
-                        00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0
-                        00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42
-                        0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0
-                        00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42
-                        0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0
-                        00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
-                </svg>
+                <app-iconify-icon icon="mdi:shield-check" style="font-size:18px;color:var(--cream)" aria-hidden="true"></app-iconify-icon>
                 <span>{{ selectedServicesSummaryText() }}</span>
               </div>
             }
@@ -544,20 +513,14 @@
 <div class="cat-action-bar">
   <div class="cat-action-bar-inner">
     <button class="cat-btn-cancel" (click)="cancelSearch()" type="button">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-              d="M6 18L18 6M6 6l12 12"/>
-      </svg>
+      <app-iconify-icon icon="mdi:close" style="font-size:14px" aria-hidden="true"></app-iconify-icon>
       {{ 'common.cancel' | t }}
     </button>
     <button class="cat-btn-search"
             (click)="confirmSelection()"
             [disabled]="selectedServices().length === 0"
             type="button">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
+      <app-iconify-icon icon="mdi:magnify" style="font-size:16px" aria-hidden="true"></app-iconify-icon>
       {{ 'common.search' | t }}
       <span class="cat-search-badge animate-pop">{{ selectedServices().length }}</span>
     </button>

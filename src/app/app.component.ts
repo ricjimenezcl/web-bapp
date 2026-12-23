@@ -13,10 +13,11 @@ import { AuthService } from './core/services/auth.service';
 import { PlatformLanguageService } from './core/services/platform-language.service';
 import { PlatformAutoTranslateService } from './core/services/platform-auto-translate.service';
 import { TPipe } from './shared/pipes/t.pipe';
+import { IconifyIconComponent } from './shared/components/iconify-icon/iconify-icon.component';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, AppFooterComponent, GlobalModalComponent, CompleteProfileModalComponent, TPipe],
+  imports: [RouterOutlet, CommonModule, AppFooterComponent, GlobalModalComponent, CompleteProfileModalComponent, TPipe, IconifyIconComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <div class="app-layout">
@@ -44,7 +45,7 @@ import { TPipe } from './shared/pipes/t.pipe';
         <div class="se-modal" (click)="$event.stopPropagation()">
           <div class="se-header">
             <div class="se-icon">
-              <ion-icon name="time-outline"></ion-icon>
+              <app-iconify-icon icon="mdi:clock-outline"></app-iconify-icon>
             </div>
             <h3>{{ 'session.expired.title' | t }}</h3>
           </div>

@@ -14,9 +14,7 @@
         </button>
       }
       <a class="ms-btn-add" routerLink="/provider/add-service">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-        </svg>
+        <app-iconify-icon icon="mdi:plus"></app-iconify-icon>
         Nuevo servicio
       </a>
     </div>
@@ -52,10 +50,7 @@
     @else if (error()) {
       <div class="ms-empty-state">
         <div class="ms-empty-icon ms-empty-icon--error">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-          </svg>
+          <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
         </div>
         <h3 class="ms-empty-title">Algo salió mal</h3>
         <p class="ms-empty-desc">{{ error() }}</p>
@@ -73,17 +68,12 @@
     @else if (services().length === 0) {
       <div class="ms-empty-state">
         <div class="ms-empty-icon">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-          </svg>
+          <app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon>
         </div>
         <h3 class="ms-empty-title">Sin servicios publicados</h3>
         <p class="ms-empty-desc">Crea tu primer servicio y empieza a recibir reservas de clientes en tu zona.</p>
         <a class="ms-btn-add ms-btn-add--cta" routerLink="/provider/add-service">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-          </svg>
+          <app-iconify-icon icon="mdi:plus"></app-iconify-icon>
           Agregar mi primer servicio
         </a>
       </div>
@@ -126,10 +116,7 @@
             <!-- Card header: ícono categoría + nombre + badge status -->
             <div class="ms-card-header">
               <div class="ms-card-icon">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                </svg>
+                <app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon>
               </div>
               <div class="ms-card-name-wrap">
                 <h3 class="ms-card-name">{{ svc.business_name }}</h3>
@@ -183,18 +170,12 @@
             <div class="ms-card-actions">
               <a class="ms-action-btn ms-action-btn--edit"
                  [routerLink]="['/provider/edit-service', svc.id]">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                </svg>
+                <app-iconify-icon icon="mdi:pencil-outline"></app-iconify-icon>
                 Editar
               </a>
               <button class="ms-action-btn ms-action-btn--delete"
                       type="button" (click)="delete(svc.id)">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                </svg>
+                <app-iconify-icon icon="mdi:delete-outline"></app-iconify-icon>
                 Eliminar
               </button>
             </div>

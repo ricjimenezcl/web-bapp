@@ -18,27 +18,19 @@
     <nav class="nav-group" aria-label="Navegación general del perfil cliente">
       <div class="nav-label">General</div>
       <a class="nav-item" routerLink="/client/tabs/profile">
-        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:chart-pie" class="nav-icon"></app-iconify-icon>
         Resumen
       </a>
       <a class="nav-item nav-item--active" routerLink="/client/edit-profile">
-        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:account-outline" class="nav-icon"></app-iconify-icon>
         Editar Perfil
       </a>
       <a class="nav-item" routerLink="/client/tabs/profile">
-        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:receipt-text-outline" class="nav-icon"></app-iconify-icon>
         Mis Compras
       </a>
       <a class="nav-item" routerLink="/payment">
-        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 14.59L5.41 12 6.83 10.58 10 13.75l7.17-7.17 1.42 1.42L10 16.59z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:shield-check" class="nav-icon"></app-iconify-icon>
         Premium
         <span class="nav-badge">UPGRADE</span>
       </a>
@@ -47,24 +39,17 @@
     <nav class="nav-group" aria-label="Navegación de preferencias del perfil cliente">
       <div class="nav-label">Preferencias</div>
       <a class="nav-item" routerLink="/client/settings">
-        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:cog-outline" class="nav-icon"></app-iconify-icon>
         Configuración
       </a>
       <a class="nav-item" routerLink="/terms">
-        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:help-circle-outline" class="nav-icon"></app-iconify-icon>
         Ayuda
       </a>
     </nav>
 
     <a class="btn-logout" routerLink="/client/tabs/profile">
-      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/>
-      </svg>
+      <app-iconify-icon icon="mdi:arrow-left" class="nav-icon"></app-iconify-icon>
       Volver al perfil
     </a>
 
@@ -81,17 +66,13 @@
     <!-- Alerts -->
     @if (success()) {
       <div class="alert-bar alert-bar--success">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
         Perfil actualizado correctamente
       </div>
     }
     @if (error()) {
       <div class="alert-bar alert-bar--error">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
+        <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
         {{ error() }}
       </div>
     }
@@ -105,10 +86,7 @@
           <img [src]="getAvatarSrc()" class="avatar-img" alt="Avatar" (error)="handleAvatarError($event)">
         }
         <label class="avatar-camera-btn" title="Cambiar foto" for="client-edit-avatar-input" aria-label="Cambiar foto de perfil">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
+          <app-iconify-icon icon="mdi:camera-outline"></app-iconify-icon>
           <input id="client-edit-avatar-input" type="file" class="hidden" accept="image/*" (change)="onAvatarChange($event)">
         </label>
       </div>

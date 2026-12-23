@@ -5,11 +5,12 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ProfileService } from '../../../../core/services/profile.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ModalService } from '../../../../core/services/modal.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-account-info',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, IconifyIconComponent],
   styles: [`
     :host { display: block; background: var(--bapp-bg-base); min-height: 100vh; }
 
@@ -26,7 +27,8 @@ import { ModalService } from '../../../../core/services/modal.service';
       transition: color 0.15s;
       background: none; border: none; cursor: pointer; font-family: inherit;
       &:hover { color: var(--bapp-text-primary); }
-      svg { width: 16px; height: 16px; }
+      svg,
+      app-iconify-icon { width: 16px; height: 16px; }
     }
 
     .ai-header {
@@ -97,7 +99,8 @@ import { ModalService } from '../../../../core/services/modal.service';
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      svg { width: 18px; height: 18px; }
+      svg,
+      app-iconify-icon { width: 18px; height: 18px; }
     }
 
     .ai-btn-primary {
@@ -123,7 +126,8 @@ import { ModalService } from '../../../../core/services/modal.service';
       display: flex; align-items: center; gap: 10px;
       padding: 13px 16px; border-radius: 12px; font-size: var(--bapp-text-sm);
       font-weight: var(--bapp-font-medium); margin-bottom: 16px;
-      svg { width: 18px; height: 18px; flex-shrink: 0; }
+      svg,
+      app-iconify-icon { width: 18px; height: 18px; flex-shrink: 0; }
       &--success { background: rgb(var(--bapp-ch-success) / 0.08); border: 1px solid rgb(var(--bapp-ch-success) / 0.25); color: var(--bapp-green-400); }
       &--error   { background: rgb(var(--bapp-ch-danger) / 0.08); border: 1px solid rgb(var(--bapp-ch-danger) / 0.25); color: var(--bapp-red-400); }
     }
@@ -135,7 +139,7 @@ import { ModalService } from '../../../../core/services/modal.service';
   template: `
     <div class="ai-container">
       <a routerLink="/provider/tabs/profile" class="ai-back">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <app-iconify-icon icon="mdi:arrow-left"></app-iconify-icon>
         Volver al perfil
       </a>
 
@@ -146,13 +150,13 @@ import { ModalService } from '../../../../core/services/modal.service';
 
       @if (success()) {
         <div class="ai-alert ai-alert--success">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
           Contraseña actualizada correctamente
         </div>
       }
       @if (error()) {
         <div class="ai-alert ai-alert--error">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
           {{ error() }}
         </div>
       }
@@ -177,9 +181,9 @@ import { ModalService } from '../../../../core/services/modal.service';
                 [attr.aria-label]="showOldPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
               >
                 @if (showOldPassword) {
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9-4-10-7a17.856 17.856 0 012.366-3.357M6.228 6.228A9.956 9.956 0 0112 5c5 0 9 4 10 7a17.87 17.87 0 01-4.293 5.774M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 9L3 3"/></svg>
+                  <app-iconify-icon icon="mdi:eye-off-outline"></app-iconify-icon>
                 } @else {
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  <app-iconify-icon icon="mdi:eye-outline"></app-iconify-icon>
                 }
               </button>
             </div>
@@ -199,9 +203,9 @@ import { ModalService } from '../../../../core/services/modal.service';
                 [attr.aria-label]="showNewPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
               >
                 @if (showNewPassword) {
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9-4-10-7a17.856 17.856 0 012.366-3.357M6.228 6.228A9.956 9.956 0 0112 5c5 0 9 4 10 7a17.87 17.87 0 01-4.293 5.774M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 9L3 3"/></svg>
+                  <app-iconify-icon icon="mdi:eye-off-outline"></app-iconify-icon>
                 } @else {
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  <app-iconify-icon icon="mdi:eye-outline"></app-iconify-icon>
                 }
               </button>
             </div>

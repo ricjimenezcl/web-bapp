@@ -705,8 +705,14 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
    * Pregunta el motivo al usuario (prompt) y envía POST /api/v1/reports/ al backend.
    */
   async reportProvider(): Promise<void> {
-    if (!this.providerId) {
+    const reportedUserId = this.provider()?.user_id;
+    if (typeof reportedUserId !== 'number' || !Number.isSafeInteger(reportedUserId) || reportedUserId <= 0) {
       this.showToast('Error: no se puede denunciar este perfil', 'danger');
+      return;
+    }
+
+    if (this.currentUserId === reportedUserId) {
+      this.showToast('No puedes denunciar tu propio perfil.', 'danger');
       return;
     }
 
@@ -753,8 +759,8 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
     this.reportSvc.createReport({
       report_type:          reportType,
       reported_entity_type: 'USER',
-      reported_entity_id:   this.providerId,
-      reported_user_id:     this.providerId,
+      reported_entity_id:   reportedUserId,
+      reported_user_id:     reportedUserId,
       description:          trimmedDescription || undefined,
     }).subscribe({
       next: () => {

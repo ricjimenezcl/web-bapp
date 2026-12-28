@@ -13,6 +13,7 @@ import { provideHttpClientTesting, HttpTestingController } from '@angular/common
 import { environment } from '../../../../../environments/environment';
 
 import { BookingService } from '../../../../core/services/booking.service';
+import { AuthService } from '../../../../core/services/auth.service';
 import {
   BookingStatus,
   BookingResponse,
@@ -113,7 +114,12 @@ describe('BookingService — endpoints', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [BookingService, provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        BookingService,
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { currentUser: () => ({ id: 10 }) } },
+      ],
     });
     service = TestBed.inject(BookingService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -165,7 +171,12 @@ describe('BookingService — sanity', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [BookingService, provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        BookingService,
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { currentUser: () => ({ id: 10 }) } },
+      ],
     });
     service = TestBed.inject(BookingService);
   });

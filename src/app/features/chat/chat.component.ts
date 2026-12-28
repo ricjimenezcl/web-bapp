@@ -12,11 +12,13 @@ import { ContentFilterService } from '../../shared/services/content-filter.servi
 import { offensiveContentAsyncValidator } from '../../shared/validators/content-filter.validators';
 import { TPipe } from '../../shared/pipes/t.pipe';
 import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
+import { BlockButtonComponent } from '../../shared/components/block-button/block-button.component';
+import { CHAT_UNAVAILABLE_MESSAGE, chatUnavailable, otherChatUserId } from '../../core/services/chat-availability';
 
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, TPipe, IconifyIconComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, TPipe, IconifyIconComponent, BlockButtonComponent],
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -48,6 +50,10 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
     updateOn: 'change',
   });
   currentUserId  = this.storage.user()?.id ?? 0;
+
+  get otherUserId(): number | null {
+    return otherChatUserId(this.conversationInfo(), this.currentUserId);
+  }
 
   private readonly subs: Subscription[] = [];
 
@@ -145,18 +151,17 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
 
     this.chatInputError.set('');
     this.sending.set(true);
-    this.messageControl.setValue('');
     this.ws.sendTyping(this.conversationId, false);
 
     this.chatSvc.sendMessage(this.conversationId, content).subscribe({
       next: () => {
+        if (this.messageControl.value?.trim() === content) this.messageControl.setValue('');
         // El mensaje llegará vía WS broadcast al emisor (no agregar localmente para evitar duplicados)
         this.shouldScrollToBottom = true;
         this.sending.set(false);
       },
-      error: () => {
-        this.messageControl.setValue(content);
-        this.chatInputError.set(this.i18n.t('chat.sendError'));
+      error: (error) => {
+        this.chatInputError.set(chatUnavailable(error) ? CHAT_UNAVAILABLE_MESSAGE : this.i18n.t('chat.sendError'));
         this.sending.set(false);
       }
     });

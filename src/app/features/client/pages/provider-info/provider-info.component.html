@@ -51,6 +51,9 @@
                      style="font-size:20px" title="Cuenta Verificada"></app-iconify-icon>
               }
             </h1>
+            @if (!isGuestMode) {
+              <app-block-button [userId]="provider()?.user_id" [currentUserId]="currentUserId" />
+            }
             <div class="pi-tagline">
               @if (services().length > 0 && services()[0].service_category?.name) {
                 <span class="pi-tagline-item">

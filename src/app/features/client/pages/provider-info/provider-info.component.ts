@@ -18,6 +18,8 @@ import { ReportService, ReportType, REPORT_TYPE_LABELS } from '../../../../core/
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { GuestRegisterModalComponent } from '../../../../shared/components/guest-register-modal/guest-register-modal.component';
+import { BlockButtonComponent } from '../../../../shared/components/block-button/block-button.component';
+import { chatUnavailable } from '../../../../core/services/chat-availability';
 
 interface CalendarDay {
   dateStr: string;      // YYYY-MM-DD
@@ -31,7 +33,7 @@ interface CalendarDay {
 @Component({
   selector: 'app-provider-info',
   standalone: true,
-  imports: [CommonModule, RouterLink, IconifyIconComponent, GuestRegisterModalComponent],
+  imports: [CommonModule, RouterLink, IconifyIconComponent, GuestRegisterModalComponent, BlockButtonComponent],
   templateUrl: './provider-info.component.html',
   styleUrl: './provider-info.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -119,6 +121,10 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
   // ── Getters normalizados de proveedor ─────────────────────────────────────
   get providerName(): string {
     return this.provider()?.full_name ?? '';
+  }
+
+  get currentUserId(): number | undefined {
+    return this.auth.currentUser()?.id;
   }
 
   get providerRating(): number | string {
@@ -687,9 +693,9 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
         this.contactLimit.recordContact(serviceId, this.providerId);
         void this.router.navigate(['/client/chat', conv.id]);
       },
-      error: () => {
+      error: (error) => {
         this.isStartingChat.set(false);
-        this.showToast('No se pudo abrir el chat', 'danger');
+        this.showToast(chatUnavailable(error) ? 'Este chat no está disponible.' : 'No se pudo abrir el chat', 'danger');
       }
     });
   }

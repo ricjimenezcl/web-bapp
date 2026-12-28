@@ -12,11 +12,13 @@ import { offensiveContentAsyncValidator } from '../../shared/validators/content-
 import { TPipe } from '../../shared/pipes/t.pipe';
 import { ModalService } from '../../core/services/modal.service';
 import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
+import { BlockButtonComponent } from '../../shared/components/block-button/block-button.component';
+import { CHAT_UNAVAILABLE_MESSAGE, chatUnavailable, otherChatUserId } from '../../core/services/chat-availability';
 
 @Component({
   selector: 'app-chat-view',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, TPipe, IconifyIconComponent],
+  imports: [CommonModule, ReactiveFormsModule, TPipe, IconifyIconComponent, BlockButtonComponent],
   templateUrl: './chat-view.component.html',
   styleUrl: './chat.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
@@ -54,6 +56,10 @@ export class ChatViewComponent implements OnInit, OnDestroy, AfterViewChecked, O
   });
   currentUserId  = this.storage.user()?.id ?? 0;
 
+  get otherUserId(): number | null {
+    return otherChatUserId(this.conversationInfo(), this.currentUserId);
+  }
+
   private subs: Subscription[] = [];
   private _initialized = false;
 
@@ -70,7 +76,7 @@ export class ChatViewComponent implements OnInit, OnDestroy, AfterViewChecked, O
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['conversationId'] && this.conversationId) {
       this._initialized = true;
-      this.cleanup();
+      this.cleanup(changes['conversationId'].previousValue);
       this.initChat();
     }
   }
@@ -83,15 +89,21 @@ export class ChatViewComponent implements OnInit, OnDestroy, AfterViewChecked, O
     }
   }
 
-  private cleanup(): void {
-    this.ws.leaveChat(this.conversationId);
+  private cleanup(previousId: number = this.conversationId): void {
+    if (previousId) this.ws.leaveChat(previousId);
     this.subs.forEach(s => s.unsubscribe());
     this.subs = [];
     if (this.typingTimeout) clearTimeout(this.typingTimeout);
   }
 
   private initChat(): void {
-    this.chatSvc.getConversation(this.conversationId).subscribe({
+    this.conversationInfo.set(null);
+    this.otherParticipant.set(null);
+    this.messages.set([]);
+    this.loading.set(true);
+    this.sending.set(false);
+    this.chatInputError.set('');
+    this.subs.push(this.chatSvc.getConversation(this.conversationId).subscribe({
       next: (res) => {
         this.conversationInfo.set(res);
         const other = (this.currentUserId === res.client_id)
@@ -99,7 +111,7 @@ export class ChatViewComponent implements OnInit, OnDestroy, AfterViewChecked, O
           : res.client;
         this.otherParticipant.set(other ?? null);
 
-        this.chatSvc.getAllMessages(this.conversationId, 100, 50).subscribe({
+        this.subs.push(this.chatSvc.getAllMessages(this.conversationId, 100, 50).subscribe({
           next: (msgs) => {
             this.messages.set(this.normalizeMessages(msgs));
             this.shouldScrollToBottom = true;
@@ -108,10 +120,10 @@ export class ChatViewComponent implements OnInit, OnDestroy, AfterViewChecked, O
             this.chatSvc.markAllRead(this.conversationId).subscribe({ error: () => {} });
           },
           error: () => this.loading.set(false)
-        });
+        }));
       },
       error: () => this.loading.set(false)
-    });
+    }));
 
     // Unirse a la sala WS — si la conexión aún no está abierta, esperar el primer connected=true
     if (this.ws.connected$.value) {
@@ -180,19 +192,21 @@ export class ChatViewComponent implements OnInit, OnDestroy, AfterViewChecked, O
 
     this.chatInputError.set('');
     this.sending.set(true);
-    this.messageControl.setValue('');
+    const conversationId = this.conversationId;
     this.ws.sendTyping(this.conversationId, false);
 
-    this.chatSvc.sendMessage(this.conversationId, content).subscribe({
+    this.chatSvc.sendMessage(conversationId, content).subscribe({
       next: () => {
+        if (this.conversationId !== conversationId) return;
+        if (this.messageControl.value?.trim() === content) this.messageControl.setValue('');
         // El mensaje llega al emisor vía WS broadcast (el backend lo incluye también al emisor)
         // No lo agregamos aquí para evitar duplicados
         this.shouldScrollToBottom = true;
         this.sending.set(false);
       },
-      error: () => {
-        this.messageControl.setValue(content);
-        this.chatInputError.set(this.i18n.t('chat.sendError'));
+      error: (error) => {
+        if (this.conversationId !== conversationId) return;
+        this.chatInputError.set(chatUnavailable(error) ? CHAT_UNAVAILABLE_MESSAGE : this.i18n.t('chat.sendError'));
         this.sending.set(false);
       }
     });

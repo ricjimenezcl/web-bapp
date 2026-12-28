@@ -159,7 +159,9 @@
                 class="es-input"
                 [class.es-input--error]="f['address'].invalid && f['address'].touched"
                 placeholder="Calle, número, ciudad..."
-                autocomplete="off">
+                autocomplete="off"
+                (focus)="showSuggestions.set(addressSuggestions().length > 0)"
+                (blur)="onAddressBlur()">
 
               @if (f['address'].value && !searchingAddress()) {
                 <button type="button" class="es-address-clear" (click)="clearAddress()" aria-label="Limpiar dirección">
@@ -168,6 +170,15 @@
               }
               @if (searchingAddress()) {
                 <span class="es-address-spinner es-spinner"></span>
+              }
+              @if (showSuggestions() && addressSuggestions().length > 0) {
+                <div class="es-suggestions" role="listbox" aria-label="Sugerencias de dirección">
+                  @for (sug of addressSuggestions(); track sug.id) {
+                    <button type="button" class="es-suggestion-item" role="option" (mousedown)="$event.preventDefault()" (click)="selectSuggestion(sug)">
+                      <span class="es-suggestion-main">{{ sug.formatted }}</span>
+                    </button>
+                  }
+                </div>
               }
             </div>
             @if (f['address'].invalid && f['address'].touched) {

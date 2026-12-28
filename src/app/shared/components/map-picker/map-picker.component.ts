@@ -173,7 +173,7 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
   confirmLocation(): void {
     const suggestion: LocationSuggestion = {
       text: this.selectedAddress(),
-      place_name: `${this.selectedAddress()}, Chile`,
+      place_name: this.selectedAddress(),
       lat: this.currentLat,
       lon: this.currentLng
     };

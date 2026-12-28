@@ -86,6 +86,170 @@ test.describe('@mock Invitado: tabs y navegación', () => {
     }
   });
 
+  test('el panel de proveedor invitado se abre desde la navegación y mantiene restringidas las áreas de cuenta', async ({ page }) => {
+    await setup(page);
+    await page.goto('/guest/provider');
+    const nav = page.getByRole('navigation', { name: 'Navegación invitado' });
+    await nav.getByRole('button', { name: 'Panel' }).click();
+    await expect(page).toHaveURL(/\/guest\/provider-dashboard/);
+    await expect(page.getByRole('heading', { name: 'Panel de proveedor' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Agregar servicio' })).toBeVisible();
+
+    await nav.getByRole('button', { name: 'Servicios' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page).toHaveURL(/\/guest\/provider-dashboard/);
+  });
+
+  test('el alta de servicio invitada deja completar el formulario pero solicita cuenta antes de guardar', async ({ page }) => {
+    const api = await setup(page);
+    api.on('GET', '/categories/main-categories', { json: [{ id: 1, name: 'Hogar', is_active: true }] });
+    api.on('GET', '/categories/main-categories/1/subcategories', { json: [{ id: 2, name: 'Reparaciones', main_category_id: 1 }] });
+    api.on('GET', '/categories/subcategories/2/services', { json: [{ id: 3, service_category_id: 3, name: 'Gasfitería' }] });
+    api.on('GET', '/providers/geocoding/search', { json: { results: [{ text: 'Av. Providencia', address: '123', place_name: 'Av. Providencia 123, Providencia, Santiago', center: [-70.61, -33.42], place_type: ['address'] }] } });
+    api.on('POST', '/content-filter/validate', { json: { blocked: false, flagged: false } });
+    await page.goto('/guest/provider-dashboard');
+    await page.getByRole('button', { name: 'Agregar servicio' }).click();
+    await expect(page).toHaveURL(/\/guest\/provider-add-service/);
+    await expect(page.getByRole('heading', { name: 'Agregar servicio' })).toBeVisible();
+
+    await page.locator('select[formControlName="main_category_id"]').selectOption('1');
+    await page.locator('select[formControlName="subcategory_id"]').selectOption('2');
+    await page.locator('select[formControlName="service_id"]').selectOption('3');
+    await page.locator('input[formControlName="business_name"]').fill('Gasfitería de prueba');
+    await page.locator('input[formControlName="phone"]').fill('+56 9 1234 5678');
+    const address = page.locator('input[formControlName="address"]');
+    await address.fill('Providencia 123');
+    await page.locator('.as-suggestion-item').first().click();
+    await page.getByRole('button', { name: 'Crear servicio' }).click();
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog').getByRole('button', { name: /crear cuenta gratis/i })).toBeVisible();
+    expect(api.callsTo('POST', '/providers/services')).toHaveLength(0);
+  });
+
+  test('el buscador de zona web muestra y selecciona sus sugerencias', async ({ page }) => {
+    const api = await setup(page);
+    api.on('GET', '/providers/geocoding/search', { json: { results: [{ text: 'Providencia', place_name: 'Providencia, Santiago, Chile', center: [-70.61, -33.42] }] } });
+    await page.goto('/guest/categories');
+    await page.getByRole('button', { name: 'Elegir zona de búsqueda' }).click();
+    await page.locator('#cat-location-input').fill('Providencia');
+    await expect(page.locator('.cat-location-item').first()).toContainText('Providencia');
+    await page.locator('.cat-location-item').first().click();
+    await expect(page.locator('.cat-location-dropdown')).toHaveCount(0);
+    const selected = await page.locator('app-categories').evaluate(element => {
+      const component = (window as any).ng.getComponent(element);
+      return component.locationSvc.getSelectedLocation();
+    });
+    expect(selected).toMatchObject({ name: 'Providencia, Santiago, Chile', lat: -33.42, lon: -70.61 });
+    expect(api.callsTo('GET', '/providers/geocoding/search')).toHaveLength(1);
+  });
+
+  test('direcciones web: mínimo cuatro caracteres y alternativas aproximadas si el proxy no encuentra coincidencias', async ({ page }) => {
+    const api = await setup(page);
+    api.on('GET', '/providers/geocoding/search', { json: { results: [] } });
+    await page.route('https://photon.komoot.io/api/**', route => route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { features: [{ properties: { name: 'Providencia', city: 'Santiago', country: 'Chile' }, geometry: { coordinates: [-70.61, -33.42] } }] },
+    }));
+    await page.goto('/guest/categories');
+    await page.locator('.cat-btn-location--search').click();
+    const input = page.locator('#cat-location-input');
+    await input.fill('Pro');
+    await page.waitForTimeout(600);
+    expect(api.callsTo('GET', '/providers/geocoding/search')).toHaveLength(0);
+    const fallbackRequest = page.waitForRequest(request => request.url().includes('photon.komoot.io/api/'));
+    await input.fill('Prov');
+    await fallbackRequest;
+    await expect(page.locator('.cat-location-item').first()).toContainText('Providencia');
+    await input.fill('Pr');
+    await expect(page.locator('.cat-location-item')).toHaveCount(0);
+  });
+
+  test('direcciones web: descarta respuestas antiguas cuando cambia o se borra la consulta', async ({ page }) => {
+    const api = await setup(page);
+    api.on('GET', '/providers/geocoding/search', ({ query }) => query.get('q') === 'Providencia'
+      ? { delayMs: 1200, json: { results: [{ text: 'Providencia', place_name: 'Providencia, Santiago', center: [-70.61, -33.42] }] } }
+      : { json: { results: [{ text: 'Ñuñoa', place_name: 'Ñuñoa, Santiago', center: [-70.6, -33.46] }] } });
+    await page.goto('/guest/categories');
+    await page.locator('.cat-btn-location--search').click();
+    const input = page.locator('#cat-location-input');
+    await input.fill('Providencia');
+    await expect.poll(() => api.callsTo('GET', '/providers/geocoding/search').length).toBe(1);
+    await input.fill('Ñuñoa');
+    await expect(page.locator('.cat-location-item').first()).toContainText('Ñuñoa');
+    await page.waitForTimeout(1400);
+    await expect(page.locator('.cat-location-item').first()).toContainText('Ñuñoa');
+    await input.fill('Ñu');
+    await expect(page.locator('.cat-location-item')).toHaveCount(0);
+  });
+
+  test('direcciones web: recupera sugerencias tras error del proxy y no inventa resultados si también falla la alternativa', async ({ page }) => {
+    const api = await setup(page);
+    api.on('GET', '/providers/geocoding/search', { status: 429, json: { detail: 'Temporalmente no disponible' } });
+    await page.route('https://photon.komoot.io/api/**', route => {
+      const query = new URL(route.request().url()).searchParams.get('q');
+      return route.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        json: { features: query === 'Prov' ? [{ properties: { name: 'Providencia', country: 'Chile' }, geometry: { coordinates: [-70.61, -33.42] } }] : [] },
+      });
+    });
+    await page.goto('/guest/categories');
+    await page.locator('.cat-btn-location--search').click();
+    const input = page.locator('#cat-location-input');
+    await input.fill('Prov');
+    await expect(page.locator('.cat-location-item').first()).toContainText('Providencia');
+    const fallback = page.waitForRequest(request => request.url().includes('photon.komoot.io/api/') && new URL(request.url()).searchParams.get('q') === 'xxxx');
+    await input.fill('xxxx');
+    await fallback;
+    await expect(page.locator('.cat-location-item')).toHaveCount(0);
+  });
+
+  for (const width of [375, 1280]) {
+    test(`zona elegida en mapa sigue visible en categorías y resultados (${width}px)`, async ({ page }) => {
+      const api = await setup(page);
+      api.on('GET', '/categories/services-catalog', { json: [{ id: 41, name: 'Carpintería', subcategory_id: 2, service_category_id: 41 }] });
+      api.on('GET', '/geocoding/reverse', { json: { features: [{ properties: { street: 'Av. Providencia', housenumber: '123', district: 'Providencia', city: 'Santiago' } }] } });
+      api.on('GET', '/providers/nearby/services', { json: [] });
+      await page.setViewportSize({ width, height: 900 });
+      await page.context().grantPermissions(['geolocation']);
+      await page.context().setGeolocation({ latitude: -33.42, longitude: -70.61 });
+      await page.goto('/guest/categories');
+
+      await expect(page.locator('.cat-btn-location')).toHaveCount(1);
+      await page.locator('.cat-btn-location--search').click();
+      await expect(page.locator('#cat-location-input')).toBeVisible();
+      await page.locator('.cat-location-map').click();
+      const picker = page.locator('app-map-picker');
+      await expect(picker.locator('.address-card')).toContainText('Av. Providencia 123, Providencia, Santiago');
+      await picker.locator('.map-picker-footer button').last().click();
+      await expect(page.locator('.cat-search-location')).toContainText('Av. Providencia 123, Providencia, Santiago');
+      await expect(page.locator('.cat-btn-location--search')).toBeVisible();
+
+      await page.locator('#cat-search-input').fill('Carpintería');
+      await page.locator('.cat-ac-item', { hasText: 'Carpintería' }).click();
+      await expect(page).toHaveURL(/\/guest\/service-search/);
+      if (width < 768) await page.locator('.mobile-tab').last().click();
+      await expect(page.locator('.location-context')).toContainText('Av. Providencia 123, Providencia, Santiago');
+      await expect.poll(() => api.callsTo('GET', '/providers/nearby/services').length).toBeGreaterThan(0);
+      expect(api.callsTo('GET', '/providers/nearby/services')[0].query).toMatchObject({ lat: '-33.42', lng: '-70.61' });
+      await expectNoHorizontalOverflow(page, `zona seleccionada ${width}px`);
+
+      if (width === 1280) {
+        api.on('GET', '/providers/geocoding/search', { json: { results: [{ text: 'Ñuñoa', place_name: 'Ñuñoa, Santiago, Chile', center: [-70.6, -33.46] }] } });
+        await page.getByRole('navigation', { name: 'Navegación invitado' }).getByRole('button', { name: 'Inicio' }).click();
+        await expect(page.locator('.cat-search-location')).toContainText('Providencia');
+        await page.locator('.cat-btn-location--search').click();
+        await page.locator('#cat-location-input').fill('Ñuñoa');
+        await page.locator('.cat-location-item', { hasText: 'Ñuñoa' }).click();
+        await page.locator('#cat-search-input').fill('Carpintería');
+        await page.locator('.cat-ac-item', { hasText: 'Carpintería' }).click();
+        await expect.poll(() => api.callsTo('GET', '/providers/nearby/services').length).toBe(2);
+        expect(api.callsTo('GET', '/providers/nearby/services')[1].query).toMatchObject({ lat: '-33.46', lng: '-70.6' });
+        await expect(page.locator('.location-context')).toContainText('Ñuñoa');
+      }
+    });
+  }
+
   for (const role of ['cliente', 'proveedor'] as const) {
     test(`${role}: menú móvil abre modal de reservas sin navegar`, async ({ page }) => {
       await setup(page);

@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, OnInit, OnDestroy, CUSTOM_ELEMENTS
 import { CommonModule, Location } from '@angular/common';
 import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
-import { Subject, debounceTime, distinctUntilChanged, switchMap, of, forkJoin, takeUntil, catchError, firstValueFrom } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, switchMap, of, forkJoin, takeUntil, catchError, firstValueFrom, timer } from 'rxjs';
 import { ProviderService } from '../../../../core/services/provider.service';
 import { BookingService } from '../../../../core/services/booking.service';
 import { ChatService } from '../../../../core/services/chat.service';
@@ -546,16 +546,18 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
   // ── Dirección ─────────────────────────────────────────────────────────────
   private setupAddressAutocomplete(): void {
     this.searchTerms.pipe(
-      debounceTime(300),
       distinctUntilChanged(),
       switchMap((term: string) => {
-        if (term.length < 3) {
+        this.addressSuggestions.set([]);
+        this.showSuggestions.set(false);
+        if (term.trim().length < 4) {
           this.addressSuggestions.set([]);
           this.showSuggestions.set(false);
+          this.searchingAddress.set(false);
           return of([]);
         }
         this.searchingAddress.set(true);
-        return this.geoapify.autocompleteAddress(term).pipe(catchError(() => of([])));
+        return timer(400).pipe(switchMap(() => this.geoapify.autocompleteAddress(term)), catchError(() => of([])));
       }),
       takeUntil(this.destroy$)
     ).subscribe({
@@ -588,12 +590,14 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
     this.addressInput.set(value);
     if (this.selectedAddress() && value !== this.selectedAddress()!.displayText) {
       this.selectedAddress.set(null);
+      this.userLocation.set(null);
     }
-    if (value.length >= 3) {
+    this.searchTerms.next(value);
+    if (value.trim().length >= 4) {
       this.searchingAddress.set(true);
       this.showSuggestions.set(true);
-      this.searchTerms.next(value);
     } else {
+      this.searchingAddress.set(false);
       this.showSuggestions.set(false);
       this.addressSuggestions.set([]);
     }
@@ -644,6 +648,7 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
   }
 
   selectAddressSuggestion(suggestion: AddressSuggestion): void {
+    this.searchTerms.next('');
     this.selectedAddress.set(suggestion);
     this.addressInput.set(suggestion.displayText);
     this.userLocation.set({ lat: suggestion.lat, lng: suggestion.lon });
@@ -652,6 +657,7 @@ export class ProviderInfoComponent implements OnInit, OnDestroy {
   }
 
   clearAddress(): void {
+    this.searchTerms.next('');
     this.addressInput.set('');
     this.selectedAddress.set(null);
     this.addressSuggestions.set([]);

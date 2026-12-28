@@ -365,6 +365,31 @@
   @media (max-width: 430px)  { padding: 14px 12px 0; }
 }
 
+.cat-search-location {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bapp-space-2);
+  padding: var(--bapp-space-3);
+  margin-bottom: var(--bapp-space-3);
+  background: var(--bapp-bg-base);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+
+  app-iconify-icon { color: var(--bapp-color-primary); flex-shrink: 0; }
+  div { min-width: 0; }
+  &__label, &__name { display: block; overflow-wrap: anywhere; }
+  &__label { color: var(--bapp-text-secondary); font-size: var(--bapp-text-xs); }
+  &__name { color: var(--bapp-text-primary); font-size: var(--bapp-text-sm); margin-top: 2px; }
+}
+
+.cat-location-actions {
+  display: flex;
+  gap: var(--bapp-space-2);
+
+  .cat-btn-location { flex: 1; min-width: 0; }
+  @media (max-width: 430px) { flex-direction: column; gap: 0; }
+}
+
 .cat-title-row {
   display: flex;
   justify-content: space-between;
@@ -426,6 +451,11 @@
     background: var(--cream-dim);
     box-shadow: 0 4px 15px rgb(var(--bapp-ch-primary) / 0.1);
   }
+}
+
+.cat-btn-location--search app-iconify-icon {
+  font-size: 16px;
+  flex-shrink: 0;
 }
 
 // ── Search bar ───────────────────────────────────────────────────
@@ -611,6 +641,23 @@
   @media (max-width: 767px) {
     margin: 0 20px 12px;
   }
+}
+
+.cat-location-map {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  padding: var(--bapp-space-3);
+  background: transparent;
+  color: var(--bapp-color-primary);
+  border: 0;
+  border-top: 1px solid var(--bapp-border);
+  cursor: pointer;
+  font-weight: var(--bapp-font-semibold);
+
+  &:hover { background: var(--bapp-surface-hover); }
 }
 
 .cat-location-search-row {

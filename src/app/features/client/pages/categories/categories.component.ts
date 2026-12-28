@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, computed, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy, computed, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { PlatformI18nService } from '../../../../core/services/platform-i18n.ser
 import { TPipe } from '../../../../shared/pipes/t.pipe';
 import { isFontAwesomeIcon, isIconifyName, isImageIcon } from '../../../../shared/utils/icon-kind.util';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
+import { Subject, of, timer, switchMap, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-categories',
@@ -22,7 +23,7 @@ import { IconifyIconComponent } from '../../../../shared/components/iconify-icon
   styleUrls: ['./categories.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class CategoriesComponent implements OnInit {
+export class CategoriesComponent implements OnInit, OnDestroy {
   private readonly router      = inject(Router);
   private readonly route       = inject(ActivatedRoute);
   private readonly categorySvc = inject(CategoryService);
@@ -77,7 +78,8 @@ export class CategoriesComponent implements OnInit {
   locationSuggestions: LocationSuggestion[] = [];
   selectedLocationName = this.i18n.t('categories.currentLocation');
   isLocationSearching = false;
-  private locationSearchTimeout?: ReturnType<typeof setTimeout>;
+  private readonly locationSearch$ = new Subject<string>();
+  private readonly destroyLocationSearch$ = new Subject<void>();
   private catalogSearchTimeout?: ReturnType<typeof setTimeout>;
 
   // Map picker functionality
@@ -137,6 +139,23 @@ export class CategoriesComponent implements OnInit {
   ngOnInit(): void {
     console.log('🎯 CategoriesComponent - ngOnInit');
 
+    this.selectedLocationName = this.locationSvc.getSelectedLocation()?.name
+      ?? this.i18n.t('categories.currentLocation');
+
+    this.locationSearch$.pipe(
+      switchMap(query => {
+        this.locationSuggestions = [];
+        this.isLocationSearching = query.length >= 4;
+        return query.length < 4 ? of([] as LocationSuggestion[]) : timer(400).pipe(
+          switchMap(() => this.locationSvc.searchLocations(query))
+        );
+      }),
+      takeUntil(this.destroyLocationSearch$)
+    ).subscribe(suggestions => {
+      this.locationSuggestions = suggestions;
+      this.isLocationSearching = false;
+    });
+
     // Detectar modo invitado según la URL actual
     this.isGuestMode.set(this.router.url.startsWith('/guest'));
 
@@ -169,6 +188,13 @@ export class CategoriesComponent implements OnInit {
       },
       error: (err) => console.error('Error cargando servicios:', err)
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroyLocationSearch$.next();
+    this.destroyLocationSearch$.complete();
+    this.locationSearch$.complete();
+    if (this.catalogSearchTimeout) clearTimeout(this.catalogSearchTimeout);
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -213,6 +239,7 @@ export class CategoriesComponent implements OnInit {
   toggleLocationSearch(): void {
     this.showLocationSearch = !this.showLocationSearch;
     if (!this.showLocationSearch) {
+      this.locationSearch$.next('');
       this.locationQuery = '';
       this.locationSuggestions = [];
     }
@@ -220,40 +247,13 @@ export class CategoriesComponent implements OnInit {
 
   onLocationInput(): void {
     const query = this.locationQuery.trim();
-    
-    // Limpiar timeout anterior
-    if (this.locationSearchTimeout) {
-      clearTimeout(this.locationSearchTimeout);
-    }
-
-    if (query.length < 2) {
-      this.locationSuggestions = [];
-      this.isLocationSearching = false;
-      return;
-    }
-
-    this.isLocationSearching = true;
-
-    // Debounce de 350ms antes de llamar a la API
-    this.locationSearchTimeout = globalThis.setTimeout(() => {
-      // Llamada a API real de geolocalización (Geoapify)
-      this.locationSvc.searchLocations(query).subscribe({
-        next: (suggestions) => {
-          this.locationSuggestions = suggestions;
-          this.isLocationSearching = false;
-        },
-        error: (err) => {
-          console.error('Error buscando ubicaciones:', err);
-          this.locationSuggestions = [];
-          this.isLocationSearching = false;
-        }
-      });
-    }, 350);
+    this.locationSearch$.next(query);
   }
 
   selectLocation(suggestion: LocationSuggestion): void {
+    this.locationSearch$.next('');
     console.log('📍 Ubicación seleccionada:', suggestion.text, `(${suggestion.lat}, ${suggestion.lon})`);
-    this.selectedLocationName = suggestion.text;
+    this.selectedLocationName = suggestion.place_name || suggestion.text;
     this.showLocationSearch = false;
     this.locationQuery = '';
     this.locationSuggestions = [];
@@ -272,6 +272,7 @@ export class CategoriesComponent implements OnInit {
   mapPickerInitialLng = -70.6693;
 
   openMapPicker(): void {
+    this.locationSearch$.next('');
     console.log('🗺️ Abriendo map picker');
     this.showLocationSearch = false; // Cerrar el dropdown de búsqueda si está abierto
 
@@ -303,7 +304,7 @@ export class CategoriesComponent implements OnInit {
 
   onLocationSelected(suggestion: LocationSuggestion): void {
     console.log('📍 Ubicación seleccionada desde mapa:', suggestion.text, `(${suggestion.lat}, ${suggestion.lon})`);
-    this.selectedLocationName = suggestion.text;
+    this.selectedLocationName = suggestion.place_name || suggestion.text;
     this.locationSvc.setSelectedLocation(suggestion);
     this.showMapPicker.set(false);
   }

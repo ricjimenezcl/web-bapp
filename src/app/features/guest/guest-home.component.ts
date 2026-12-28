@@ -13,8 +13,8 @@ interface GuestCard {
 }
 
 /**
- * Dashboard del invitado: replica la estructura del panel del cliente.
- * Explorar categorías está permitido; el resto de secciones invita a crear una cuenta.
+ * Panel de proveedor invitado: permite explorar el flujo de alta, pero las
+ * secciones que requieren una cuenta abren el registro.
  */
 @Component({
   selector: 'app-guest-home',
@@ -48,9 +48,10 @@ interface GuestCard {
         <header class="page-header">
           <div>
             <p class="eyebrow">Modo invitado</p>
-            <h1>Mi dashboard</h1>
+            <h1>Panel de proveedor</h1>
+            <p class="page-subtitle">Conoce el panel y prepara tu primer servicio antes de crear tu cuenta.</p>
           </div>
-          <button type="button" class="btn-primary" (click)="goTo('/guest/categories')">Nueva búsqueda</button>
+          <button type="button" class="btn-primary" (click)="goTo('/guest/provider-add-service')">Agregar servicio</button>
         </header>
 
         <section class="library-grid" aria-label="Resumen">
@@ -75,8 +76,9 @@ interface GuestCard {
     }
   `,
   styles: [`
-    :host { display: block; min-height: 100vh; background: var(--bapp-bg-base); color: var(--bapp-text-primary); }
-    .guest-shell { display: flex; flex-direction: column; min-height: 100vh; }
+    :host { display: block; min-height: 100%; background: var(--bapp-bg-base); color: var(--bapp-text-primary); }
+    .guest-shell { display: flex; flex-direction: column; min-height: 100%; }
+    .guest-nav { display: none; }
 
     .guest-nav {
       position: sticky; top: 0; z-index: 30;
@@ -121,6 +123,7 @@ interface GuestCard {
       font-size: var(--bapp-text-xs); color: var(--bapp-color-primary); font-weight: var(--bapp-font-bold);
     }
     h1 { margin: 4px 0 0; font-size: var(--bapp-text-3xl); font-weight: var(--bapp-font-bold); line-height: 1.05; }
+    .page-subtitle { margin: 8px 0 0; color: var(--bapp-text-secondary); font-size: var(--bapp-text-sm); line-height: 1.5; }
 
     .library-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
     .lib-card {
@@ -165,32 +168,39 @@ export class GuestHomeComponent {
 
   readonly cards: GuestCard[] = [
     {
-      title: 'Búsqueda de servicios',
-      description: 'Explora categorías y encuentra profesionales cerca de ti sin necesidad de registrarte.',
-      cta: 'Buscar ahora',
-      icon: 'mdi:magnify',
-      route: '/guest/categories',
+      title: 'Agregar un servicio',
+      description: 'Completa el formulario y conoce cómo publicar tu servicio. Para guardarlo necesitarás crear una cuenta.',
+      cta: 'Comenzar',
+      icon: 'mdi:briefcase-plus-outline',
+      route: '/guest/provider-add-service',
     },
     {
-      title: 'Mensajes',
-      description: 'Conversa con los profesionales y recibe respuestas en un solo lugar.',
-      cta: 'Ver mensajes',
-      icon: 'mdi:chat-outline',
+      title: 'Mis servicios',
+      description: 'Administra tus publicaciones y su disponibilidad desde tu cuenta de proveedor.',
+      cta: 'Crear cuenta para continuar',
+      icon: 'mdi:briefcase-outline',
       route: null,
     },
     {
       title: 'Reservas',
-      description: 'Agenda y gestiona tus servicios contratados.',
-      cta: 'Ver agenda',
+      description: 'Revisa solicitudes y organiza las reservas de tus clientes.',
+      cta: 'Crear cuenta para continuar',
       icon: 'mdi:calendar-outline',
       route: null,
     },
     {
-      title: 'Plan',
-      description: 'Con una cuenta gratuita accedes a los datos de contacto y a más búsquedas.',
-      cta: 'Crear cuenta gratis',
-      icon: 'mdi:star',
+      title: 'Mensajes y perfil',
+      description: 'Mantén tus conversaciones y datos de proveedor en un mismo lugar.',
+      cta: 'Crear cuenta para continuar',
+      icon: 'mdi:account-outline',
       route: null,
+    },
+    {
+      title: 'Conocer Bappsearch',
+      description: 'Revisa cómo funciona la plataforma para proveedores.',
+      cta: 'Ver información',
+      icon: 'mdi:information-outline',
+      route: '/guest/provider',
     },
   ];
 

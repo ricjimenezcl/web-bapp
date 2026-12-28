@@ -3,7 +3,7 @@
 
   <!-- ══ TOPBAR ════════════════════════════════════════════════════ -->
   <header class="as-topbar">
-    <a routerLink="/provider/tabs/my-services" class="as-back-btn" aria-label="Volver">
+    <a [routerLink]="isGuestMode() ? '/guest/provider-dashboard' : '/provider/tabs/my-services'" class="as-back-btn" aria-label="Volver">
       <app-iconify-icon icon="mdi:arrow-left"></app-iconify-icon>
     </a>
     <div class="as-topbar-meta">
@@ -16,7 +16,7 @@
   <div class="as-body">
 
     <!-- ── IDENTITY GATE ────────────────────────────────────────── -->
-    @if (!identityCheckDone()) {
+    @if (!isGuestMode() && !identityCheckDone()) {
       <div class="as-gate">
         <div class="as-gate-icon">
           <span class="as-spinner"></span>
@@ -27,7 +27,7 @@
     }
 
     <!-- ── IDENTITY GATE ────────────────────────────────────────── -->
-    @else if (showIdentityGate()) {
+    @else if (!isGuestMode() && showIdentityGate()) {
       <div class="as-gate">
         <div class="as-gate-icon">
           <app-iconify-icon icon="mdi:shield-check"></app-iconify-icon>
@@ -44,7 +44,7 @@
     }
 
     <!-- ── PAYMENT GATE ─────────────────────────────────────────── -->
-    @else if (showPaymentGate()) {
+    @else if (!isGuestMode() && showPaymentGate()) {
       <div class="as-gate">
         <div class="as-gate-icon">
           <app-iconify-icon icon="mdi:star"></app-iconify-icon>
@@ -264,7 +264,7 @@
               @if (showSuggestions() && addressSuggestions().length > 0) {
                 <div class="as-suggestions">
                   @for (sug of addressSuggestions(); track sug.id) {
-                    <button type="button" class="as-suggestion-item" (mousedown)="selectSuggestion(sug)">
+                    <button type="button" class="as-suggestion-item" (mousedown)="$event.preventDefault()" (click)="selectSuggestion(sug)">
                       <ion-icon [name]="sug.icon" class="as-suggestion-icon"></ion-icon>
                       <div class="as-suggestion-text">
                         <span class="as-suggestion-main">{{ sug.displayText }}</span>
@@ -413,6 +413,11 @@
 
 </div><!-- /as-frame -->
 </div><!-- /as-host -->
+
+
+@if (guestRegisterModalOpen()) {
+  <app-guest-register-modal (closed)="guestRegisterModalOpen.set(false)" />
+}
 
 @if (showMapPicker()) {
   <app-map-picker

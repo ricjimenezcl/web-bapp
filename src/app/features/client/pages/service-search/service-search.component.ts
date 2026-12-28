@@ -29,6 +29,7 @@ import { PlatformI18nService } from '../../../../core/services/platform-i18n.ser
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ServiceSearchComponent implements OnInit {
+  readonly defaultAvatarUrl = DEFAULT_AVATAR_URL;
   private readonly fb           = inject(FormBuilder);
   private readonly providerSvc  = inject(ProviderService);
   private readonly categorySvc  = inject(CategoryService);
@@ -71,6 +72,13 @@ export class ServiceSearchComponent implements OnInit {
 
   /** service_id dominante de la búsqueda actual (primero de la lista) */
   readonly currentServiceId = computed(() => this.serviceIds()[0] ?? 0);
+
+  get activeLocationLabel(): string {
+    if (this.serviceIds().length === 0) return 'Sin zona de búsqueda';
+    return this.searchState.filters().location_name
+      || this.locationSvc.getSelectedLocation()?.name
+      || 'Ubicación actual o predeterminada';
+  }
 
   /**
    * Proveedores con flag `locked` calculado según reglas de negocio:
@@ -150,8 +158,12 @@ export class ServiceSearchComponent implements OnInit {
       const savedFilters = this.searchState.filters();
       const savedIds = [...(savedFilters.service_ids || [])].sort((a, b) => a - b);
       const newIds   = [...ids].sort((a, b) => a - b);
+      const selectedLocation = this.locationSvc.getSelectedLocation();
+      const sameLocation = selectedLocation
+        ? savedFilters.latitude === selectedLocation.lat && savedFilters.longitude === selectedLocation.lon
+        : !savedFilters.location_name;
       const hasMatchingState = this.searchState.hasSearched() &&
-                               JSON.stringify(savedIds) === JSON.stringify(newIds);
+                               JSON.stringify(savedIds) === JSON.stringify(newIds) && sameLocation;
 
       if (!hasMatchingState) {
         this.searchByServiceIds(ids);
@@ -283,7 +295,8 @@ export class ServiceSearchComponent implements OnInit {
         this.searchState.setFilters({
           service_ids: serviceIds,
           service_names: this.serviceNames(),
-          latitude: lat, longitude: lng, radius
+          latitude: lat, longitude: lng, radius,
+          location_name: this.locationSvc.getSelectedLocation()?.name
         });
         this.loading.set(false);
       },

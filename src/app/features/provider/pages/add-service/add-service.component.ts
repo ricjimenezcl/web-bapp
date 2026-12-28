@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators, FormArray, FormGroup } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
-import { Subject, debounceTime, distinctUntilChanged, switchMap, of, catchError, firstValueFrom } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, switchMap, of, catchError, firstValueFrom, timer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ProviderService } from '../../../../core/services/provider.service';
 import { CategoryService } from '../../../../core/services/category.service';
@@ -21,6 +21,7 @@ import { environment } from '../../../../../environments/environment';
 import { ServiceEntitlementService, ServiceLimitEvaluation, ServiceLimitProductType } from '../../../../core/services/service-entitlement.service';
 import { MapPickerComponent } from '../../../../shared/components/map-picker/map-picker.component';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
+import { GuestRegisterModalComponent } from '../../../../shared/components/guest-register-modal/guest-register-modal.component';
 
 const DAY_NAMES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const MAX_PORTFOLIO_IMAGES = 5;
@@ -34,7 +35,7 @@ interface PortfolioImage {
 @Component({
   selector: 'app-add-service',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, MapPickerComponent, IconifyIconComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, MapPickerComponent, IconifyIconComponent, GuestRegisterModalComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './add-service.component.html',
   styleUrl: './add-service.component.scss',
@@ -68,6 +69,8 @@ export class AddServiceComponent implements OnInit, OnDestroy {
   error             = signal('');
   success           = signal(false);
   showPaymentGate   = signal(false);
+  isGuestMode       = signal(false);
+  guestRegisterModalOpen = signal(false);
   paymentGateMessage = signal('Ya tienes 2 servicios en el plan gratuito. Para agregar más servicios necesitas activar un plan.');
   paymentGateProductType = signal<ServiceLimitProductType>('PROVIDER_PLAN_MONTHLY');
   showIdentityGate  = signal(false);
@@ -111,11 +114,15 @@ export class AddServiceComponent implements OnInit, OnDestroy {
   get f() { return this.form.controls; }
 
   ngOnInit(): void {
-    this.checkIdentityStatus();
+    this.isGuestMode.set(!this.auth.isAuthenticated());
 
-    // Pre-check temprano para mostrar el paywall antes de completar el formulario.
-    // El backend se mantiene como fuente de verdad vía respuesta 402 al crear.
-    this.evaluateServiceLimitGate();
+    if (!this.isGuestMode()) {
+      this.checkIdentityStatus();
+
+      // Pre-check temprano para mostrar el paywall antes de completar el formulario.
+      // El backend se mantiene como fuente de verdad vía respuesta 402 al crear.
+      this.evaluateServiceLimitGate();
+    }
 
     // Load main categories
     this.categorySvc.getMainCategories().pipe(takeUntil(this.destroy$)).subscribe({
@@ -126,17 +133,21 @@ export class AddServiceComponent implements OnInit, OnDestroy {
     // Autocomplete: usa valueChanges del control para que el stream NUNCA muera.
     // catchError dentro del switchMap aísla errores por request sin matar la cadena.
     this.form.get('address')!.valueChanges.pipe(
-      debounceTime(350),
       distinctUntilChanged(),
       switchMap(query => {
-        if (!query || query.length < 3) {
+        this.selectedLat = null;
+        this.selectedLng = null;
+        this.addressSuggestions.set([]);
+        this.showSuggestions.set(false);
+        if (!query || query.trim().length < 4) {
           this.addressSuggestions.set([]);
           this.showSuggestions.set(false);
           this.searchingAddress.set(false);
           return of([] as AddressSuggestion[]);
         }
         this.searchingAddress.set(true);
-        return this.geoapify.autocompleteAddress(query).pipe(
+        return timer(400).pipe(
+          switchMap(() => this.geoapify.autocompleteAddress(query)),
           catchError(() => {
             this.searchingAddress.set(false);
             return of([] as AddressSuggestion[]);
@@ -209,7 +220,7 @@ export class AddServiceComponent implements OnInit, OnDestroy {
   }
 
   selectSuggestion(sug: AddressSuggestion): void {
-    this.form.get('address')?.setValue(sug.formatted);
+    this.form.get('address')?.setValue(sug.formatted, { emitEvent: false });
     this.selectedLat = sug.lat;
     this.selectedLng = sug.lon;
     this.addressSuggestions.set([]);
@@ -252,7 +263,7 @@ export class AddServiceComponent implements OnInit, OnDestroy {
   }
 
   onLocationSelected(suggestion: LocationSuggestion): void {
-    this.form.get('address')?.setValue(suggestion.text);
+    this.form.get('address')?.setValue(suggestion.text, { emitEvent: false });
     this.selectedLat = suggestion.lat;
     this.selectedLng = suggestion.lon;
     this.addressSuggestions.set([]);
@@ -303,17 +314,17 @@ export class AddServiceComponent implements OnInit, OnDestroy {
   }
 
   async submit(): Promise<void> {
-    if (!this.identityCheckDone()) {
+    if (!this.isGuestMode() && !this.identityCheckDone()) {
       this.error.set('Estamos validando tu identidad. Intenta nuevamente en unos segundos.');
       return;
     }
 
-    if (this.showIdentityGate()) {
+    if (!this.isGuestMode() && this.showIdentityGate()) {
       this.error.set('No puedes agregar servicios hasta verificar tu identidad.');
       return;
     }
 
-    if (this.showPaymentGate()) {
+    if (!this.isGuestMode() && this.showPaymentGate()) {
       this.error.set(this.paymentGateMessage());
       return;
     }
@@ -333,6 +344,11 @@ export class AddServiceComponent implements OnInit, OnDestroy {
         `Antes de guardar, completa: ${missingFields.join(', ')}.`,
         'Faltan datos por completar'
       );
+      return;
+    }
+
+    if (this.isGuestMode()) {
+      this.guestRegisterModalOpen.set(true);
       return;
     }
 
@@ -476,6 +492,11 @@ export class AddServiceComponent implements OnInit, OnDestroy {
   }
 
   async cancel(): Promise<void> {
+        if (this.isGuestMode()) {
+          this.router.navigate(['/guest/provider-dashboard']);
+          return;
+        }
+
     const confirmed = await this.modal.confirm(
       '¿Deseas cancelar y volver atrás? Los cambios no guardados se perderán.',
       'Cancelar creación',

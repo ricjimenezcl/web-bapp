@@ -2,7 +2,7 @@ import { Component, inject, signal, OnInit, OnDestroy, CUSTOM_ELEMENTS_SCHEMA } 
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormArray, FormGroup } from '@angular/forms';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
-import { Subject, debounceTime, distinctUntilChanged, switchMap, of, catchError, firstValueFrom } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, switchMap, of, catchError, firstValueFrom, timer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ProviderService } from '../../../../core/services/provider.service';
 import { GeoapifyService, AddressSuggestion } from '../../../../core/services/geoapify.service';
@@ -106,20 +106,21 @@ export class EditServiceComponent implements OnInit, OnDestroy {
     // Usa valueChanges para que el stream nunca muera aunque falle un request HTTP.
     // catchError dentro del switchMap aísla errores por request sin matar la cadena.
     this.form.get('address')!.valueChanges.pipe(
-      debounceTime(350),
       distinctUntilChanged(),
       switchMap(query => {
-        if (!query || query.length < 3) {
+        this.selectedLat = null;
+        this.selectedLng = null;
+        this.addressSuggestions.set([]);
+        this.showSuggestions.set(false);
+        if (!query || query.trim().length < 4) {
           this.addressSuggestions.set([]);
           this.showSuggestions.set(false);
           this.searchingAddress.set(false);
           return of([] as AddressSuggestion[]);
         }
-        // User is typing manually — clear previously selected coords
-        this.selectedLat = null;
-        this.selectedLng = null;
         this.searchingAddress.set(true);
-        return this.geoapify.autocompleteAddress(query).pipe(
+        return timer(400).pipe(
+          switchMap(() => this.geoapify.autocompleteAddress(query)),
           catchError(() => {
             this.searchingAddress.set(false);
             return of([] as AddressSuggestion[]);
@@ -151,7 +152,7 @@ export class EditServiceComponent implements OnInit, OnDestroy {
           phone:         svc.phone,
           hourly_rate:   svc.hourly_rate ?? null,
           is_available:  svc.is_available,
-        });
+        }, { emitEvent: false });
         // Pre-fill lat/lng if available
         if (svc.latitude) this.selectedLat = svc.latitude;
         if (svc.longitude) this.selectedLng = svc.longitude;
@@ -207,7 +208,7 @@ export class EditServiceComponent implements OnInit, OnDestroy {
   }
 
   selectSuggestion(sug: AddressSuggestion): void {
-    this.form.get('address')?.setValue(sug.formatted);
+    this.form.get('address')?.setValue(sug.formatted, { emitEvent: false });
     this.selectedLat = sug.lat;
     this.selectedLng = sug.lon;
     this.addressSuggestions.set([]);

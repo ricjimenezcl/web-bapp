@@ -238,6 +238,14 @@ export const routes: Routes = [
         loadComponent: () => import('./features/provider-landing/provider-landing.component').then(m => m.ProviderLandingComponent)
       },
       {
+        path: 'provider-dashboard',
+        loadComponent: () => import('./features/guest/guest-home.component').then(m => m.GuestHomeComponent)
+      },
+      {
+        path: 'provider-add-service',
+        loadComponent: () => import('./features/provider/pages/add-service/add-service.component').then(m => m.AddServiceComponent)
+      },
+      {
         path: 'provider-info/:id',
         loadComponent: () => import('./features/client/pages/provider-info/provider-info.component').then(m => m.ProviderInfoComponent)
       },

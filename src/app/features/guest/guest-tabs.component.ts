@@ -55,6 +55,9 @@ import { GuestRegisterModalComponent } from '../../shared/components/guest-regis
               <button type="button" class="guest-nav__link" (click)="goToProviderLanding()">
                 <app-iconify-icon icon="mdi:home" aria-hidden="true"></app-iconify-icon><span>{{ 'nav.home' | t }}</span>
               </button>
+              <button type="button" class="guest-nav__link" (click)="goToProviderDashboard()">
+                <app-iconify-icon icon="mdi:view-dashboard-outline" aria-hidden="true"></app-iconify-icon><span>Panel</span>
+              </button>
               <button type="button" class="guest-nav__link" (click)="requireAccount('Mis servicios')">
                 <app-iconify-icon icon="mdi:briefcase-outline" aria-hidden="true"></app-iconify-icon><span>{{ 'nav.services' | t }}</span>
               </button>
@@ -94,6 +97,7 @@ import { GuestRegisterModalComponent } from '../../shared/components/guest-regis
             <button type="button" (click)="requireAccount('Perfil'); closeSidebar()"><app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>Perfil</button>
           } @else {
             <button type="button" (click)="goToProviderLanding(); closeSidebar()"><app-iconify-icon icon="mdi:home"></app-iconify-icon>Inicio</button>
+            <button type="button" (click)="goToProviderDashboard(); closeSidebar()"><app-iconify-icon icon="mdi:view-dashboard-outline"></app-iconify-icon>Panel</button>
             <button type="button" (click)="requireAccount('Mis servicios'); closeSidebar()"><app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon>Mis servicios</button>
             <button type="button" (click)="requireAccount('Reservas'); closeSidebar()"><app-iconify-icon icon="mdi:calendar-star"></app-iconify-icon>Reservas</button>
             <button type="button" (click)="requireAccount('Mensajes'); closeSidebar()"><app-iconify-icon icon="mdi:chat-outline"></app-iconify-icon>Mensajes</button>
@@ -133,16 +137,23 @@ export class GuestTabsComponent {
   readonly showModal = signal(false);
   readonly sidebarOpen = signal(false);
 
-  clientMode = signal(this.router.url.startsWith('/guest/provider') === false);
+  clientMode = signal(!this.isProviderModeUrl(this.router.url));
 
   constructor() {
-    this.clientMode.set(!this.router.url.startsWith('/guest/provider'));
+    this.clientMode.set(!this.isProviderModeUrl(this.router.url));
     if (!this.clientMode()) localStorage.setItem('bapp_user_role', 'provider');
     this.router.events.subscribe(() => {
-      const providerMode = this.router.url.startsWith('/guest/provider');
+      const providerMode = this.isProviderModeUrl(this.router.url);
       this.clientMode.set(!providerMode);
       if (providerMode) localStorage.setItem('bapp_user_role', 'provider');
     });
+  }
+
+  private isProviderModeUrl(url: string): boolean {
+    return url === '/guest/provider'
+      || url.startsWith('/guest/provider/')
+      || url.startsWith('/guest/provider-dashboard')
+      || url.startsWith('/guest/provider-add-service');
   }
 
   toggleSidebar(): void { this.sidebarOpen.update(v => !v); }
@@ -151,6 +162,7 @@ export class GuestTabsComponent {
   goToCategories(): void { this.router.navigate(['/guest/categories']); }
   goToProviders(): void { this.router.navigate(['/guest/service-search']); }
   goToProviderLanding(): void { this.router.navigate(['/guest/provider']); }
+  goToProviderDashboard(): void { this.router.navigate(['/guest/provider-dashboard']); }
   goToLogin(): void { this.router.navigate(['/auth/login'], { queryParams: { tab: 'login' } }); }
   goToRegister(): void { this.router.navigate(['/auth/login'], { queryParams: { tab: 'register' } }); }
 }

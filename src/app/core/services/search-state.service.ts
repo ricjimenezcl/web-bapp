@@ -8,6 +8,7 @@ export interface SearchFilters {
   query?: string;
   latitude?: number;
   longitude?: number;
+  location_name?: string;
   radius?: number;
 }
 

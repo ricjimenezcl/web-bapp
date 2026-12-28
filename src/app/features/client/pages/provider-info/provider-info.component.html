@@ -58,7 +58,7 @@
                   {{ services()[0].service_category!.name }}
                 </span>
               }
-              @if (providerAddress && providerAddress !== 'No disponible') {
+              @if (!isGuestMode && providerAddress && providerAddress !== 'No disponible') {
                 <span class="pi-tagline-item">
                   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -117,9 +117,9 @@
             <app-iconify-icon icon="mdi:star" style="font-size:14px;flex-shrink:0" aria-hidden="true"></app-iconify-icon>
             <span class="ref-segment-label">Reseñas</span>
           </button>
-          <button *ngIf="!isGuestMode" class="ref-segment-btn"
+            <button class="ref-segment-btn"
                   [class.active]="activeTab() === 'contact'"
-                  (click)="activeTab.set('contact')" type="button">
+              (click)="isGuestMode ? showGuestRegisterModal.set(true) : activeTab.set('contact')" type="button">
             <app-iconify-icon icon="mdi:phone-outline" style="font-size:14px;flex-shrink:0" aria-hidden="true"></app-iconify-icon>
             <span class="ref-segment-label">Contacto</span>
           </button>
@@ -213,7 +213,7 @@
                     @if (svc.description) {
                       <p class="pi-svc-desc">{{ svc.description }}</p>
                     }
-                    @if (svc.address) {
+                    @if (!isGuestMode && svc.address) {
                       <div class="pi-svc-meta">
                         <span class="pi-svc-address">
                           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -278,7 +278,7 @@
         }
 
         <!-- TAB: Contacto -->
-        @if (activeTab() === 'contact') {
+        @if (!isGuestMode && activeTab() === 'contact') {
           <div class="pi-tab-content">
             <span class="pi-section-title">Información de contacto</span>
 
@@ -350,7 +350,6 @@
       </main>
 
       <!-- ══ COLUMNA DERECHA: sticky booking card ════════════ -->
-      @if (!isGuestMode) {
       <div class="pi-sticky-wrapper">
 
         <aside class="pi-booking-card">
@@ -396,7 +395,7 @@
             </div>
           }
 
-          @if (contactLimit.remaining(currentServiceId) < contactLimit.FREE_LIMIT) {
+          @if (!isGuestMode && contactLimit.remaining(currentServiceId) < contactLimit.FREE_LIMIT) {
             <p class="pi-contact-limit"
                [class.pi-contact-limit--danger]="contactLimit.remaining(currentServiceId) === 0">
               @if (contactLimit.remaining(currentServiceId) === 0) {
@@ -408,6 +407,7 @@
           }
         </aside>
 
+        @if (!isGuestMode) {
         <!-- ══ BOTÓN DENUNCIAR PERFIL ══ -->
         <div class="pi-report-section">
           <button class="pi-btn-report" (click)="reportProvider()" type="button">
@@ -432,10 +432,9 @@
             Los perfiles son monitoreados continuamente.
           </p>
         </div>
+        }
 
       </div>
-
-    }
 
     </div>
 

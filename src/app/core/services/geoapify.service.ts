@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map, of } from 'rxjs';
+import { Observable, catchError, map, of, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 // Formato que devuelve GET /api/v1/providers/geocoding/search (Nominatim/Mapbox)
@@ -52,7 +52,8 @@ export class GeoapifyService {
    * Usa GET /api/v1/providers/geocoding/search (Nominatim + caché Redis 7 días).
    */
   autocompleteAddress(query: string): Observable<AddressSuggestion[]> {
-    if (!query || query.length < 3) {
+    query = query?.trim();
+    if (!query || query.length < 4) {
       return of([]);
     }
 
@@ -66,17 +67,35 @@ export class GeoapifyService {
     return this.http.get<NominatimResponse>(url, {
       params: { q: query, country: 'cl' }
     }).pipe(
-      map(response => {
-        const results = this.transformNominatimResults(response.results || []);
-
-        this.autocompleteCache.set(cacheKey, { data: results, timestamp: Date.now() });
-        if (this.autocompleteCache.size > this.MAX_CACHE_SIZE) {
-          const firstKey = this.autocompleteCache.keys().next().value!;
-          this.autocompleteCache.delete(firstKey);
+      map(response => this.transformNominatimResults(response.results || [])),
+      catchError(() => of([] as AddressSuggestion[])),
+      switchMap(results => results.length ? of(results) : this.searchApproximate(query)),
+      map(results => {
+        if (results.length) {
+          this.autocompleteCache.set(cacheKey, { data: results, timestamp: Date.now() });
+          if (this.autocompleteCache.size > this.MAX_CACHE_SIZE) {
+            this.autocompleteCache.delete(this.autocompleteCache.keys().next().value!);
+          }
         }
-
         return results;
-      })
+      }),
+    );
+  }
+
+  private searchApproximate(query: string): Observable<AddressSuggestion[]> {
+    const text = query.replace(/\s+\d+\s*$/, '').trim() || query;
+    return this.http.get<any>('https://photon.komoot.io/api/', {
+      params: { q: text, limit: '8', bbox: '-76,-56,-66,-17' }
+    }).pipe(
+      map(response => (response?.features ?? []).map((feature: any, index: number) => {
+        const p = feature.properties ?? {};
+        const main = [p.street || p.name, p.housenumber].filter(Boolean).join(' ');
+        const context = [...new Set([p.district, p.city, p.state, p.country].filter(Boolean))].join(', ');
+        const formatted = [main, context].filter(Boolean).join(', ');
+        const [lon, lat] = feature.geometry?.coordinates ?? [];
+        return { id: String(index), formatted, displayText: main || formatted, context, lat, lon, icon: 'location-outline' };
+      }).filter((item: AddressSuggestion) => item.formatted && Number.isFinite(item.lat) && Number.isFinite(item.lon))),
+      catchError(() => of([] as AddressSuggestion[]))
     );
   }
 

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of, shareReplay } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { GeoapifyService } from './geoapify.service';
 
 export interface LocationSuggestion {
   text: string;
@@ -16,6 +17,7 @@ export interface LocationSuggestion {
 })
 export class LocationService {
   private readonly http = inject(HttpClient);
+  private readonly geoapify = inject(GeoapifyService);
   
   // ✅ Cache para reducir requests
   private readonly searchCache = new Map<string, {
@@ -42,47 +44,12 @@ export class LocationService {
    * ✅ Con cache para reducir requests
    */
   searchLocations(query: string): Observable<LocationSuggestion[]> {
-    if (!query || query.trim().length < 2) {
-      return of([]);
-    }
-
-    // ✅ Cache check
-    const cacheKey = query.toLowerCase().trim();
-    const cached = this.searchCache.get(cacheKey);
-    if (cached && Date.now() - cached.timestamp < this.SEARCH_CACHE_TTL) {
-      console.log('[Cache HIT] Search:', cacheKey);
-      return of(cached.data);
-    }
-
-    // Usa GET /api/v1/providers/geocoding/search (Nominatim + caché Redis 7 días)
-    const url = `${environment.apiUrl}/providers/geocoding/search`;
-
-    return this.http.get<any>(url, {
-      params: { q: query, country: 'cl' }
-    }).pipe(
-      map(response => {
-        const raw: any[] = response.results ?? [];
-        if (raw.length === 0) return [];
-
-        const results: LocationSuggestion[] = raw.map(r => ({
-          text:       r.text || r.place_name.split(',')[0].trim(),
-          place_name: r.place_name,
-          lat:        r.center[1],
-          lon:        r.center[0],
-        }));
-
-        this.searchCache.set(cacheKey, { data: results, timestamp: Date.now() });
-
-        if (this.searchCache.size > this.MAX_CACHE_SIZE) {
-          const firstKey = this.searchCache.keys().next().value;
-          this.searchCache.delete(firstKey);
-        }
-
-        return results;
-      }),
-      catchError(() => of(this.getMockLocations(query))),
-      shareReplay(1)
-    );
+    return this.geoapify.autocompleteAddress(query).pipe(map(results => results.map(result => ({
+      text: result.displayText,
+      place_name: result.formatted,
+      lat: result.lat,
+      lon: result.lon,
+    }))));
   }
 
   /**
@@ -101,7 +68,7 @@ export class LocationService {
     this.selectedLocation = {
       lat: location.lat,
       lon: location.lon,
-      name: location.text
+      name: location.place_name || location.text
     };
     console.log('🌍 Ubicación guardada en servicio:', this.selectedLocation);
   }
@@ -203,9 +170,13 @@ export class LocationService {
       }
     }).pipe(
       map(response => {
-        let cityName = 'Ubicación actual';
+        let cityName = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
         if (response.features && response.features.length > 0) {
-          cityName = this.extractCityName(response.features[0]);
+          const props = response.features[0].properties ?? {};
+          const street = [props.street, props.housenumber].filter(Boolean).join(' ');
+          const parts = [street, props.suburb || props.district, props.city || props.town || props.village]
+            .filter((part: unknown): part is string => typeof part === 'string' && part.trim().length > 0);
+          cityName = [...new Set(parts)].join(', ') || props.formatted || this.extractCityName(response.features[0]) || cityName;
         }
         
         // ✅ Guardar en cache
@@ -222,7 +193,7 @@ export class LocationService {
         
         return cityName;
       }),
-      catchError(() => of('Ubicación actual')),
+      catchError(() => of(`${lat.toFixed(4)}, ${lon.toFixed(4)}`)),
       shareReplay(1)
     );
   }

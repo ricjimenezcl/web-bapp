@@ -61,13 +61,7 @@
           </svg>
           <div class="loc-text">
             <p>{{ 'search.activeSearchArea' | t }}</p>
-            <h4>
-              @if (serviceNames().length > 0) {
-                {{ serviceNames()[0].name }}{{ serviceNames().length > 1 ? ' +' + (serviceNames().length - 1) : '' }}
-              } @else {
-                {{ 'search.allServices' | t }}
-              }
-            </h4>
+            <h4>{{ activeLocationLabel }}</h4>
           </div>
         </div>
         <app-iconify-icon icon="mdi:chevron-right" class="loc-arrow" aria-hidden="true"></app-iconify-icon>
@@ -214,24 +208,20 @@
             <!-- Main: avatar + info -->
             <div class="card-main">
 
-              @if (provider.avatar) {
-                <div class="provider-avatar-wrap">
-                  <img class="card-img"
-                       [src]="provider.avatar"
-                       [alt]="provider.business_name || provider.full_name"
-                       loading="lazy"
-                       decoding="async"
-                       (error)="onImageError($event)" />
-                  <div class="card-img card-img--fallback" style="display: none;">
-                    <app-iconify-icon icon="mdi:account-outline" style="font-size:24px" aria-hidden="true"></app-iconify-icon>
-                  </div>
-                  <div class="online-dot"></div>
-                </div>
-              } @else {
-                <div class="card-img card-img--fallback">
+              <div class="provider-avatar-wrap">
+                <img class="card-img"
+                     [src]="provider.avatar?.trim() ? provider.avatar : defaultAvatarUrl"
+                     [alt]="provider.business_name || provider.full_name"
+                     loading="lazy"
+                     decoding="async"
+                     (error)="onImageError($event)" />
+                <div class="card-img card-img--fallback" style="display: none;">
                   <app-iconify-icon icon="mdi:account-outline" style="font-size:24px" aria-hidden="true"></app-iconify-icon>
                 </div>
-              }
+                @if (provider.avatar?.trim()) {
+                  <div class="online-dot"></div>
+                }
+              </div>
 
               <div class="card-info">
 

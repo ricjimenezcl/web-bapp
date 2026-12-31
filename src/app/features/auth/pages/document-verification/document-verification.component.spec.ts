@@ -1,5 +1,12 @@
 import { calculateDocumentCaptureRect } from './document-verification.component';
 import { analyzeDocumentImageQuality, findMatchingRunInBackRows, hasRequiredFrontIdFields } from '../../../../core/services/document-upload.service';
+import { HttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth.service';
+import { StorageService } from '../../../../core/services/storage.service';
+import { DocumentUploadService } from '../../../../core/services/document-upload.service';
+import { DocumentVerificationComponent } from './document-verification.component';
 
 function createSyntheticDocumentImage({ width, height, background, textDarkness }: { width: number; height: number; background: number; textDarkness: number; }) {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -161,5 +168,29 @@ describe('analyzeDocumentImageQuality', () => {
     const missingFields = hasRequiredFrontIdFields(frontText);
 
     expect(missingFields).toEqual([]);
+  });
+});
+
+describe('DocumentVerificationComponent temporary pause', () => {
+  it('shows the pause notice and does not request provider data', async () => {
+    const http = { get: jasmine.createSpy('get') };
+    await TestBed.configureTestingModule({
+      imports: [DocumentVerificationComponent],
+      providers: [
+        { provide: HttpClient, useValue: http },
+        { provide: AuthService, useValue: {} },
+        { provide: StorageService, useValue: { user: () => null } },
+        { provide: Router, useValue: { navigate: jasmine.createSpy('navigate') } },
+        { provide: DocumentUploadService, useValue: {} },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(DocumentVerificationComponent);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.identityVerificationAvailable).toBeFalse();
+    expect(http.get).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain('Verificación temporalmente no disponible');
+    expect(fixture.nativeElement.textContent).not.toContain('Subir documentos');
   });
 });

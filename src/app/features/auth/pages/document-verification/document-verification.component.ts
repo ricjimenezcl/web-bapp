@@ -1,6 +1,6 @@
 import { Component, inject, signal, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -10,6 +10,11 @@ import { Subject, firstValueFrom } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { normalizeChileanRUTForBackend } from '../../../../shared/utils/form-formatters';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
+import {
+  IDENTITY_VERIFICATION_PAUSED_MESSAGE,
+  isIdentityVerificationPausedError,
+  isIdentityVerificationPausedMessage,
+} from '../../../../core/services/identity-verification-status';
 
 export interface DocumentCaptureRectInput {
   canvasWidth: number;
@@ -96,7 +101,7 @@ interface VerificationState {
 @Component({
   selector: 'app-document-verification',
   standalone: true,
-  imports: [CommonModule, RouterLink, IconifyIconComponent],
+  imports: [CommonModule, IconifyIconComponent],
   templateUrl: './document-verification.component.html',
 })
 export class DocumentVerificationComponent implements OnInit, OnDestroy {
@@ -110,6 +115,7 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   private router  = inject(Router);
   private uploadService = inject(DocumentUploadService);
   private readonly api = environment.apiUrl;
+  readonly identityVerificationAvailable = false;
   private readonly destroy$ = new Subject<void>();
   private statusCheckTimeout: any;
 
@@ -184,6 +190,8 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   selfieFallbackTried = false;
 
   ngOnInit(): void {
+    if (!this.identityVerificationAvailable) return;
+
     this.updateSelfieOvalSize();
     window.addEventListener('resize', this.updateSelfieOvalSize.bind(this));
 
@@ -237,6 +245,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   }
 
   async startCamera(type: 'selfie' | 'documentFront' | 'documentBack') {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
+
     if (type === 'documentFront' && !this.canCaptureFrontDocument()) {
       this.error.set('Primero debes tomar y subir la selfie para continuar con el frente de la cédula.');
       return;
@@ -286,7 +299,7 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
         }
       }, 100);
     } catch (err: any) {
-      console.error('Error accessing camera:', err);
+      console.error('Error accessing identity camera.', { errorType: err?.name ?? 'unknown' });
       this.error.set('No se pudo acceder a la cámara. Por favor verifica los permisos.');
       this.isCameraActive.set(false);
     }
@@ -713,6 +726,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   }
 
   capturePhoto() {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
+
     if (!this.videoElement || !this.canvasElement) return;
 
     const video = this.videoElement.nativeElement;
@@ -734,24 +752,7 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
         const documentCanvas = this.cropToDocumentGuideRegion(canvas);
         croppedCanvas = documentCanvas || canvas;
 
-        const preferredFace = this.pickLargestLeftFaceForDocument(canvas);
-        if (preferredFace) {
-          console.log('[DOC][front] Rostro preferido para la cédula:', {
-            area: preferredFace.area,
-            centerX: preferredFace.centerX,
-            centerY: preferredFace.centerY,
-            left: preferredFace.minX,
-            width: preferredFace.width,
-            height: preferredFace.height,
-          });
-        } else {
-          console.warn('[DOC][front] No se detectó un rostro válido en la cédula frontal.');
-        }
-
-        console.log('[OCR][capture] Captura documental recortada al marco guía', {
-          source: { width: canvas.width, height: canvas.height },
-          result: { width: croppedCanvas.width, height: croppedCanvas.height }
-        });
+        this.pickLargestLeftFaceForDocument(canvas);
       }
 
       // Verificación básica de calidad para documentos
@@ -848,12 +849,6 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
           cropCanvas.height
         );
       }
-
-      console.log('[OCR][capture] Documento recortado usando guía visible', {
-        guideRect: { left: guideRect.left, top: guideRect.top, width: guideRect.width, height: guideRect.height },
-        source: rect,
-        video: { width: video.videoWidth, height: video.videoHeight },
-      });
 
       return cropCanvas;
     }
@@ -1117,6 +1112,10 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   }
 
   onDocumentSelect(event: Event): void {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
     this.docFrontFile = file;
@@ -1126,6 +1125,10 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   }
 
   onSelfieSelect(event: Event): void {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
     const file = (event.target as HTMLInputElement).files?.[0];
     if (!file) return;
     this.selfieFile = file;
@@ -1138,6 +1141,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
    * Upload selfie with validation
    */
   async uploadSelfie(): Promise<void> {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
+
     if (!this.selfieFile) {
       this.error.set('Primero captura tu selfie.');
       return;
@@ -1152,9 +1160,13 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
       );
       
       this.state.selfieDocumentId = result.id;
-      console.log('✅ Selfie subida con éxito:', result.id);
     } catch (err: any) {
-      console.error('Selfie upload failed:', err);
+      if (isIdentityVerificationPausedError(err)) {
+        this.showIdentityVerificationPaused();
+        return;
+      }
+
+      console.error('Selfie upload failed.', { status: err?.status ?? 'unknown' });
 
       // Caso clave: backend exige rol PROVIDER para subir documentos.
       if (this.isProviderPermissionError(err)) {
@@ -1168,7 +1180,6 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
         const refreshed = await this.retryUploadAfterRefresh(this.selfieFile, 'SELFIE');
         if (refreshed?.id) {
           this.state.selfieDocumentId = refreshed.id;
-          console.log('✅ Selfie subida tras refresh de token:', refreshed.id);
           return;
         }
       }
@@ -1184,10 +1195,13 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
           );
 
           this.state.selfieDocumentId = retryResult.id;
-          console.log('✅ Selfie subida con fallback (frame completo):', retryResult.id);
           return;
         } catch (retryErr: any) {
-          console.error('Selfie fallback upload failed:', retryErr);
+          if (isIdentityVerificationPausedError(retryErr)) {
+            this.showIdentityVerificationPaused();
+            return;
+          }
+          console.error('Selfie fallback upload failed.', { status: retryErr?.status ?? 'unknown' });
           this.error.set(this.extractBackendErrorMessage(retryErr, 'No pudimos identificar un rostro válido en la selfie.'));
           return;
         }
@@ -1200,6 +1214,8 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   }
 
   private extractBackendErrorMessage(err: any, fallback: string): string {
+    if (isIdentityVerificationPausedError(err)) return IDENTITY_VERIFICATION_PAUSED_MESSAGE;
+
     const status = err?.status ? `HTTP ${err.status}` : 'HTTP n/a';
     const payload = err?.error;
 
@@ -1220,8 +1236,6 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
     }
 
     const detailsText = details.filter(Boolean).join(' | ');
-    console.error('[SELFIE][BACKEND]', { status, payload, detailsText });
-
     return detailsText
       ? `${fallback} ${status}. Detalle backend: ${detailsText}`
       : `${fallback} ${status}.`;
@@ -1237,6 +1251,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
    * Upload ID document with validation
    */
   async uploadIdDocument(side: 'front' | 'back'): Promise<void> {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
+
     const file = side === 'front' ? this.docFrontFile : this.docBackFile;
 
     if (!file) {
@@ -1262,15 +1281,18 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
       if (side === 'front') {
         this.state.idDocumentFrontId = result.id;
         this.state.frontRunDigits = await this.uploadService.extractRunFromFrontImage(file);
-        console.log('[OCR][front] RUN guardado desde el frente:', this.state.frontRunDigits);
       } else {
         this.state.idDocumentBackId = result.id;
       }
-      console.log(`✅ Documento ${side === 'front' ? 'frontal' : 'posterior'} subido con éxito:`, result.id);
 
       // Se evita la vista intermedia de preview facial. La validación comienza cuando ya están las 3 imágenes.
     } catch (err: any) {
-      console.error('ID document upload failed:', err);
+      if (isIdentityVerificationPausedError(err)) {
+        this.showIdentityVerificationPaused();
+        return;
+      }
+
+      console.error('ID document upload failed.', { status: err?.status ?? 'unknown' });
 
       if (this.isProviderPermissionError(err)) {
         const userRole = this.storage.user()?.role;
@@ -1287,7 +1309,6 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
           } else {
             this.state.idDocumentBackId = refreshed.id;
           }
-          console.log(`✅ Documento ${side === 'front' ? 'frontal' : 'posterior'} subido tras refresh de token:`, refreshed.id);
           return;
         }
       }
@@ -1314,7 +1335,9 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
       await firstValueFrom(this.auth.refreshToken());
       return await firstValueFrom(this.uploadService.uploadDocument(file, documentType));
     } catch (refreshErr) {
-      console.error(`[${documentType}] Upload failed after token refresh:`, refreshErr);
+      console.error(`[${documentType}] Upload retry after token refresh failed.`, {
+        status: (refreshErr as any)?.status ?? 'unknown',
+      });
       return null;
     }
   }
@@ -1323,6 +1346,7 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
    * Load face preview (FIX ERROR 431: Convert base64 to Data URL)
    */
   async loadFacePreview(): Promise<void> {
+    if (!this.identityVerificationAvailable) return;
     if (!this.state.selfieDocumentId || !this.state.idDocumentFrontId) {
       this.error.set('Debes subir la selfie y el frente de la cédula antes de continuar.');
       return;
@@ -1356,13 +1380,7 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
         const facesDetected = (successFlag || selfieDetected || idDetected) && (hasPreviewData || selfieDetected || idDetected);
 
         if (facesDetected || hasPreviewData) {
-          console.log('✅ Face preview loaded successfully', {
-            successFlag,
-            selfieDetected,
-            idDetected,
-            hasPreviewData,
-            previewKeys: Object.keys(result || {}),
-          });
+          // Preview data remains in memory for the user; do not log biometric metadata.
         } else {
           const errorMsg = result.error || '';
           if (!this.isAwsError(errorMsg)) {
@@ -1370,11 +1388,15 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
             this.state.faceDetectionFailed = true;
             this.error.set(this.state.facePreviewError);
           }
-          console.warn('Face preview no disponible:', errorMsg || 'sin detalle');
+          console.warn('Face preview unavailable.');
         }
       }
     } catch (err: any) {
-      console.warn('Failed to load face preview:', err);
+      if (isIdentityVerificationPausedError(err)) {
+        this.showIdentityVerificationPaused();
+        return;
+      }
+      console.warn('Failed to load face preview.', { status: err?.status ?? 'unknown' });
       const errorMessage = err?.error?.detail || err?.message || 'Error';
       if (!this.isAwsError(errorMessage)) {
         this.state.facePreviewError = this.mapFacePreviewError(errorMessage, null);
@@ -1453,7 +1475,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
 
       return true;
     } catch (err) {
-      console.error('Error validando RUN del proveedor vs cédula:', err);
+      if (isIdentityVerificationPausedError(err)) {
+        this.showIdentityVerificationPaused();
+        return false;
+      }
+      console.error('Provider/document RUN validation failed.', { status: (err as any)?.status ?? 'unknown' });
       this.error.set('No se pudo validar que el RUN de la cédula coincida con el registro del proveedor.');
       return false;
     }
@@ -1506,7 +1532,19 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
   }
 
   canStartValidation(): boolean {
-    return !!this.selfieFile && !!this.docFrontFile && !!this.docBackFile && !this.loading();
+    return this.identityVerificationAvailable
+      && !!this.selfieFile
+      && !!this.docFrontFile
+      && !!this.docBackFile
+      && !this.loading();
+  }
+
+  private showIdentityVerificationPaused(): void {
+    this.stopCamera();
+    this.loading.set(false);
+    this.state.uploading = false;
+    this.step.set('upload');
+    this.error.set(IDENTITY_VERIFICATION_PAUSED_MESSAGE);
   }
 
   private getMissingPhotoError(): string | null {
@@ -1526,6 +1564,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
    * Submit documents for upload and preview
    */
   async submit(): Promise<void> {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
+
     const frontFile = this.docFrontFile;
     const backFile = this.docBackFile;
     const selfieFile = this.selfieFile;
@@ -1540,23 +1583,28 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
     this.error.set('');
     this.step.set('verifying');
 
-    console.log('[OCR][verification] Iniciando validación de cédula desde submit()', {
-      hasSelfie: !!selfieFile,
-      hasFront: !!frontFile,
-      hasBack: !!backFile,
-      frontName: frontFile?.name,
-      backName: backFile?.name,
-    });
-
     // Validar OCR de cédula chilena y coincidencia RUN frente/reverso antes de subir
-    const idValidation = await this.uploadService.validateChileanIdPair(
-      frontFile,
-      backFile
-    );
+    let idValidation;
+    try {
+      idValidation = await this.uploadService.validateChileanIdPair(frontFile, backFile);
+    } catch (error) {
+      if (isIdentityVerificationPausedError(error)) {
+        this.showIdentityVerificationPaused();
+      } else {
+        this.loading.set(false);
+        this.step.set('upload');
+        this.error.set('No se pudo completar la validación del documento. Intenta más tarde.');
+      }
+      return;
+    }
 
-    console.log('[OCR][verification] Resultado validación cédula:', idValidation);
     if (!idValidation.valid) {
       this.loading.set(false);
+      this.step.set('upload');
+      if (isIdentityVerificationPausedMessage(idValidation.error)) {
+        this.showIdentityVerificationPaused();
+        return;
+      }
       this.state.idCardValidated = false;
       this.state.idCardValidationError = idValidation.error || 'La cédula no pasó la validación OCR.';
       this.error.set(this.state.idCardValidationError);
@@ -1585,6 +1633,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
    * Initiate face verification
    */
   async initiateVerification(): Promise<void> {
+    if (!this.identityVerificationAvailable) {
+      this.showIdentityVerificationPaused();
+      return;
+    }
+
     if (!this.state.selfieDocumentId || !this.state.idDocumentFrontId) {
       this.error.set('Debes subir la selfie y el frente de la cédula antes de verificar.');
       return;
@@ -1596,7 +1649,13 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
     }
 
     if (!this.state.frontRunDigits) {
-      this.state.frontRunDigits = await this.uploadService.extractRunFromFrontImage(this.docFrontFile!);
+      try {
+        this.state.frontRunDigits = await this.uploadService.extractRunFromFrontImage(this.docFrontFile!);
+      } catch (error) {
+        if (isIdentityVerificationPausedError(error)) this.showIdentityVerificationPaused();
+        else this.error.set('No se pudo leer el RUN de la cédula. Intenta más tarde.');
+        return;
+      }
       if (!this.state.frontRunDigits) {
         this.error.set('No se pudo leer el RUN del frente de la cédula. Vuelve a tomar la imagen del frente.');
         return;
@@ -1605,8 +1664,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
 
     if (!this.state.idCardValidated && this.docFrontFile && this.docBackFile) {
       const idValidation = await this.uploadService.validateChileanIdPair(this.docFrontFile, this.docBackFile);
-      console.log('[OCR][verification] Revalidación antes de inicio:', idValidation);
       if (!idValidation.valid) {
+        if (isIdentityVerificationPausedMessage(idValidation.error)) {
+          this.showIdentityVerificationPaused();
+          return;
+        }
         this.state.idCardValidated = false;
         this.state.idCardValidationError = idValidation.error || 'La cédula no pasó la validación OCR.';
         this.error.set(this.state.idCardValidationError);
@@ -1661,8 +1723,12 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
         }
       }
     } catch (err: any) {
-      console.error('Verification initiation failed:', err);
-      this.error.set('Error al iniciar verificación. Intenta nuevamente.');
+      if (isIdentityVerificationPausedError(err)) {
+        this.showIdentityVerificationPaused();
+        return;
+      }
+      console.error('Verification initiation failed.', { status: err?.status ?? 'unknown' });
+      this.error.set('No se pudo iniciar la verificación. Intenta más tarde.');
       this.step.set('upload');
     } finally {
       this.loading.set(false);
@@ -1694,9 +1760,9 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
         this.checkVerificationStatus();
       }, delayMs);
     } else {
-      this.state.verificationStatus = 'REJECTED';
-      this.step.set('rejected');
-      this.error.set('No se pudo completar la verificación. Intenta nuevamente.');
+      this.state.verificationStatus = 'PENDING';
+      this.step.set('verifying');
+      this.error.set('La verificación sigue pendiente. Consulta su estado más tarde; esto no es un rechazo.');
     }
   }
 
@@ -1704,6 +1770,7 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
    * Check verification status
    */
   private checkVerificationStatus(): void {
+    if (!this.identityVerificationAvailable) return;
     this.uploadService
       .getVerificationStatus()
       .pipe(takeUntil(this.destroy$))
@@ -1737,7 +1804,11 @@ export class DocumentVerificationComponent implements OnInit, OnDestroy {
           }
         },
         error: (err) => {
-          console.error('Status check failed:', err);
+          if (isIdentityVerificationPausedError(err)) {
+            this.showIdentityVerificationPaused();
+            return;
+          }
+          console.error('Status check failed.', { status: err?.status ?? 'unknown' });
           this.retryWithExponentialBackoff();
         },
       });

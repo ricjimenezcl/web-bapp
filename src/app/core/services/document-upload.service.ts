@@ -3,6 +3,10 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, firstValueFrom, throwError, timer } from 'rxjs';
 import { catchError, delayWhen, map, retryWhen, scan } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import {
+  IDENTITY_VERIFICATION_PAUSED_MESSAGE,
+  isIdentityVerificationPausedError,
+} from './identity-verification-status';
 import { createWorker, PSM } from 'tesseract.js';
 
 interface ImageValidationResult {
@@ -318,15 +322,6 @@ export class DocumentUploadService {
    */
   async validateChileanIdPair(frontFile: File, backFile: File): Promise<ChileanIdValidationResult> {
     try {
-      console.log('[OCR][document-upload] Iniciando validación OCR de cédula', {
-        frontName: frontFile?.name,
-        backName: backFile?.name,
-        frontSize: frontFile?.size,
-        backSize: backFile?.size,
-        frontType: frontFile?.type,
-        backType: backFile?.type,
-      });
-
       const frontCandidate = await this.validateDocumentCandidate(frontFile, 'front');
       if (!frontCandidate.valid) {
         return {
@@ -351,15 +346,8 @@ export class DocumentUploadService {
       const frontTextRaw = textractFrontText ?? await this.extractTextFromImage(frontFile);
       const backTextRaw = textractBackText ?? await this.extractTextFromImage(backFile);
 
-      console.log('[OCR][document-upload] OCR terminó para ambos lados');
-
       const frontText = this.normalizeOcrText(frontTextRaw);
       const backText = this.normalizeOcrText(backTextRaw);
-
-      console.log('[OCR][document-upload] Raw front OCR:', frontTextRaw);
-      console.log('[OCR][document-upload] Raw back OCR:', backTextRaw);
-      console.log('[OCR][document-upload] Normalized front OCR:', frontText);
-      console.log('[OCR][document-upload] Normalized back OCR:', backText);
 
       const missingFields = hasRequiredFrontIdFields(frontText);
 
@@ -374,8 +362,6 @@ export class DocumentUploadService {
 
       const frontRunFull = this.extractRunFromFront(frontText);
       const frontRunDigits = frontRunFull ? this.getRunDigits(frontRunFull) : '';
-      console.log('[OCR][document-upload] frontRunFull:', frontRunFull);
-      console.log('[OCR][document-upload] frontRunDigits:', frontRunDigits);
 
       if (!frontRunFull) {
         return {
@@ -386,18 +372,8 @@ export class DocumentUploadService {
         };
       }
 
-      const backRunCandidates = this.extractRunCandidates(backText);
-      console.log('[OCR][document-upload] backRunCandidates:', backRunCandidates);
-
       const backRunFromLowerRows = findMatchingRunInBackRows(backText, frontRunDigits);
       const backRun = backRunFromLowerRows ?? this.findMatchingRunInText(backText, frontRunDigits);
-      this.logBackRunMatch(backText, frontRunDigits, backRun);
-      console.log('[OCR][document-upload] backRun selected:', {
-        originalRun: frontRunFull,
-        formattedRun: frontRunDigits,
-        matchedRun: backRun,
-        backRunFromLowerRows,
-      });
 
       if (!backRun) {
         return {
@@ -410,7 +386,6 @@ export class DocumentUploadService {
       }
 
       const backRunDigits = this.getRunDigits(backRun);
-      console.log('[OCR][document-upload] frontRunDigits:', frontRunDigits, 'backRunDigits:', backRunDigits);
 
       if (!frontRunDigits || !backRunDigits || frontRunDigits !== backRunDigits) {
         return {
@@ -431,9 +406,12 @@ export class DocumentUploadService {
         backText,
       };
     } catch (error: any) {
+      if (isIdentityVerificationPausedError(error)) {
+        return { valid: false, error: IDENTITY_VERIFICATION_PAUSED_MESSAGE };
+      }
       return {
         valid: false,
-        error: `No se pudo completar el OCR del documento: ${error?.message || error}`,
+        error: 'No se pudo completar la validación de la cédula. Intenta más tarde.',
       };
     }
   }
@@ -481,7 +459,7 @@ export class DocumentUploadService {
 
       return { valid: true };
     } catch (error) {
-      console.warn('[OCR][document-upload] Validación previa falló, se continúa con OCR:', error);
+      console.warn('[OCR][document-upload] Local image quality check failed; continuing with validation.');
       return { valid: true };
     }
   }
@@ -503,23 +481,13 @@ export class DocumentUploadService {
   }
 
   private async extractTextFromImage(file: File): Promise<string> {
-    console.log('[OCR][document-upload] Procesando OCR de archivo:', {
-      name: file?.name,
-      size: file?.size,
-      type: file?.type,
-    });
-
     const worker = await createWorker('spa+eng');
+    const imageUrl = URL.createObjectURL(file);
     try {
-      const imageUrl = URL.createObjectURL(file);
       const { data } = await worker.recognize(imageUrl, { rotateAuto: true });
-      URL.revokeObjectURL(imageUrl);
-      console.log('[OCR][document-upload] Texto OCR extraído del archivo:', data?.text || '');
       return data?.text || '';
-    } catch (error: any) {
-      console.error('[OCR][document-upload] Error en OCR del archivo:', error);
-      throw error;
     } finally {
+      URL.revokeObjectURL(imageUrl);
       await worker.terminate();
     }
   }
@@ -539,36 +507,26 @@ export class DocumentUploadService {
     try {
       const backendRun = await this.extractRunFromFrontWithTextract(file);
       if (backendRun) {
-        console.log('[OCR][document-upload] RUN extraído por Textract:', backendRun);
         return backendRun;
       }
 
       const text = await this.extractTextFromImage(file);
       const frontText = this.normalizeOcrText(text);
 
-      console.log('[OCR][document-upload] OCR completo del frente (texto crudo):', text);
-      console.log('[OCR][document-upload] OCR completo del frente (texto normalizado):', frontText);
-
       const run = this.extractRunFromFront(frontText);
-      console.log('[OCR][document-upload] Resultado parseo RUN desde texto frontal:', { frontText, run });
 
       if (run) {
-        const digits = this.getRunDigits(run);
-        console.log('[OCR][document-upload] RUN frontal convertido a dígitos:', digits);
-        return digits;
+        return this.getRunDigits(run);
       }
 
       const runFromLowerLeft = await this.extractRunFromLowerLeftFront(file);
-      console.log('[OCR][document-upload] Resultado RUN desde ROI inferior izquierdo:', runFromLowerLeft);
       if (runFromLowerLeft) {
-        const digits = this.getRunDigits(runFromLowerLeft);
-        console.log('[OCR][document-upload] RUN del ROI inferior izquierdo convertido a dígitos:', digits);
-        return digits;
+        return this.getRunDigits(runFromLowerLeft);
       }
 
       return null;
     } catch (error) {
-      console.warn('[OCR][document-upload] No se pudo extraer RUN del frente:', error);
+      if (isIdentityVerificationPausedError(error)) throw error;
       return null;
     }
   }
@@ -580,7 +538,6 @@ export class DocumentUploadService {
       formData.append('document_type', 'IDENTITY_DOCUMENT');
       formData.append('side', 'front');
 
-      console.log('[OCR][textract] Intentando extracción vía backend AWS Textract');
       const response: any = await firstValueFrom(
         this.http.post(`${this.API_URL}/extract-run`, formData)
       );
@@ -599,11 +556,9 @@ export class DocumentUploadService {
 
       return null;
     } catch (error: any) {
+      if (isIdentityVerificationPausedError(error)) throw error;
       const status = error?.status ?? 'unknown';
-      console.warn('[OCR][textract] AWS Textract no disponible en backend, usando OCR local:', {
-        status,
-        message: error?.message || 'No disponible'
-      });
+      console.warn('[OCR][textract] Backend OCR unavailable; considering local OCR fallback.', { status });
       return null;
     }
   }
@@ -633,11 +588,9 @@ export class DocumentUploadService {
 
       return null;
     } catch (error: any) {
+      if (isIdentityVerificationPausedError(error)) throw error;
       const status = error?.status ?? 'unknown';
-      console.warn('[OCR][textract] AWS Textract no disponible para reverso, usando OCR local:', {
-        status,
-        message: error?.message || 'No disponible'
-      });
+      console.warn('[OCR][textract] Backend OCR unavailable for reverse side; considering local OCR fallback.', { status });
       return null;
     }
   }
@@ -649,7 +602,6 @@ export class DocumentUploadService {
       formData.append('document_type', 'IDENTITY_DOCUMENT');
       formData.append('side', 'front');
 
-      console.log('[OCR][textract] Intentando extracción vía backend AWS Textract');
       const response: any = await firstValueFrom(
         this.http.post(`${this.API_URL}/extract-run`, formData)
       );
@@ -683,11 +635,9 @@ export class DocumentUploadService {
 
       return null;
     } catch (error: any) {
+      if (isIdentityVerificationPausedError(error)) throw error;
       const status = error?.status ?? 'unknown';
-      console.warn('[OCR][textract] AWS Textract no disponible en backend, usando OCR local:', {
-        status,
-        message: error?.message || 'No disponible'
-      });
+      console.warn('[OCR][textract] Backend RUN extraction unavailable; considering local OCR fallback.', { status });
       return null;
     }
   }
@@ -740,11 +690,6 @@ export class DocumentUploadService {
       }
 
       if (darkPixels < 120) {
-        console.log('[OCR][document-upload] Bloque inferior izquierdo sin suficientes píxeles oscuros para RUN:', {
-          darkPixels,
-          rect: { minX, minY, maxX, maxY },
-          source: { width: img.width, height: img.height }
-        });
         return null;
       }
 
@@ -784,14 +729,6 @@ export class DocumentUploadService {
         const rawCropText = data?.text || '';
         const cropText = this.normalizeOcrText(rawCropText);
 
-        console.log('[OCR][document-upload] ROI RUN dinámico (crudo):', rawCropText);
-        console.log('[OCR][document-upload] ROI RUN dinámico (normalizado):', cropText);
-        console.log('[OCR][document-upload] ROI RUN dinámico (bbox):', {
-          darkPixels,
-          box: { x: boxX, y: boxY, width: boxW, height: boxH },
-          source: { width: lowerLeftCanvas.width, height: lowerLeftCanvas.height }
-        });
-
         const exact = this.extractRunFromFront(cropText);
         if (exact) {
           return this.getRunDigits(exact);
@@ -808,7 +745,7 @@ export class DocumentUploadService {
         await worker.terminate();
       }
     } catch (error) {
-      console.warn('[OCR][document-upload] ROI dinámico del RUN falló:', error);
+      console.warn('[OCR][document-upload] Local RUN region extraction failed.');
       return null;
     }
   }
@@ -819,36 +756,6 @@ export class DocumentUploadService {
 
   private getRunDigits(run: string): string {
     return normalizeRunToDigits(run);
-  }
-
-  private logBackRunMatch(backText: string, expectedDigits: string, matchedRun: string | null): void {
-    const lines = (backText ?? '')
-      .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(Boolean);
-
-    const lowerRows = lines.slice(-3);
-    let foundRowIndex: number | null = null;
-    let foundRowText: string | null = null;
-
-    for (let index = 0; index < lowerRows.length; index++) {
-      const line = lowerRows[index];
-      const normalized = normalizeRunToDigits(line);
-      if (normalized && (normalized === expectedDigits || normalized.includes(expectedDigits))) {
-        foundRowIndex = lines.length - lowerRows.length + index;
-        foundRowText = line;
-        break;
-      }
-    }
-
-    console.log('[OCR][document-upload] RUN en reverso:', {
-      originalRun: expectedDigits,
-      formattedRun: expectedDigits,
-      foundRowIndex,
-      foundRowText,
-      matchedRun,
-      lowerRows,
-    });
   }
 
   private findMatchingRunInText(text: string, expectedDigits?: string): string | null {
@@ -930,7 +837,6 @@ export class DocumentUploadService {
       .sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)
       .map(([candidate]) => candidate);
 
-    console.log('[OCR][document-upload] RUN candidates detectados:', result);
     return result;
   }
 
@@ -1035,7 +941,7 @@ export class DocumentUploadService {
           }
 
           if (validation.warnings && validation.warnings.length > 0) {
-            console.warn('[UPLOAD] Warnings:', validation.warnings);
+              console.warn('[UPLOAD] Image validation returned warnings.');
           }
 
           const formData = new FormData();
@@ -1053,10 +959,8 @@ export class DocumentUploadService {
                       throw error;
                     }
 
-                    console.warn('[UPLOAD] Retry due to transient connection reset on signed upload', {
-                      documentType,
+                    console.warn('[UPLOAD] Retrying transient signed-upload transport failure.', {
                       status: httpError.status,
-                      message: httpError.message,
                       attempt: attempt + 1,
                     });
 
@@ -1067,7 +971,7 @@ export class DocumentUploadService {
               ),
               map((response) => response),
               catchError((err) => {
-                console.error('Document upload failed:', err);
+                console.error('Document upload failed.', { status: (err as HttpErrorResponse)?.status ?? 'unknown' });
                 return throwError(() => err);
               })
             )

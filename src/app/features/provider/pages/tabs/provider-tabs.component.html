@@ -196,7 +196,7 @@
   <app-footer [compact]="true"></app-footer>
 
   @if (showGuestRegisterModal()) {
-    <app-guest-register-modal (closed)="showGuestRegisterModal.set(false)" />
+    <app-guest-register-modal role="provider" (closed)="showGuestRegisterModal.set(false)" />
   }
 
 </div>

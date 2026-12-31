@@ -435,7 +435,7 @@ export class ServiceSearchComponent implements OnInit {
   }
 
   navigateToRegister(): void {
-    this.router.navigate(['/auth/login'], { queryParams: { tab: 'register' } });
+    this.router.navigate(['/auth/login'], { queryParams: { tab: 'register', role: 'client' } });
   }
 
   navigateToLogin(): void {

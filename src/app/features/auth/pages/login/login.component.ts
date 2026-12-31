@@ -251,9 +251,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     // Abrir modal automáticamente si viene desde el flujo invitado
     const tab = this.route.snapshot.queryParamMap.get('tab');
+    const requestedRole = this.route.snapshot.queryParamMap.get('role');
     const emailVerified = this.route.snapshot.queryParamMap.get('emailVerified');
     if (tab === 'register') {
-      this.showAuthModal('register', 'client');
+      this.showAuthModal('register', requestedRole === 'provider' ? 'provider' : 'client');
     } else if (tab === 'login') {
       this.showAuthModal('login');
     }
@@ -1402,7 +1403,15 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   // ── Acceso rápido de invitado a búsqueda ─────────────────────────
   startGuestSearch(): void {
-    localStorage.setItem('bapp_user_role', 'client');
-    this.router.navigate(['/guest/categories']);
+    this.startGuestExperience('client');
+  }
+
+  startGuestProvider(): void {
+    this.startGuestExperience('provider');
+  }
+
+  private startGuestExperience(role: 'client' | 'provider'): void {
+    localStorage.setItem('bapp_user_role', role);
+    this.router.navigate(role === 'provider' ? ['/guest/provider-dashboard'] : ['/guest/categories']);
   }
 }

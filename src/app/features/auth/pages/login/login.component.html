@@ -90,17 +90,17 @@
             <article class="hero-idea-slide" [class.hero-idea-slide--active]="currentSlide() === 0">
               <span class="hero-idea-chip">Activa ingresos hoy</span>
               <h3>Si quieres más ingresos, este es tu canal: crea tu perfil gratis, publícate en minutos y empieza a recibir clientes cerca de ti.</h3>
-              <button type="button" class="hero-idea-cta" (click)="showAuthModal('register', 'provider')" aria-label="Comenzar gratis ahora">Comenzar gratis ahora</button>
+              <button type="button" class="hero-idea-cta" (click)="startGuestProvider()" aria-label="Comenzar gratis ahora">Comenzar gratis ahora</button>
             </article>
             <article class="hero-idea-slide" [class.hero-idea-slide--active]="currentSlide() === 1">
               <span class="hero-idea-chip">Resuelve más rápido</span>
               <h3>Encuentra profesionales verificados en tu zona para resolver cualquier necesidad del hogar sin esperas eternas ni vueltas.</h3>
-              <button type="button" class="hero-idea-cta" (click)="showAuthModal('register', 'client')" aria-label="Encontrar profesionales hoy">Encontrar profesionales hoy</button>
+              <button type="button" class="hero-idea-cta" (click)="startGuestSearch()" aria-label="Encontrar profesionales hoy">Encontrar profesionales hoy</button>
             </article>
             <article class="hero-idea-slide" [class.hero-idea-slide--active]="currentSlide() === 2">
               <span class="hero-idea-chip">Cero comisión</span>
               <h3>Conectamos oferta y demanda con match inteligente: tú cierras el trabajo, tú te quedas con la ganancia, nosotros impulsamos la conexión.</h3>
-              <button type="button" class="hero-idea-cta" (click)="showAuthModal('register', 'provider')" aria-label="Publicar servicio y vender hoy">Publicar servicio y vender hoy</button>
+              <button type="button" class="hero-idea-cta" (click)="startGuestProvider()" aria-label="Publicar servicio y vender hoy">Publicar servicio y vender hoy</button>
             </article>
           </div>
 

@@ -110,7 +110,7 @@ import { GuestRegisterModalComponent } from '../../shared/components/guest-regis
     </div>
 
     @if (showModal()) {
-      <app-guest-register-modal (closed)="showModal.set(false)" />
+      <app-guest-register-modal [role]="clientMode() ? 'client' : 'provider'" (closed)="showModal.set(false)" />
     }
   `,
   styles: [`
@@ -164,5 +164,9 @@ export class GuestTabsComponent {
   goToProviderLanding(): void { this.router.navigate(['/guest/provider']); }
   goToProviderDashboard(): void { this.router.navigate(['/guest/provider-dashboard']); }
   goToLogin(): void { this.router.navigate(['/auth/login'], { queryParams: { tab: 'login' } }); }
-  goToRegister(): void { this.router.navigate(['/auth/login'], { queryParams: { tab: 'register' } }); }
+  goToRegister(): void {
+    this.router.navigate(['/auth/login'], {
+      queryParams: { tab: 'register', role: this.clientMode() ? 'client' : 'provider' },
+    });
+  }
 }

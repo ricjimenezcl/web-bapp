@@ -749,6 +749,6 @@
 }
 
 @if (showGuestRegisterModal()) {
-  <app-guest-register-modal (closed)="showGuestRegisterModal.set(false)" />
+  <app-guest-register-modal role="client" (closed)="showGuestRegisterModal.set(false)" />
 }
 

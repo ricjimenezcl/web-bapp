@@ -416,7 +416,7 @@
 
 
 @if (guestRegisterModalOpen()) {
-  <app-guest-register-modal (closed)="guestRegisterModalOpen.set(false)" />
+  <app-guest-register-modal role="provider" (closed)="guestRegisterModalOpen.set(false)" />
 }
 
 @if (showMapPicker()) {

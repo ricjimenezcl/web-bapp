@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TPipe } from '../../pipes/t.pipe';
 import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
@@ -90,9 +90,12 @@ import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 export class GuestRegisterModalComponent {
   private readonly router = inject(Router);
 
+  @Input() role: 'client' | 'provider' = 'client';
   @Output() closed = new EventEmitter<void>();
 
   goTo(tab: 'register' | 'login'): void {
-    this.router.navigate(['/auth/login'], { queryParams: { tab } });
+    this.router.navigate(['/auth/login'], {
+      queryParams: tab === 'register' ? { tab, role: this.role } : { tab },
+    });
   }
 }

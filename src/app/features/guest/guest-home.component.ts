@@ -72,7 +72,7 @@ interface GuestCard {
     </div>
 
     @if (showModal()) {
-      <app-guest-register-modal (closed)="showModal.set(false)" />
+      <app-guest-register-modal role="provider" (closed)="showModal.set(false)" />
     }
   `,
   styles: [`
@@ -209,7 +209,7 @@ export class GuestHomeComponent {
   }
 
   register(): void {
-    this.router.navigate(['/auth/login'], { queryParams: { tab: 'register' } });
+    this.router.navigate(['/auth/login'], { queryParams: { tab: 'register', role: 'provider' } });
   }
 
   requireAccount(): void {

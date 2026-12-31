@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SocialAuthService } from '@abacritt/angularx-social-login';
 
 import { LoginComponent } from './login.component';
@@ -13,8 +13,15 @@ import { ModalService } from '../../../../core/services/modal.service';
 describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
   let component: LoginComponent;
+  let previousGuestRole: string | null;
+  let routeQueryParamGet: jasmine.Spy;
+  let additionalFixtures: ComponentFixture<LoginComponent>[];
 
   beforeEach(async () => {
+    previousGuestRole = localStorage.getItem('bapp_user_role');
+    localStorage.removeItem('bapp_user_role');
+    additionalFixtures = [];
+    routeQueryParamGet = jasmine.createSpy('get').and.returnValue(null);
     await TestBed.configureTestingModule({
       imports: [LoginComponent, HttpClientTestingModule],
       providers: [
@@ -35,7 +42,7 @@ describe('LoginComponent', () => {
           useValue: {
             snapshot: {
               queryParamMap: {
-                get: jasmine.createSpy('get').and.returnValue(null)
+                get: routeQueryParamGet
               }
             }
           }
@@ -76,6 +83,13 @@ describe('LoginComponent', () => {
     fixture.detectChanges();
   });
 
+  afterEach(() => {
+    fixture?.destroy();
+    additionalFixtures.forEach(extraFixture => extraFixture.destroy());
+    if (previousGuestRole === null) localStorage.removeItem('bapp_user_role');
+    else localStorage.setItem('bapp_user_role', previousGuestRole);
+  });
+
   it('debe pedir elegir el perfil antes de mostrar el formulario de registro', () => {
     component.showAuthModal('register');
 
@@ -86,5 +100,60 @@ describe('LoginComponent', () => {
 
     expect(component.registerRole()).toBe('provider');
     expect(component.showRegisterProfileChoice()).toBeFalse();
+  });
+
+  it('abre el formulario de registro de proveedor al recibir rol provider', () => {
+    component.showAuthModal('register', 'provider');
+
+    expect(component.showModal()).toBeTrue();
+    expect(component.activeTab()).toBe('register');
+    expect(component.registerRole()).toBe('provider');
+    expect(component.showRegisterProfileChoice()).toBeFalse();
+  });
+
+  it('el enlace de invitado provider abre el modal de registro de proveedor', () => {
+    routeQueryParamGet.and.callFake((key: string) => ({ tab: 'register', role: 'provider' }[key] ?? null));
+    const providerFixture = TestBed.createComponent(LoginComponent);
+    additionalFixtures.push(providerFixture);
+    providerFixture.detectChanges();
+
+    expect(providerFixture.componentInstance.showModal()).toBeTrue();
+    expect(providerFixture.componentInstance.registerRole()).toBe('provider');
+    expect(providerFixture.componentInstance.showRegisterProfileChoice()).toBeFalse();
+  });
+
+  it('el enlace de invitado client abre el modal de registro de cliente', () => {
+    routeQueryParamGet.and.callFake((key: string) => ({ tab: 'register', role: 'client' }[key] ?? null));
+    const clientFixture = TestBed.createComponent(LoginComponent);
+    additionalFixtures.push(clientFixture);
+    clientFixture.detectChanges();
+
+    expect(clientFixture.componentInstance.showModal()).toBeTrue();
+    expect(clientFixture.componentInstance.registerRole()).toBe('client');
+    expect(clientFixture.componentInstance.showRegisterProfileChoice()).toBeFalse();
+  });
+
+  it('el CTA de proveedor navega al dashboard invitado sin abrir registro', () => {
+    const router = TestBed.inject(Router);
+    spyOn(router, 'navigate').and.resolveTo(true);
+
+    const providerCta = fixture.nativeElement.querySelector('.hero-idea-slide .hero-idea-cta') as HTMLButtonElement;
+    providerCta.click();
+
+    expect(localStorage.getItem('bapp_user_role')).toBe('provider');
+    expect(router.navigate).toHaveBeenCalledWith(['/guest/provider-dashboard']);
+    expect(component.showModal()).toBeFalse();
+  });
+
+  it('el CTA de cliente navega a categorías invitadas y conserva el flujo existente', () => {
+    const router = TestBed.inject(Router);
+    spyOn(router, 'navigate').and.resolveTo(true);
+
+    const clientCta = fixture.nativeElement.querySelectorAll('.hero-idea-slide .hero-idea-cta')[1] as HTMLButtonElement;
+    clientCta.click();
+
+    expect(localStorage.getItem('bapp_user_role')).toBe('client');
+    expect(router.navigate).toHaveBeenCalledWith(['/guest/categories']);
+    expect(component.showModal()).toBeFalse();
   });
 });

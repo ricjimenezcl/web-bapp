@@ -107,7 +107,12 @@ test.describe('@mock Invitado: tabs y navegación', () => {
     api.on('GET', '/categories/subcategories/2/services', { json: [{ id: 3, service_category_id: 3, name: 'Gasfitería' }] });
     api.on('GET', '/providers/geocoding/search', { json: { results: [{ text: 'Av. Providencia', address: '123', place_name: 'Av. Providencia 123, Providencia, Santiago', center: [-70.61, -33.42], place_type: ['address'] }] } });
     api.on('POST', '/content-filter/validate', { json: { blocked: false, flagged: false } });
-    await page.goto('/guest/provider-dashboard');
+
+    await page.goto('/auth/login');
+    await page.getByRole('button', { name: 'Comenzar gratis ahora' }).click();
+    await expect(page).toHaveURL(/\/guest\/provider-dashboard/);
+    await expect(page.getByRole('heading', { name: 'Panel de proveedor' })).toBeVisible();
+
     await page.getByRole('button', { name: 'Agregar servicio' }).click();
     await expect(page).toHaveURL(/\/guest\/provider-add-service/);
     await expect(page.getByRole('heading', { name: 'Agregar servicio' })).toBeVisible();
@@ -125,6 +130,28 @@ test.describe('@mock Invitado: tabs y navegación', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('dialog').getByRole('button', { name: /crear cuenta gratis/i })).toBeVisible();
     expect(api.callsTo('POST', '/providers/services')).toHaveLength(0);
+
+    await page.getByRole('dialog').getByRole('button', { name: /crear cuenta gratis/i }).click();
+    await expect(page).toHaveURL(/\/auth\/login\?tab=register&role=provider/);
+    await expect(page.getByText('Creando perfil de Proveedor')).toBeVisible();
+    await expect(page.locator('#register-rut')).toBeVisible();
+    expect(api.callsTo('POST', '/providers/services')).toHaveLength(0);
+  });
+
+  test('el CTA de cliente invitado conserva el rol al pasar del modal a registro', async ({ page }) => {
+    await setup(page);
+    await page.goto('/auth/login');
+    await page.getByRole('button', { name: 'Encontrar profesionales hoy' }).click();
+    await expect(page).toHaveURL(/\/guest\/categories/);
+
+    await page.getByRole('navigation', { name: 'Navegación invitado' }).getByRole('button', { name: 'Reservas' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: /crear cuenta gratis/i }).click();
+
+    await expect(page).toHaveURL(/\/auth\/login\?tab=register&role=client/);
+    await expect(page.getByText('Creando perfil de Cliente')).toBeVisible();
+    await expect(page.locator('#register-rut')).toHaveCount(0);
   });
 
   test('el buscador de zona web muestra y selecciona sus sugerencias', async ({ page }) => {
@@ -271,6 +298,79 @@ test.describe('@mock Invitado: tabs y navegación', () => {
     const nav = page.getByRole('navigation', { name: 'Navegación invitado' });
     await expect(nav.getByRole('button', { name: 'Proveedores' })).toBeVisible();
     await expect(nav.getByRole('button', { name: 'Servicios' })).toHaveCount(0);
+  });
+});
+
+test.describe('@mock Moderación: denuncia de mensaje web', () => {
+  test('el cliente denuncia un mensaje recibido; el POST identifica mensaje y remitente', async ({ page }) => {
+    const api = await installMockApi(page);
+    api.on('GET', '/users/me', { json: {
+      id: 101,
+      email: 'client.e2e@example.test',
+      role: 'CLIENT',
+      status: 'ACTIVE',
+      profile: { phone: '+56912345678' },
+    } });
+    api.on('GET', '/blocks', { json: [] });
+    api.on('GET', '/chat/conversations/501', { json: {
+      id: 501,
+      client_id: 101,
+      provider_id: 301,
+      started_at: '2026-12-31T12:00:00Z',
+      created_at: '2026-12-31T12:00:00Z',
+      updated_at: '2026-12-31T12:00:00Z',
+      client: { id: 101, email: 'client.e2e@example.test', role: 'CLIENT', status: 'ACTIVE', name: 'Cliente E2E' },
+      provider: { id: 202, email: 'provider.e2e@example.test', role: 'PROVIDER', status: 'ACTIVE', name: 'Proveedor E2E' },
+      messages: [],
+    } });
+    api.on('GET', '/chat/conversations/501/messages', { json: [{
+      id: 901,
+      conversation_id: 501,
+      sender_id: 202,
+      message_content: 'Mensaje de prueba para reportar',
+      is_read: false,
+      created_at: '2026-12-31T12:01:00Z',
+    }] });
+    api.on('POST', '/chat/conversations/501/read-all', { json: {} });
+    api.on('POST', '/reports/', { status: 201, json: {
+      id: 701,
+      report_type: 'INAPPROPRIATE_CONTENT',
+      reported_entity_type: 'CHAT_MESSAGE',
+      reported_entity_id: 901,
+      reporter_id: 101,
+      reported_user_id: 202,
+      status: 'PENDING',
+      created_at: '2026-12-31T12:02:00Z',
+    } });
+
+    await page.addInitScript(() => {
+      const user = { id: 101, email: 'client.e2e@example.test', role: 'CLIENT', status: 'ACTIVE' };
+      localStorage.setItem('bapp_user', JSON.stringify(user));
+      localStorage.setItem('bapp_token', 'synthetic-e2e-token');
+      sessionStorage.setItem('bapp_token', 'synthetic-e2e-token');
+      sessionStorage.setItem('bapp_session_active', '1');
+    });
+
+    await page.goto('/client/chat/501');
+    await expect(page.getByText('Mensaje de prueba para reportar')).toBeVisible();
+    await expect(page.getByTestId('report-message-901')).toBeVisible();
+    await expect(page.getByTestId('report-message-901')).toHaveCount(1);
+
+    await page.getByTestId('report-message-901').click();
+    const confirmModal = page.locator('.gm-modal');
+    await expect(confirmModal).toBeVisible();
+    await expect(confirmModal.getByRole('heading', { name: 'Denunciar mensaje' })).toBeVisible();
+    await confirmModal.getByRole('button', { name: 'Enviar denuncia' }).click();
+
+    await expect.poll(() => api.callsTo('POST', '/reports/').length).toBe(1);
+    expect(api.callsTo('POST', '/reports/')[0].body).toMatchObject({
+      report_type: 'INAPPROPRIATE_CONTENT',
+      reported_entity_type: 'CHAT_MESSAGE',
+      reported_entity_id: 901,
+      reported_user_id: 202,
+    });
+    await expect(page.locator('.gm-modal')).toContainText('Denuncia enviada');
+    expect(api.unmocked).toEqual([]);
   });
 });
 

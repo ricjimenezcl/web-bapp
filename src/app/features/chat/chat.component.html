@@ -32,12 +32,24 @@
         } @else {
           @for (msg of messages(); track msg.id) {
             <div class="message-row" [class.mine]="isMyMessage(msg)">
-              <div [class]="isMyMessage(msg) ? 'bubble-mine' : 'bubble-other'">
-                <p class="whitespace-pre-wrap break-words">{{ msg.message_content }}</p>
-                <p class="bubble-time">
-                  {{ msg.created_at | date:'HH:mm' }}
-                  @if (isMyMessage(msg) && msg.is_read) { ✓✓ }
-                </p>
+              <div class="message-content-wrap">
+                <div [class]="isMyMessage(msg) ? 'bubble-mine' : 'bubble-other'">
+                  <p class="whitespace-pre-wrap break-words">{{ msg.message_content }}</p>
+                  <p class="bubble-time">
+                    {{ msg.created_at | date:'HH:mm' }}
+                    @if (isMyMessage(msg) && msg.is_read) { ✓✓ }
+                  </p>
+                </div>
+                @if (!isMyMessage(msg)) {
+                  <button
+                    type="button"
+                    class="chat-report-message"
+                    [disabled]="reportingMessageIds().has(msg.id)"
+                    [attr.data-testid]="'report-message-' + msg.id"
+                    (click)="reportMessage(msg)">
+                    {{ reportingMessageIds().has(msg.id) ? 'Enviando…' : 'Denunciar mensaje' }}
+                  </button>
+                }
               </div>
             </div>
           }

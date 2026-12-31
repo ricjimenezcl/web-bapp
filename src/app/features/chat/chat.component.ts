@@ -8,6 +8,8 @@ import { WebSocketService } from '../../core/services/websocket.service';
 import { StorageService } from '../../core/services/storage.service';
 import { PlatformI18nService } from '../../core/services/platform-i18n.service';
 import { ChatMessage, ConversationDetailResponse, UserBasicResponse } from '../../core/models/chat.model';
+import { ReportService } from '../../core/services/report.service';
+import { ModalService } from '../../core/services/modal.service';
 import { ContentFilterService } from '../../shared/services/content-filter.service';
 import { offensiveContentAsyncValidator } from '../../shared/validators/content-filter.validators';
 import { TPipe } from '../../shared/pipes/t.pipe';
@@ -31,6 +33,8 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
   private readonly ws       = inject(WebSocketService);
   private readonly storage  = inject(StorageService);
   private readonly fb       = inject(FormBuilder);
+  private readonly reportSvc = inject(ReportService);
+  private readonly modal = inject(ModalService);
   private readonly contentFilterService = inject(ContentFilterService);
   private readonly i18n = inject(PlatformI18nService);
 
@@ -50,6 +54,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
     updateOn: 'change',
   });
   currentUserId  = this.storage.user()?.id ?? 0;
+  reportingMessageIds = signal<Set<number>>(new Set());
 
   get otherUserId(): number | null {
     return otherChatUserId(this.conversationInfo(), this.currentUserId);
@@ -182,6 +187,47 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
 
   isMyMessage(msg: ChatMessage): boolean {
     return msg.sender_id === this.currentUserId;
+  }
+
+  async reportMessage(msg: ChatMessage): Promise<void> {
+    if (this.isMyMessage(msg) || !Number.isSafeInteger(msg.id) || msg.id <= 0 ||
+        !Number.isSafeInteger(msg.sender_id) || msg.sender_id <= 0 ||
+        this.reportingMessageIds().has(msg.id)) {
+      return;
+    }
+
+    const confirmed = await this.modal.confirm(
+      '¿Deseas denunciar este mensaje? El equipo de moderación lo revisará.',
+      'Denunciar mensaje',
+      'Enviar denuncia',
+      'Cancelar',
+    );
+    if (!confirmed) return;
+
+    this.reportingMessageIds.update(current => new Set(current).add(msg.id));
+    this.reportSvc.createReport({
+      report_type: 'INAPPROPRIATE_CONTENT',
+      reported_entity_type: 'CHAT_MESSAGE',
+      reported_entity_id: msg.id,
+      reported_user_id: msg.sender_id,
+    }).subscribe({
+      next: () => {
+        this.reportingMessageIds.update(current => {
+          const next = new Set(current);
+          next.delete(msg.id);
+          return next;
+        });
+        void this.modal.success('Denuncia enviada. Gracias por ayudar a mantener segura la comunidad.', 'Denuncia enviada');
+      },
+      error: () => {
+        this.reportingMessageIds.update(current => {
+          const next = new Set(current);
+          next.delete(msg.id);
+          return next;
+        });
+        void this.modal.error('No se pudo enviar la denuncia. Intenta nuevamente.', 'Error al denunciar');
+      },
+    });
   }
 
   ngOnDestroy(): void {
